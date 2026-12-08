@@ -50,14 +50,18 @@ a.cell:hover .cell__body{background:var(--hover)}
 <style>html,body{overflow:hidden}</style>
 </head>
 <body>
-<div class="strip"><a class="cell" href="https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2" target="_blank" rel="noopener" title=""><span class="cell__head"><span>🧪</span>지원 업무</span><span class="cell__body"><span class="num">2</span><span class="unit">건 진행 중</span></span></a><a class="cell" href="https://app.notion.com/p/408dadb56b2f81afbe90cd9085ed1975" target="_blank" rel="noopener" title=""><span class="cell__head"><span>📂</span>파트 업무</span><span class="cell__body"><span class="num">1</span><span class="unit">건 진행 중</span></span></a><a class="cell" href="https://app.notion.com/p/408dadb56b2f81c19dddd36993ac4a77" target="_blank" rel="noopener" title=""><span class="cell__head"><span>🔧</span>개선 업무</span><span class="cell__body"><span class="num">1</span><span class="unit">건 진행 중</span></span></a><a class="cell is-zero" href="https://app.notion.com/p/408dadb56b2f8169b3d7cf8f0f0b50fb" target="_blank" rel="noopener" title=""><span class="cell__head"><span>📚</span>자료 조사</span><span class="cell__body"><span class="num">0</span><span class="unit">건 진행 중</span></span></a><a class="cell inbox" href="https://app.notion.com/p/408dadb56b2f8141a0aae381880c8e7d#e08ed0c7f93e4d19be323dfdd3829e4f" target="_blank" rel="noopener" title=""><span class="cell__head"><span>📥</span>접수 대기</span><span class="cell__body"><span class="pair is-zero"><small>지원</small><span class="num">0</span></span><span class="pair is-zero"><small>자료</small><span class="num">0</span></span></span></a></div>
-<p class="foot" id="foot" data-at="2026-12-08T16:00:00+09:00"><span class="late">갱신 지연</span><span>12/8(화) 16:00 기준</span><span>평일 10분마다 갱신</span></p>
+<div class="strip"><a class="cell" href="https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2" target="_blank" rel="noopener" title=""><span class="cell__head"><span>🧪</span>지원 업무</span><span class="cell__body"><span class="num">2</span><span class="unit">건 진행 중</span></span></a><a class="cell" href="https://app.notion.com/p/408dadb56b2f81afbe90cd9085ed1975" target="_blank" rel="noopener" title=""><span class="cell__head"><span>📂</span>파트 업무</span><span class="cell__body"><span class="num">1</span><span class="unit">건 진행 중</span></span></a><a class="cell" href="https://app.notion.com/p/408dadb56b2f81c19dddd36993ac4a77" target="_blank" rel="noopener" title=""><span class="cell__head"><span>🔧</span>개선 업무</span><span class="cell__body"><span class="num">1</span><span class="unit">건 진행 중</span></span></a><a class="cell is-zero" href="https://app.notion.com/p/408dadb56b2f8169b3d7cf8f0f0b50fb" target="_blank" rel="noopener" title=""><span class="cell__head"><span>📚</span>자료 조사</span><span class="cell__body"><span class="num">0</span><span class="unit">건 공유 전</span></span></a><a class="cell inbox has-wait" href="https://app.notion.com/p/408dadb56b2f8141a0aae381880c8e7d#e08ed0c7f93e4d19be323dfdd3829e4f" target="_blank" rel="noopener" title=""><span class="cell__head"><span>📥</span>접수 대기</span><span class="cell__body"><span class="pair"><small>지원</small><span class="num">1</span></span><span class="pair is-zero"><small>자료</small><span class="num">0</span></span></span></a></div>
+<p class="foot" id="foot" data-at="2026-12-08T16:01:00+09:00"><span class="late">갱신 지연</span><span>12/8(화) 16:01 기준</span><span>평일 10분마다 갱신</span></p>
 <script>
 (function(){
   var f=document.getElementById('foot'); if(!f) return;
-  var t=new Date(f.getAttribute('data-at')), n=new Date();
-  var d=n.getDay(), h=n.getHours(), work=d>=1&&d<=5&&h>=10&&h<19;
-  if(work && (n-t)/60000>40) f.classList.add('is-late');
+  var t=new Date(f.getAttribute('data-at'));
+  function wm(a,b){ var n=0,d=new Date(a.getFullYear(),a.getMonth(),a.getDate());
+    while(d<=b){ var w=d.getDay(); if(w&&w<6){ var s=new Date(d),e=new Date(d); s.setHours(10,0,0,0); e.setHours(19,0,0,0);
+      var x=Math.max(s,a),y=Math.min(e,b); if(y>x) n+=(y-x)/60000; } d.setDate(d.getDate()+1); }
+    return n; }
+  function check(){ f.classList.toggle('is-late', wm(t,new Date())>30); }
+  check(); setInterval(check,60000);
 })();
 </script>
 </body>
