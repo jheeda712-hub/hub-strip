@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>QA 솔루션 허브 파트 업무 현황</title>
+<style>
+html,body{margin:0;height:100%;background:#FFFFFF}
+#qd{
+  /* 노션 흰 페이지 위에 얹히는 톤: 흰 바탕, 1px 회색 선, 그림자 없음 */
+  --bg:#FFFFFF;--surface:#FFFFFF;--surface-2:#F7F7F5;--hover:#F7F6F3;
+  --line:#E9E9E7;--line-strong:#D9D8D4;
+  --text:#2F3437;--muted:#55595E;--faint:#6B6F76;            /* 데이터 글자는 모두 대비 4.5:1 이상 */
+  --deco:#C9CCD1;                                           /* 장식 선 전용 (글자에 쓰지 않음) */
+  /* 강조: 허브 숫자 띠 머리 색(#E7F3F8 / #28456C)에 맞춘 채도 낮은 남색 */
+  --accent:#3A5F95;--accent-ink:#28456C;--accent-mid:#A9C3DC;--accent-soft:#E7F3F8;--accent-wash:#F3F8FB;
+  --ok:#2E7D4F;--ok-soft:#E5F2EA;--warn:#B25B0E;--warn-soft:#FBECDD;--danger:#B4322C;--danger-soft:#FBE4E2;
+  /* 지원 유형 = 노션 select 색 계열 (검증 통과: 인접 색약 dE 18.5 이상, 대비 3:1 이상)
+     일반 파랑 / 장기 주황 / 탐색적 보라(지원 요청은 빗금) / 고정 초록 / 미분류 회색 빗금 */
+  --s-gen:#2E78C2;--s-long:#DE7420;--s-self:#9256C9;--s-req:#9256C9;--s-fixed:#2B9A66;--s-none:#B8BDC7;
+  --trend:#C5D3E3;--trend-peak:#3A5F95;--track:#F1F1EF;
+  font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  font-size:13.5px;line-height:1.5;color:var(--text);-webkit-font-smoothing:antialiased;word-break:keep-all;
+  box-sizing:border-box;min-height:100%;display:flex;flex-direction:column;padding:4px 2px 8px;max-width:1240px;margin:0 auto
+}
+#qd *,#qd *::before,#qd *::after{box-sizing:border-box}
+#qd h3,#qd p{margin:0}
+#qd a{color:inherit;text-decoration:none}
+#qd button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+#qd table{border-collapse:collapse;width:100%}
+#qd th,#qd td{padding:0;text-align:left;font-weight:inherit}
+#qd .num,#qd td{font-variant-numeric:tabular-nums}
+#qd :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
+
+/* 지금 진행 중 + 데이터 기준 */
+#qd .top{display:flex;align-items:stretch;gap:12px;margin-bottom:14px}
+#qd .nowbar{flex:1;display:grid;grid-template-columns:auto repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#qd .nowbar__t{display:flex;flex-direction:column;justify-content:center;padding:8px 14px;background:var(--accent-soft);color:var(--accent-ink);font-size:13px;font-weight:700;white-space:nowrap}
+#qd .nowc{display:flex;flex-direction:column;gap:0;padding:7px 14px;border-left:1px solid var(--line);min-width:0}
+#qd .nowc:hover{background:var(--hover)}
+#qd .nowc span{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+#qd .nowc b{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+#qd .nowc b small{font-size:12px;font-weight:500;color:var(--faint);margin-left:2px}
+#qd .nowc.is-zero b{color:var(--faint);font-weight:600}
+#qd .nowc .pair{display:flex;gap:10px;align-items:baseline}
+#qd .nowc .pair em{font-style:normal;font-size:12px;color:var(--faint);margin-right:2px}
+#qd .stamp{display:flex;flex-direction:column;justify-content:center;align-items:flex-end;gap:2px;font-size:11.5px;color:var(--faint);white-space:nowrap}
+#qd .stamp b{font-weight:650;color:var(--muted)}
+#qd .stamp .late{display:none;font-weight:700;color:var(--warn);background:var(--warn-soft);padding:1px 7px;border-radius:999px}
+#qd .stamp.is-late .late{display:inline-block}
+
+/* 탭 + 필터 한 줄 */
+#qd .bar{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 16px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:14px}
+#qd .tabs{display:flex;gap:22px}
+#qd .tab{position:relative;padding:2px 1px 10px;font-size:14.5px;font-weight:650;color:var(--faint)}
+#qd .tab:hover{color:var(--text)}
+#qd .tab[aria-selected="true"]{color:var(--accent-ink);font-weight:750}
+#qd .tab[aria-selected="true"]::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--accent)}
+#qd .filters{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding-bottom:8px}
+#qd .flab{font-size:11.5px;font-weight:650;color:var(--faint)}
+#qd .seg{display:inline-flex;padding:2px;border-radius:7px;border:1px solid var(--line);gap:1px;background:var(--surface)}
+#qd .seg button{padding:2px 9px;border-radius:5px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+#qd .seg button:hover{background:var(--hover);color:var(--text)}
+#qd .seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-ink);font-weight:700}
+#qd .seg button.is-past{color:var(--faint);font-style:italic}
+#qd .fnote{font-size:11.5px;color:var(--faint)}
+
+/* 본문 높이: 탭마다 같은 틀을 채우도록 마지막 줄이 남은 높이를 차지 */
+#qd main{flex:1;display:flex;flex-direction:column}
+#qd .view{flex:1;display:flex;flex-direction:column;gap:12px}
+#qd .grow{flex:1}
+#qd .g{display:grid;gap:12px;align-items:stretch}
+#qd .g-11{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#qd .g-21{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+#qd .g > *{min-width:0}
+#qd .col{display:flex;flex-direction:column;gap:12px;min-width:0}
+#qd .col > .grow{flex:1}
+#qd .panel{border:1px solid var(--line);border-radius:8px;padding:16px 18px;background:var(--surface)}
+#qd .ph{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+#qd .ph h3{font-size:14.5px;font-weight:700}
+#qd .ph p{font-size:12px;color:var(--faint);margin-top:2px}
+#qd .ph p b{color:var(--text);font-weight:650}
+#qd .ph__r{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#qd .go{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--accent);white-space:nowrap;padding:2px 6px;border-radius:5px}
+#qd .go:hover{background:var(--accent-wash);text-decoration:underline;text-underline-offset:2px}
+#qd .go svg{width:11px;height:11px}
+#qd .panel.fill{display:flex;flex-direction:column}
+#qd .panel.fill .fillbox{flex:1;display:flex}
+#qd .panel.fill .fillbox > table{height:100%}
+#qd .foot{font-size:11.5px;color:var(--faint);margin-top:10px}
+#qd .muted{color:var(--muted)}#qd .faint{color:var(--faint)}
+
+/* 핵심 지표 */
+#qd .kpis{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+#qd .kpi{flex:1 1 130px;padding:11px 16px;border-left:1px solid var(--line);margin-left:-1px;display:grid;gap:1px;align-content:start;min-width:0}
+#qd .kpi--lead{flex:1.3 1 170px;background:var(--accent-soft)}
+#qd .kpi__l{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
+#qd .kpi--lead .kpi__l{color:var(--accent-ink);font-weight:700}
+#qd .kpi__v{font-size:23px;font-weight:700;letter-spacing:-.02em;line-height:1.25}
+#qd .kpi--lead .kpi__v{font-size:30px;color:var(--accent-ink)}
+#qd .kpi__v small{font-size:12.5px;font-weight:500;color:var(--faint);margin-left:2px;letter-spacing:0}
+#qd .kpi__m{font-size:11.5px;color:var(--faint)}
+#qd .kpi__m b{color:var(--muted);font-weight:650}
+#qd .kpi--warn .kpi__v{color:var(--warn)}
+
+/* 점검 알림 한 줄 */
+#qd .alert{display:flex;align-items:center;flex-wrap:wrap;gap:6px 14px;padding:8px 14px;border-radius:8px;font-size:12.5px;border:1px solid var(--line);color:var(--muted)}
+#qd .alert.is-warn{background:var(--warn-soft);border-color:transparent;color:#5C3A12}
+#qd .alert__t{font-weight:750;color:var(--warn)}
+#qd .alert.is-ok .alert__t{color:var(--ok)}
+#qd .alert__i{display:inline-flex;align-items:center;gap:4px}
+#qd .alert__i b{font-weight:750}
+#qd .alert__i a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
+#qd .alert__ok{color:var(--faint);margin-left:auto}
+
+/* 범례, 스와치 */
+#qd .legend{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:11.5px;color:var(--muted)}
+#qd .legend span{display:inline-flex;align-items:center;gap:5px}
+#qd .sw{width:10px;height:10px;border-radius:2px;display:inline-block;flex:0 0 auto}
+#qd .hatch{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.6) 0 2px,transparent 2px 5px)}
+#qd .hatch-dark{background-image:repeating-linear-gradient(135deg,rgba(0,0,0,.16) 0 1px,transparent 1px 4px)}
+
+/* 파트별 막대 */
+#qd .hbars{display:grid;gap:9px}
+#qd .hbar{display:grid;grid-template-columns:52px minmax(0,1fr) 46px;align-items:center;gap:4px 10px}
+#qd .hbar__n{font-size:13px;font-weight:650;color:var(--muted);line-height:1.15}
+#qd .hbar__n small{display:block;font-size:10.5px;font-weight:500;color:var(--faint)}
+#qd .hbar.is-lead .hbar__n{color:var(--text);font-weight:750}
+#qd .hbar.is-dim{opacity:.4}
+#qd .hbar__track{height:22px;border-radius:4px;background:var(--track);display:flex;gap:2px;overflow:hidden}
+#qd .hbar__seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;min-width:3px;overflow:hidden}
+#qd .hbar__seg.ink-dark{color:#2B1700}
+#qd .hbar__seg:first-child{border-radius:4px 0 0 4px}
+#qd .hbar__seg:last-child{border-radius:0 4px 4px 0}
+#qd .hbar__seg:only-child{border-radius:4px}
+#qd .hbar__tot{font-size:13.5px;font-weight:700;text-align:right}
+#qd .hbar__tot small{font-size:11px;font-weight:500;color:var(--faint);margin-left:1px}
+#qd .hbar__tot.is-zero{color:var(--faint);font-weight:500}
+#qd .hbar__cap{flex:1 1 0;min-width:0;align-self:center;padding-left:8px;font-size:11px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#qd .hbar__empty{font-size:11.5px;color:var(--faint);padding-left:8px;align-self:center}
+
+/* 월별 막대 */
+#qd .vchart__plot{position:relative;display:flex;align-items:flex-end;gap:5px;padding-left:24px;border-bottom:1px solid var(--line-strong)}
+#qd .vchart__grid{position:absolute;left:24px;right:0;height:1px;background:var(--line)}
+#qd .vchart__y{position:absolute;left:0;width:18px;text-align:right;font-size:10.5px;color:var(--faint);transform:translateY(-50%)}
+#qd .vcol{flex:1;min-width:8px;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative;z-index:1}
+#qd .vcol__bar{width:100%;max-width:26px;background:var(--trend);border-radius:3px 3px 0 0}
+#qd .vcol.is-peak .vcol__bar{background:var(--trend-peak)}
+#qd .vcol__v{font-size:11px;font-weight:600;color:var(--muted);margin-bottom:2px}
+#qd .vcol.is-peak .vcol__v{color:var(--accent-ink);font-weight:800}
+#qd .vcol__v.is-zero{color:var(--faint);font-weight:400}
+#qd .vchart__x{display:flex;gap:5px;padding-left:24px;margin-top:4px}
+#qd .vchart__x span{flex:1;min-width:8px;text-align:center;font-size:10.5px;color:var(--faint)}
+
+/* 표 */
+#qd .tbl{width:100%;font-size:13px}
+#qd .tbl thead th{font-size:11.5px;font-weight:600;color:var(--faint);padding:0 10px 7px;border-bottom:1px solid var(--line-strong);white-space:nowrap}
+#qd .tbl td,#qd .tbl tbody th{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+#qd .tbl tbody th{font-weight:650;color:var(--text);white-space:nowrap}
+#qd .tbl tr:last-child td,#qd .tbl tr:last-child th{border-bottom:0}
+#qd .tbl tbody tr:hover td,#qd .tbl tbody tr:hover th{background:var(--hover)}
+#qd .tbl .r{text-align:right}
+#qd .tbl .cur{background:var(--accent-wash);font-weight:750}
+#qd .tbl thead .cur{color:var(--accent-ink);box-shadow:inset 0 -2px 0 var(--accent)}
+#qd .tbl .total td,#qd .tbl .total th{font-weight:750;border-top:1px solid var(--line-strong)}
+#qd .tbl .more td{font-size:12px;color:var(--faint);padding-top:8px}
+#qd .ratebar{display:grid;grid-template-columns:minmax(50px,1fr) 32px;gap:8px;align-items:center}
+#qd .ratebar i{display:block;height:6px;border-radius:999px;background:var(--track);overflow:hidden}
+#qd .ratebar i b{display:block;height:100%;background:var(--accent);border-radius:999px}
+#qd .ratebar span{font-size:11.5px;color:var(--faint);text-align:right}
+
+/* 배지 */
+#qd .badge{display:inline-flex;align-items:center;gap:5px;height:20px;padding:0 8px 0 7px;border-radius:999px;font-size:11.5px;font-weight:650;white-space:nowrap;color:var(--muted);background:var(--surface-2)}
+#qd .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--faint)}
+#qd .badge--ok{color:var(--ok);background:var(--ok-soft)}#qd .badge--ok::before{background:var(--ok)}
+#qd .badge--warn{color:var(--warn);background:var(--warn-soft)}#qd .badge--warn::before{background:var(--warn)}
+#qd .badge--danger{color:var(--danger);background:var(--danger-soft)}#qd .badge--danger::before{background:var(--danger)}
+#qd .badge--active{color:var(--accent-ink);background:var(--accent-soft)}#qd .badge--active::before{background:var(--accent)}
+#qd .tg{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted);white-space:nowrap}
+
+/* 고정 지원 단계 */
+#qd .steps{display:inline-flex;gap:8px;flex-wrap:wrap}
+#qd .step{display:inline-flex;align-items:center;gap:3px;font-size:11.5px;color:var(--faint);white-space:nowrap}
+#qd .step i{width:13px;height:13px;border-radius:50%;border:1.5px dashed var(--deco);display:grid;place-items:center}
+#qd .step.is-done{color:var(--muted)}
+#qd .step.is-done i{border:0;background:var(--ok);color:#fff}
+#qd .step svg{width:8px;height:8px}
+
+/* 타임라인 */
+#qd .tl__row{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:center}
+#qd .tl__body{position:relative;display:grid;gap:6px;padding:4px 0 2px}
+#qd .tl__gridrow{position:absolute;inset:0;pointer-events:none}
+#qd .tl__grid{position:relative;height:100%;display:block}
+#qd .tl__grid i{position:absolute;top:0;bottom:0;width:1px;background:var(--line)}
+#qd .tl__now{position:absolute;top:-4px;bottom:-4px;border-left:1.5px dashed var(--text);opacity:.55}
+#qd .tl__months{position:relative;height:16px;display:block}
+#qd .tl__months span{position:absolute;font-size:11px;color:var(--faint);padding-left:3px;white-space:nowrap}
+#qd .tl__name b{font-size:13px;margin-right:6px}
+#qd .tl__name span{font-size:11.5px;color:var(--muted)}
+#qd .tl__name small{display:block;font-size:11px;color:var(--faint)}
+#qd .tl__track{position:relative;display:block;height:24px;border-radius:4px;background:var(--track)}
+#qd .tl__bar{position:absolute;top:3px;bottom:3px;border-radius:4px;display:flex;align-items:center;padding:0 7px;font-size:11px;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap}
+#qd .tl__bar.ink-dark{color:#2B1700}
+
+/* 앞으로 2주 */
+#qd .soon td:first-child{white-space:nowrap;font-weight:650}
+#qd .soon .dd{font-size:11px;color:var(--faint);font-weight:500;margin-left:4px}
+#qd .se{display:inline-block;font-size:11.5px;font-weight:700;padding:0 6px;border-radius:4px;line-height:19px}
+#qd .se--s{color:var(--accent-ink);background:var(--accent-soft)}
+#qd .se--e{color:var(--muted);background:var(--surface-2)}
+
+/* 링크 카드 */
+#qd .srcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+#qd .src{display:grid;gap:1px;padding:9px 12px;border-radius:7px;border:1px solid var(--line)}
+#qd .src:hover{background:var(--accent-wash);border-color:var(--accent-mid)}
+#qd .src b{font-size:13px;color:var(--accent-ink);display:inline-flex;align-items:center;gap:4px}
+#qd .src b svg{width:11px;height:11px}
+#qd .src span{font-size:11.5px;color:var(--faint)}
+
+#qd .empty{padding:10px 0 4px;font-size:12.5px;color:var(--muted)}
+#qd .empty b{display:block;font-size:13px;color:var(--text);margin-bottom:2px}
+
+#qd .tip{position:fixed;z-index:9;pointer-events:none;max-width:240px;padding:5px 8px;border-radius:6px;background:#2F3437;color:#FFFFFF;font-size:11.5px;opacity:0;transition:opacity .08s}
+#qd .tip.on{opacity:1}
+
+@media (max-width:860px){
+  #qd .g-11,#qd .g-21{grid-template-columns:1fr}
+  #qd .top{flex-direction:column}
+  #qd .nowbar{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #qd .nowbar__t{grid-column:1/-1}
+  #qd .stamp{align-items:flex-start;flex-direction:row}
+  #qd .srcs{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){#qd *{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="qd"></div>
+<script>
+(function(){
+'use strict';
+var D = {"updatedAt": "2026-12-08T16:06:00+09:00", "today": "2026-12-08", "lateMin": 30, "currentParts": ["MAG", "AA", "MX", "DW"], "support": [{"k": "gen", "part": "AA", "start": "2026-11-09", "end": "2026-12-18"}, {"k": "gen", "part": "AA", "start": "2026-10-21", "end": "2026-10-21"}, {"k": "gen", "part": "MAG", "start": "2026-10-15", "end": "2026-11-20"}, {"k": "gen", "part": "MX", "start": "2026-03-11", "end": "2026-03-11"}, {"k": "gen", "part": "XH", "start": "2026-03-17", "end": "2026-03-17"}, {"k": "gen", "part": "AA", "start": "2026-06-22", "end": "2026-06-30"}, {"k": "gen", "part": "DW", "start": "2026-01-19", "end": "2026-02-06"}, {"k": "gen", "part": "MX", "start": "2026-04-08", "end": "2026-04-08"}, {"k": "gen", "part": "AA", "start": "2026-07-10", "end": "2026-07-22"}, {"k": "gen", "part": "XH", "start": "2026-01-14", "end": "2026-01-14"}, {"k": "gen", "part": "XH", "start": "2026-06-16", "end": "2026-06-16"}, {"k": "gen", "part": "XH", "start": "2026-05-19", "end": "2026-05-19"}, {"k": "gen", "part": "MX", "start": "2026-02-06", "end": "2026-02-06"}, {"k": "gen", "part": "AA", "start": "2026-04-16", "end": "2026-04-30"}, {"k": "gen", "part": "XH", "start": "2026-04-21", "end": "2026-04-21"}, {"k": "gen", "part": "AA", "start": "2026-08-10", "end": "2026-08-27"}, {"k": "gen", "part": "MX", "start": "2026-01-12", "end": "2026-01-12"}], "fixed": [{"part": "MAG", "start": "2026-04-01", "end": "2026-06-30", "steps": [false, false, false], "stage": "closed"}], "long": [{"part": "AA", "start": "2026-05-26", "end": "2027-03-31", "stage": "active"}], "overdue": 0, "now": {"support": 2, "part": 1, "improve": 1, "research": 0, "inboxSupport": 1, "inboxResearch": 0}, "docs": [{"t": "기타", "shared": null, "wait": false}, {"t": "기타", "shared": "2026-09-01", "wait": false}, {"t": "R&D 요약", "shared": "2026-04-01", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-03-01", "wait": false}, {"t": "기타", "shared": "2024-08-01", "wait": false}, {"t": "기타", "shared": "2026-03-01", "wait": false}, {"t": "기타", "shared": "2025-01-01", "wait": false}, {"t": "R&D 요약", "shared": "2024-01-01", "wait": false}, {"t": "이슈 사례", "shared": "2026-05-01", "wait": false}, {"t": "기타", "shared": "2026-01-01", "wait": false}, {"t": "R&D 요약", "shared": "2023-04-01", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-09-01", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-08-01", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-08-01", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2025-01-01", "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2023-05-01", "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "wait": false}, {"t": "기타", "shared": "2025-01-01", "wait": false}, {"t": "기타", "shared": null, "wait": false}, {"t": "게임 분석서", "shared": "2025-04-01", "wait": false}, {"t": "게임 분석서", "shared": "2025-06-01", "wait": false}, {"t": "게임 분석서", "shared": "2026-01-01", "wait": false}, {"t": "게임 분석서", "shared": "2025-01-01", "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "wait": false}, {"t": "게임 분석서", "shared": "2026-01-01", "wait": false}, {"t": "게임 분석서", "shared": "2026-05-01", "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "wait": false}, {"t": "테스트 포인트", "shared": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "wait": false}, {"t": "테스트 포인트", "shared": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "wait": false}, {"t": "플레이 리포트", "shared": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "wait": false}, {"t": "버그 패턴 리포트", "shared": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": null, "wait": false}, {"t": "플레이 리포트", "shared": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": "2026-01-01", "wait": false}, {"t": "버그 패턴 리포트", "shared": "2026-01-01", "wait": false}, {"t": "게임 분석서", "shared": "2026-08-01", "wait": false}, {"t": "게임 분석서", "shared": "2026-03-01", "wait": false}, {"t": "게임 분석서", "shared": "2026-03-01", "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "wait": false}, {"t": "공통 체크리스트", "shared": null, "wait": false}], "wiki": [{"g": "신규 입사자", "edited": "2026-12-02"}, {"g": "신규 입사자", "edited": "2026-12-02"}, {"g": "가이드 문서", "edited": "2026-11-30"}, {"g": "가이드 문서", "edited": "2026-12-03"}, {"g": "가이드 문서", "edited": "2026-12-04"}, {"g": "가이드 문서", "edited": "2026-12-07"}, {"g": "신규 입사자", "edited": "2026-11-09"}, {"g": "파트 운영 문서", "edited": "2026-11-09"}, {"g": "파트 운영 문서", "edited": "2026-11-09"}, {"g": "파트 운영 문서", "edited": "2026-12-02"}, {"g": "파트 운영 문서", "edited": "2026-11-09"}, {"g": "파트 운영 문서", "edited": "2026-11-09"}, {"g": "파트 운영 문서", "edited": "2026-11-09"}, {"g": "파트 운영 문서", "edited": "2026-11-09"}, {"g": "가이드 문서", "edited": "2026-11-30"}, {"g": "가이드 문서", "edited": "2026-12-01"}], "cl": {"last": "2026-12-04", "cycle": 3}, "links": {"support": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "research": "https://app.notion.com/p/408dadb56b2f8169b3d7cf8f0f0b50fb", "lib": "https://app.notion.com/p/410dadb56b2f81629deaf75fe6601748", "wiki": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041", "tpl": "https://app.notion.com/p/413dadb56b2f813aaf13c6e54f3d2176"}, "views": {"now_support": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "now_part": "https://app.notion.com/p/408dadb56b2f81afbe90cd9085ed1975", "now_improve": "https://app.notion.com/p/408dadb56b2f81c19dddd36993ac4a77", "now_research": "https://app.notion.com/p/408dadb56b2f8169b3d7cf8f0f0b50fb", "now_inbox": "https://app.notion.com/p/408dadb56b2f8141a0aae381880c8e7d#e08ed0c7f93e4d19be323dfdd3829e4f", "fixed": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "long": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "analysis": "https://app.notion.com/p/410dadb56b2f81629deaf75fe6601748", "wiki": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041"}};
+var ROOT = document.getElementById('qd');
+if (!D) { ROOT.textContent = '데이터 없음'; return; }
+
+var TODAY = D.today, THIS_YEAR = +TODAY.slice(0,4), L = D.links, V = D.views;
+var EXT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>';
+var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+function go(href,label){ return '<a class="go" href="'+href+'" target="_blank" rel="noopener">'+label+EXT+'</a>'; }
+function mm(n){ return String(n).padStart(2,'0'); }
+function ym(s){ return String(s||'').slice(0,7); }
+function shiftYm(s,n){ var y=+s.slice(0,4), m=+s.slice(5,7)-1+n; y+=Math.floor(m/12); m=((m%12)+12)%12; return y+'-'+mm(m+1); }
+function monthsBetween(a,b){ return (+b.slice(0,4)-+a.slice(0,4))*12+(+b.slice(5,7)-+a.slice(5,7))+1; }
+function dot(s){ return String(s||'').replace(/-/g,'.'); }
+function md(s){ return (+s.slice(5,7))+'.'+(+s.slice(8,10)); }
+function pct(a,b){ return b?Math.round(a/b*100):0; }
+function badge(k,t){ return '<span class="badge badge--'+k+'">'+t+'</span>'; }
+function josa(w,a,b){ var c=String(w).slice(-1).charCodeAt(0); if(c>=0xAC00&&c<=0xD7A3) return (c-0xAC00)%28?a:b; return /[0136789LMNR]$/i.test(w)?a:b; }
+function dt(s){ var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
+function iso(d){ return d.getFullYear()+'-'+mm(d.getMonth()+1)+'-'+mm(d.getDate()); }
+function lastDay(ymS){ var d=new Date(+ymS.slice(0,4),+ymS.slice(5,7),0); return iso(d); }
+function weekdays(a,b){ var n=0, d=dt(a), e=dt(b); while(d<=e){ var w=d.getDay(); if(w&&w<6) n++; d.setDate(d.getDate()+1); } return n; }
+
+/* 지원 유형: 막대 쌓는 순서 고정 (일반 > 장기 > 자체 탐색 > 지원 요청 > 고정 > 미분류). 색은 노션 select 색 계열 */
+var SERIES = [
+  {k:'gen',  label:'일반 지원',   color:'var(--s-gen)'},
+  {k:'long', label:'장기 투입',   color:'var(--s-long)', dark:true},
+  {k:'self', label:'자체 탐색',   color:'var(--s-self)'},
+  {k:'req',  label:'지원 요청',   color:'var(--s-req)', cls:'hatch'},
+  {k:'fixed',label:'고정 지원',   color:'var(--s-fixed)'},
+  {k:'none', label:'유형 미분류', color:'var(--s-none)', dark:true, cls:'hatch-dark'}
+];
+var SB={}; SERIES.forEach(function(s){ SB[s.k]=s; });
+function sw(k){ var s=SB[k]; return '<i class="sw '+(s.cls||'')+'" style="background-color:'+s.color+'"></i>'; }
+
+var PRESETS=[{k:'year',l:'연간',m:[1,12]},{k:'h1',l:'상반기',m:[1,6]},{k:'h2',l:'하반기',m:[7,12]},{k:'q1',l:'1분기',m:[1,3]},{k:'q2',l:'2분기',m:[4,6]},{k:'q3',l:'3분기',m:[7,9]},{k:'q4',l:'4분기',m:[10,12]}];
+var S={tab:'support',year:THIS_YEAR,mode:'year',part:'all',metric:'count'};
+try { var t=localStorage.getItem('qd:tab'); if(t) S.tab=t; } catch(e) {}
+
+function range(){ var p=PRESETS.filter(function(x){return x.k===S.mode;})[0]; return {from:S.year+'-'+mm(p.m[0]), to:S.year+'-'+mm(p.m[1])}; }
+function periodLabel(){ return S.mode==='year'?S.year+'년':S.year+'년 '+PRESETS.filter(function(x){return x.k===S.mode;})[0].l; }
+function partLabel(){ return S.part==='all'?'전체 파트':S.part+' 파트'; }
+function overlaps(r,R){ return ym(r.start)<=R.to && ym(r.end||r.start)>=R.from; }
+function partOk(r){ return S.part==='all'||r.part===S.part; }
+function years(){ var ys={}; ys[THIS_YEAR]=1; D.support.concat(D.fixed,D.long).forEach(function(r){ for(var y=+r.start.slice(0,4); y<=+(r.end||r.start).slice(0,4); y++) ys[y]=1; }); D.docs.forEach(function(x){ if(x.shared) ys[+x.shared.slice(0,4)]=1; }); return Object.keys(ys).map(Number).sort(); }
+function parts(){ var extra=[]; D.support.concat(D.fixed,D.long).forEach(function(r){ if(D.currentParts.indexOf(r.part)<0&&extra.indexOf(r.part)<0) extra.push(r.part); }); return {cur:D.currentParts,past:extra}; }
+/* 건수: 기간과 겹치면 1건 / 투입 일수: 기간 안에 걸친 평일 수 */
+function measure(r,R){
+  if(S.metric==='count') return 1;
+  var a=r.start>R.from+'-01'?r.start:R.from+'-01', b=r.end<lastDay(R.to)?r.end:lastDay(R.to);
+  return a<=b?weekdays(a,b):0;
+}
+function tally(R,pf,useMetric){
+  var t={gen:0,self:0,req:0,none:0,fixed:0,long:0}, f=pf||partOk, m=useMetric?function(r){return measure(r,R);}:function(){return 1;};
+  D.support.forEach(function(r){ if(overlaps(r,R)&&f(r)) t[r.k]+=m(r); });
+  D.fixed.forEach(function(r){ if(overlaps(r,R)&&f(r)) t.fixed+=m(r); });
+  D.long.forEach(function(r){ if(overlaps(r,R)&&f(r)) t.long+=m(r); });
+  t.explore=t.self+t.req; t.total=t.gen+t.explore+t.none+t.fixed+t.long; return t;
+}
+function niceMax(v){ if(v<=5) return Math.max(v,1); var st=v<=10?2:v<=25?5:v<=50?10:v<=100?20:v<=250?50:100; return Math.ceil(v/st)*st; }
+function ticks(max){ var st=max<=6?1:max<=12?2:max<=30?5:max<=60?10:max<=120?20:max<=300?50:100, o=[]; for(var v=0;v<=max;v+=st) o.push(v); return o; }
+
+/* ── 데이터 기준 / 갱신 지연 (평일 10~19시 안에서 흐른 시간만 셈) ── */
+function workMinutes(a,b){
+  var n=0, d=new Date(a.getFullYear(),a.getMonth(),a.getDate());
+  while(d<=b){ var w=d.getDay(); if(w&&w<6){ var s=new Date(d), e=new Date(d); s.setHours(10,0,0,0); e.setHours(19,0,0,0);
+    var x=Math.max(s,a), y=Math.min(e,b); if(y>x) n+=(y-x)/60000; } d.setDate(d.getDate()+1); }
+  return n;
+}
+function stamp(){
+  var at=new Date(D.updatedAt), late=workMinutes(at,new Date())>D.lateMin;
+  return '<div class="stamp'+(late?' is-late':'')+'" title="평일 10~19시 10분마다 갱신"><span class="late">갱신 지연</span><span>데이터 기준 <b class="num">'+mm(at.getMonth()+1)+'.'+mm(at.getDate())+' '+mm(at.getHours())+':'+mm(at.getMinutes())+'</b></span></div>';
+}
+
+function top(){
+  var N=D.now;
+  function c(key,label,n,unit){ return '<a class="nowc'+(n?'':' is-zero')+'" href="'+V[key]+'" target="_blank" rel="noopener"><span>'+label+'</span><b class="num">'+n+'<small>'+unit+'</small></b></a>'; }
+  var ib=N.inboxSupport+N.inboxResearch;
+  return '<div class="top"><section class="nowbar" aria-label="지금 진행 중"><div class="nowbar__t">지금<br>진행 중</div>'+
+    c('now_support','지원 업무',N.support,'건')+c('now_part','파트 업무',N.part,'건')+c('now_improve','개선 업무',N.improve,'건')+
+    c('now_research','자료 조사 (공유 전)',N.research,'건')+
+    '<a class="nowc'+(ib?'':' is-zero')+'" href="'+V.now_inbox+'" target="_blank" rel="noopener"><span>접수 대기</span><b class="num pair"><span><em>지원</em>'+N.inboxSupport+'</span><span><em>자료</em>'+N.inboxResearch+'</span></b></a>'+
+    '</section>'+stamp()+'</div>';
+}
+
+function bar(){
+  var T=[['support','지원 현황'],['fixed','고정 지원 / 장기 투입'],['docs','문서 자산']];
+  var ys=years().slice().reverse(), P=parts(), docs=S.tab==='docs', f='';
+  if(ys.length>1) f+='<span class="flab">연도</span><div class="seg">'+ys.map(function(y){return '<button data-year="'+y+'" aria-pressed="'+(S.year===y)+'">'+y+'</button>';}).join('')+'</div>';
+  if(!docs){
+    f+='<span class="flab">기간</span><div class="seg">'+PRESETS.map(function(p){return '<button data-mode="'+p.k+'" aria-pressed="'+(S.mode===p.k)+'">'+p.l+'</button>';}).join('')+'</div>';
+    f+='<span class="flab">파트</span><div class="seg">'+['all'].concat(P.cur).map(function(p){return '<button data-part="'+p+'" aria-pressed="'+(S.part===p)+'">'+(p==='all'?'전체':p)+'</button>';}).join('')+
+      P.past.map(function(p){return '<button class="is-past" data-part="'+esc(p)+'" aria-pressed="'+(S.part===p)+'" title="운영 종료 파트">'+esc(p)+'</button>';}).join('')+'</div>';
+  } else f+='<span class="fnote">'+(ys.length>1?'':S.year+'년 기준. ')+'보유 건수는 연도와 관계없이 전체입니다</span>';
+  return '<div class="bar"><nav class="tabs" role="tablist">'+T.map(function(t){return '<button class="tab" role="tab" data-tab="'+t[0]+'" aria-selected="'+(S.tab===t[0])+'">'+t[1]+'</button>';}).join('')+'</nav><div class="filters">'+f+'</div></div>';
+}
+
+/* ── 점검 (경고가 있을 때만 한 줄 알림) ── */
+function nextStep(f){ return !f.steps[0]?'투입 준비':!f.steps[1]?'진행 기록':!f.steps[2]?'최종 산출물':''; }
+function clHealth(){
+  if(!D.cl.last) return {k:'warn',l:'갱신일 없음'};
+  var due=dt(D.cl.last); due.setMonth(due.getMonth()+D.cl.cycle);
+  var left=Math.round((due-dt(TODAY))/86400000);
+  return left<=0?{k:'danger',l:'점검일 지남 ('+dot(iso(due))+')'}:left<=30?{k:'warn',l:'점검 '+left+'일 남음'}:{k:'ok',l:'주기 내'};
+}
+function alertLine(t){
+  var R=range(), miss=D.fixed.filter(function(f){return overlaps(f,R)&&partOk(f)&&f.stage!=='closed'&&nextStep(f);}), cl=clHealth();
+  var items=[
+    {w:D.overdue>0, l:'상태 갱신 누락', n:D.overdue, d:'종료일이 지났는데 진행 / 정리', h:V.now_support},
+    {w:t.none>0, l:'유형 미분류', n:t.none, d:'업무 유형 / 테스트 유형 빈 값', h:L.support},
+    {w:miss.length>0, l:'고정 지원 단계 체크', n:miss.length, d:miss.map(function(f){return f.part+' '+nextStep(f);}).join(', '), h:V.fixed},
+    {w:cl.k!=='ok', l:'공통 체크리스트', n:null, d:cl.l, h:L.research}
+  ];
+  var warn=items.filter(function(x){return x.w;}), ok=items.filter(function(x){return !x.w;});
+  if(!warn.length) return '<div class="alert is-ok"><span class="alert__t">점검 이상 없음</span><span>'+ok.map(function(x){return x.l;}).join(' / ')+'</span></div>';
+  return '<div class="alert is-warn" role="status"><span class="alert__t">확인 필요</span>'+
+    warn.map(function(x){return '<span class="alert__i"><a href="'+x.h+'" target="_blank" rel="noopener">'+x.l+'</a>'+(x.n!=null?' <b class="num">'+x.n+'건</b>':'')+' <span>('+esc(x.d)+')</span></span>';}).join('')+
+    (ok.length?'<span class="alert__ok">정상: '+ok.map(function(x){return x.l;}).join(' / ')+'</span>':'')+'</div>';
+}
+
+/* ── 지원 현황 ── */
+function viewSupport(){
+  var R=range(), t=tally(R), hasPrev=years()[0]<S.year;
+  var p=tally({from:shiftYm(R.from,-12),to:shiftYm(R.to,-12)});
+  function share(n){ return t.total?'전체의 '+pct(n,t.total)+'%':'&nbsp;'; }
+  var kp='<section class="kpis"><div class="kpi kpi--lead"><span class="kpi__l">전체 지원</span><span class="kpi__v num">'+t.total+'<small>건</small></span><span class="kpi__m">'+
+      (hasPrev?'작년 같은 기간 <b>'+p.total+'건</b>':periodLabel()+', '+partLabel())+'</span></div>'+
+    '<div class="kpi"><span class="kpi__l">'+sw('gen')+'일반 지원</span><span class="kpi__v num">'+t.gen+'<small>건</small></span><span class="kpi__m">'+share(t.gen)+'</span></div>'+
+    '<div class="kpi"><span class="kpi__l">'+sw('self')+'탐색적 테스트</span><span class="kpi__v num">'+t.explore+'<small>건</small></span><span class="kpi__m">자체 탐색 <b>'+t.self+'</b> / 지원 요청 <b>'+t.req+'</b></span></div>'+
+    '<div class="kpi"><span class="kpi__l">'+sw('fixed')+'고정 지원</span><span class="kpi__v num">'+t.fixed+'<small>건</small></span><span class="kpi__m">'+share(t.fixed)+'</span></div>'+
+    '<div class="kpi"><span class="kpi__l">'+sw('long')+'장기 투입</span><span class="kpi__v num">'+t.long+'<small>건</small></span><span class="kpi__m">'+share(t.long)+'</span></div>'+
+    (t.none?'<div class="kpi kpi--warn"><span class="kpi__l">'+sw('none')+'유형 미분류</span><span class="kpi__v num">'+t.none+'<small>건</small></span><span class="kpi__m">유형 입력 필요</span></div>':'')+'</section>';
+  return '<div class="view">'+kp+alertLine(t)+'<div class="g g-11">'+partPanel(R)+monthPanel(R)+'</div>'+
+    '<div class="g g-11 grow">'+soonPanel()+(hasPrev?comparePanel():notePanel())+'</div></div>';
+}
+
+function partPanel(R){
+  var P=parts(), names=P.cur.concat(P.past), days=S.metric==='days', unit=days?'일':'건';
+  var rows=names.map(function(n){return {n:n,past:P.past.indexOf(n)>=0,t:tally(R,function(r){return r.part===n;},true)};}).filter(function(r){return !r.past||r.t.total;});
+  var max=niceMax(Math.max.apply(null,rows.map(function(r){return r.t.total;}).concat([1])));
+  var cur=rows.filter(function(r){return !r.past;}).sort(function(a,b){return b.t.total-a.t.total;});
+  var lead=cur[0]&&cur[0].t.total?cur.filter(function(r){return r.t.total===cur[0].t.total;}):[];
+  var used=SERIES.filter(function(s){return rows.some(function(r){return r.t[s.k];});});
+  var q=lead.length?'운영 중인 파트 중 <b>'+lead.map(function(r){return r.n;}).join(', ')+'</b>'+josa(lead[lead.length-1].n,'이','가')+' '+lead[0].t.total+unit+'로 가장 많습니다':periodLabel()+'에는 지원 기록이 없습니다';
+  var toggle='<div class="seg"><button data-metric="count" aria-pressed="'+!days+'">건수</button><button data-metric="days" aria-pressed="'+days+'">투입 일수</button></div>';
+  var body=rows.some(function(r){return r.t.total;})?'<div class="hbars">'+rows.map(function(r){
+      var dim=S.part!=='all'&&S.part!==r.n;
+      var segs=SERIES.filter(function(s){return r.t[s.k];});
+      var b=r.t.total?segs.map(function(s){var v=r.t[s.k], w=v/max*100;
+        return '<span class="hbar__seg '+(s.cls||'')+(s.dark?' ink-dark':'')+'" style="flex:0 0 calc('+w.toFixed(2)+'% - 2px);background-color:'+s.color+'" data-tip="'+r.n+' '+s.label+' '+v+unit+'">'+(w>=(days?12:9)?v:'')+'</span>';}).join(''):'<span class="hbar__empty">기록 없음</span>';
+      var hidden=segs.some(function(s){return r.t[s.k]/max*100<(days?12:9);});
+      var cap=(segs.length>1&&hidden)?'<span class="hbar__cap">'+segs.map(function(s){return s.label+' '+r.t[s.k];}).join(' / ')+'</span>':'';
+      return '<div class="hbar'+(dim?' is-dim':'')+(lead.indexOf(r)>=0?' is-lead':'')+'"><span class="hbar__n">'+esc(r.n)+(r.past?'<small>운영 종료</small>':'')+'</span><span class="hbar__track">'+b+cap+'</span>'+
+        '<span class="hbar__tot num'+(r.t.total?'':' is-zero')+'">'+r.t.total+'<small>'+unit+'</small></span></div>';
+    }).join('')+'</div>'
+    :'<p class="empty"><b>'+periodLabel()+'에는 지원 기록이 없습니다</b>다른 기간을 골라 보세요.</p>';
+  if(days) q='선택 기간 안에 걸친 평일 수입니다 (공휴일 / 투입 인원 수 미반영). '+q;
+  return '<section class="panel"><div class="ph"><div><h3>파트별 지원</h3><p>'+q+'</p></div><div class="ph__r">'+toggle+go(L.support,'지원 업무')+'</div></div>'+
+    '<div class="legend" style="margin-bottom:10px">'+used.map(function(s){return '<span>'+sw(s.k)+s.label+'</span>';}).join('')+'</div>'+body+
+'</section>';
+}
+
+function monthPanel(R){
+  var months=[],m=R.from; while(m<=R.to){months.push(m);m=shiftYm(m,1);}
+  var recs=D.support.concat(D.fixed,D.long).filter(partOk);
+  var data=months.map(function(x){return {m:x,n:recs.filter(function(r){return ym(r.start)===x;}).length};});
+  var sum=data.reduce(function(a,b){return a+b.n;},0), before=recs.filter(function(r){return ym(r.start)<R.from&&overlaps(r,R);}).length;
+  var max=niceMax(Math.max.apply(null,data.map(function(x){return x.n;}).concat([1]))), H=118, peak=Math.max.apply(null,data.map(function(x){return x.n;}));
+  var pk=data.filter(function(x){return x.n===peak&&peak;});
+  var q=sum?'<b>'+pk.map(function(x){return (+x.m.slice(5))+'월';}).join(', ')+'</b>에 '+(pk.length>1?'각 ':'')+peak+'건으로 가장 많습니다':'선택한 기간에 착수한 지원이 없습니다';
+  return '<section class="panel"><div class="ph"><div><h3>월별 지원 착수</h3><p>시작한 달에 1건씩 셉니다. '+q+'</p></div></div>'+
+    '<div class="vchart__plot" style="height:'+(H+18)+'px">'+ticks(max).map(function(v){var y=H+18-v/max*H;return '<i class="vchart__grid" style="top:'+y+'px"></i><span class="vchart__y" style="top:'+y+'px">'+v+'</span>';}).join('')+
+    data.map(function(x){return '<div class="vcol'+(x.n&&x.n===peak?' is-peak':'')+'"><span class="vcol__v num'+(x.n?'':' is-zero')+'">'+x.n+'</span>'+(x.n?'<span class="vcol__bar" style="height:'+Math.round(x.n/max*H)+'px"></span>':'')+'</div>';}).join('')+'</div>'+
+    '<div class="vchart__x">'+data.map(function(x){return '<span>'+(+x.m.slice(5))+'월</span>';}).join('')+'</div>'+
+    '<p class="foot">'+partLabel()+', 착수 기준 '+sum+'건'+(before?'. 기간 전에 착수해 이어진 '+before+'건은 막대에 없고 전체 지원에는 들어갑니다':'')+'.</p></section>';
+}
+
+/* 앞으로 2주: 오늘부터 14일 안에 시작하거나 끝나는 건 (기간 필터와 관계없이 오늘 기준, 파트 필터는 적용) */
+function soonPanel(){
+  var lim=dt(TODAY); lim.setDate(lim.getDate()+14); var L2=iso(lim), ev=[];
+  function add(r,k){ if(!partOk(r)) return;
+    if(r.start>=TODAY&&r.start<=L2) ev.push({d:r.start,se:'s',part:r.part,k:k});
+    if(r.end>=TODAY&&r.end<=L2&&r.end!==r.start) ev.push({d:r.end,se:'e',part:r.part,k:k});
+    if(r.end===r.start&&r.start>=TODAY&&r.start<=L2) ev[ev.length-1].se='se'; }
+  D.support.forEach(function(r){add(r,r.k);}); D.fixed.forEach(function(r){add(r,'fixed');}); D.long.forEach(function(r){add(r,'long');});
+  ev.sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:(a.se==='e'?-1:1);});
+  var W='일월화수목금토', CAP=7, shown=ev.slice(0,CAP);
+  var se={s:['시작','s'],e:['종료','e'],se:['하루','s']};
+  return '<section class="panel"><div class="ph"><div><h3>앞으로 2주</h3><p>오늘('+md(TODAY)+')부터 '+md(L2)+'까지 시작하거나 끝나는 지원입니다. 기간 필터와 관계없이 오늘 기준입니다</p></div>'+go(V.now_support,'노션에서 보기')+'</div>'+
+    (ev.length?'<table class="tbl soon"><thead><tr><th>날짜</th><th>시작 / 종료</th><th>파트</th><th>유형</th></tr></thead><tbody>'+
+      shown.map(function(x){var d=dt(x.d);return '<tr><td>'+md(x.d)+'<span class="dd">('+W[d.getDay()]+')</span></td><td><span class="se se--'+se[x.se][1]+'">'+se[x.se][0]+'</span></td><td>'+esc(x.part)+'</td><td><span class="tg">'+sw(x.k)+SB[x.k].label+'</span></td></tr>';}).join('')+
+      (ev.length>CAP?'<tr class="more"><td colspan="4">외 '+(ev.length-CAP)+'건은 노션 목록에서 확인합니다</td></tr>':'')+'</tbody></table>'
+     :'<p class="empty"><b>2주 안에 시작하거나 끝나는 지원이 없습니다</b>진행 예정 건은 지원 일정이 들어가야 여기에 보입니다.</p>')+'</section>';
+}
+function notePanel(){
+  var R=range(), t=tally(R), rows=[['일반 지원',t.gen,'gen'],['탐색적 테스트',t.explore,'self'],['고정 지원',t.fixed,'fixed'],['장기 투입',t.long,'long']];
+  return '<section class="panel"><div class="ph"><div><h3>'+periodLabel()+' 유형 구성</h3><p>연도별 같은 기간 비교는 노션에 2년 이상 기록이 쌓이는 2027년부터 이 자리에 표시됩니다</p></div></div>'+
+    '<table class="tbl"><thead><tr><th>유형</th><th class="r">건수</th><th style="width:46%">비율</th></tr></thead><tbody>'+
+    rows.map(function(r){return '<tr><th><span class="tg">'+sw(r[2])+r[0]+'</span></th><td class="r">'+r[1]+'</td><td><span class="ratebar"><i><b style="width:'+pct(r[1],t.total)+'%"></b></i><span>'+pct(r[1],t.total)+'%</span></span></td></tr>';}).join('')+
+    '<tr class="total"><th>합계</th><td class="r">'+t.total+'</td><td class="faint">'+partLabel()+'</td></tr></tbody></table></section>';
+}
+function comparePanel(){
+  var ys=years(), cur=range(), W=ys.map(function(y){var k=(y-S.year)*12;return {y:y,t:tally({from:shiftYm(cur.from,k),to:shiftYm(cur.to,k)})};});
+  var ci=W.map(function(w){return w.y;}).indexOf(S.year), pi=ci-1, rows=[['total','전체 지원'],['gen','일반 지원'],['explore','탐색적 테스트'],['fixed','고정 지원'],['long','장기 투입']];
+  function dl(a,b){var x=b-a;return x?(x>0?'+':'')+x:'0';}
+  return '<section class="panel"><div class="ph"><div><h3>연도별 같은 기간 비교</h3><p>해마다 같은 달 범위를 비교합니다</p></div></div><table class="tbl"><thead><tr><th>항목</th>'+
+    W.map(function(w,i){return '<th class="r'+(i===ci?' cur':'')+'">'+w.y+'</th>';}).join('')+(pi>=0?'<th class="r">증감</th>':'')+'</tr></thead><tbody>'+
+    rows.map(function(r){return '<tr'+(r[0]==='total'?' class="total"':'')+'><th>'+r[1]+'</th>'+W.map(function(w,i){return '<td class="r'+(i===ci?' cur':'')+'">'+w.t[r[0]]+'</td>';}).join('')+(pi>=0?'<td class="r">'+dl(W[pi].t[r[0]],W[ci].t[r[0]])+'</td>':'')+'</tr>';}).join('')+'</tbody></table></section>';
+}
+
+/* ── 고정 지원 / 장기 투입 ── */
+var STAGE={prep:['투입 준비',''],active:['지원 진행','active'],closed:['지원 종료','ok']};
+var LSTAGE={prep:['투입 예정',''],active:['투입 중','active'],closed:['투입 종료','ok']};
+function viewFixed(){
+  var R=range();
+  var fx=D.fixed.filter(function(r){return overlaps(r,R)&&partOk(r);}).sort(function(a,b){return a.start<b.start?1:-1;});
+  var lg=D.long.filter(function(r){return overlaps(r,R)&&partOk(r);}).sort(function(a,b){return a.start<b.start?1:-1;});
+  var kp='<section class="kpis"><div class="kpi kpi--lead"><span class="kpi__l">고정 지원</span><span class="kpi__v num">'+fx.length+'<small>건</small></span><span class="kpi__m">'+periodLabel()+', '+partLabel()+'</span></div>'+
+    ['prep','active','closed'].map(function(k){return '<div class="kpi"><span class="kpi__l">'+badge(STAGE[k][1]||'x',STAGE[k][0])+'</span><span class="kpi__v num">'+fx.filter(function(f){return f.stage===k;}).length+'<small>건</small></span></div>';}).join('')+
+    '<div class="kpi"><span class="kpi__l">'+sw('long')+'장기 투입</span><span class="kpi__v num">'+lg.length+'<small>건</small></span><span class="kpi__m">지금 투입 중 <b>'+lg.filter(function(f){return f.stage==='active';}).length+'건</b></span></div></section>';
+  var st=function(ok,l){return '<span class="step'+(ok?' is-done':'')+'"><i>'+(ok?CHECK:'')+'</i>'+l+'</span>';};
+  var CAP=6;
+  var ft='<section class="panel"><div class="ph"><div><h3>고정 지원 단계</h3><p>체크 0개 투입 준비 / 1~2개 지원 진행 / 3개 또는 종료일 지남 지원 종료</p></div>'+go(V.fixed,'담당자 보기')+'</div>'+
+    (fx.length?'<table class="tbl"><thead><tr><th>파트</th><th>일정</th><th>단계 체크</th><th>단계</th></tr></thead><tbody>'+fx.slice(0,CAP).map(function(f){
+      return '<tr><th>'+esc(f.part)+'</th><td class="num">'+md(f.start)+' ~ '+md(f.end)+'</td><td><span class="steps">'+st(f.steps[0],'투입 준비')+st(f.steps[1],'진행 기록')+st(f.steps[2],'최종 산출물')+'</span></td><td>'+badge(STAGE[f.stage][1]||'x',STAGE[f.stage][0])+'</td></tr>';
+    }).join('')+(fx.length>CAP?'<tr class="more"><td colspan="4">외 '+(fx.length-CAP)+'건은 노션 목록에서 확인합니다</td></tr>':'')+'</tbody></table>'
+    :'<p class="empty"><b>'+periodLabel()+' 고정 지원 기록이 없습니다</b>다른 기간을 골라 보세요.</p>')+'</section>';
+  var lt='<section class="panel"><div class="ph"><div><h3>프로젝트 장기 투입</h3><p>상태는 일정과 오늘 날짜로 정해집니다</p></div>'+go(V.long,'투입 인원 보기')+'</div>'+
+    (lg.length?'<table class="tbl"><thead><tr><th>파트</th><th>일정</th><th class="r">기간</th><th>상태</th></tr></thead><tbody>'+lg.slice(0,CAP).map(function(f){
+      return '<tr><th>'+esc(f.part)+'</th><td class="num">'+dot(f.start).slice(2)+' ~ '+dot(f.end).slice(2)+'</td><td class="r num">'+monthsBetween(f.start,f.end)+'개월</td><td>'+badge(LSTAGE[f.stage][1]||'x',LSTAGE[f.stage][0])+'</td></tr>';
+    }).join('')+'</tbody></table>':'<p class="empty"><b>'+periodLabel()+' 장기 투입 기록이 없습니다</b>다른 기간을 골라 보세요.</p>')+'</section>';
+  return '<div class="view">'+kp+timeline(fx,lg,R)+'<div class="g g-21 grow"><div class="col">'+ft+lt+'</div>'+monthsPanel(fx,lg,R)+'</div></div>';
+}
+/* 파트별 투입 개월: 선택 기간 안에 걸친 달 수 (고정 + 장기) */
+function monthsPanel(fx,lg,R){
+  function inMonths(f){ var a=ym(f.start)<R.from?R.from:ym(f.start), b=ym(f.end)>R.to?R.to:ym(f.end); return a<=b?monthsBetween(a,b):0; }
+  var P=parts(), names=P.cur.concat(P.past), rows=names.map(function(n){
+    var a=fx.filter(function(f){return f.part===n;}).reduce(function(s,f){return s+inMonths(f);},0), b=lg.filter(function(f){return f.part===n;}).reduce(function(s,f){return s+inMonths(f);},0);
+    return {n:n,fixed:a,long:b,t:a+b,past:P.past.indexOf(n)>=0};
+  }).filter(function(r){return !r.past||r.t;});
+  var max=niceMax(Math.max.apply(null,rows.map(function(r){return r.t;}).concat([1]))), total=rows.reduce(function(s,r){return s+r.t;},0);
+  return '<section class="panel"><div class="ph"><div><h3>파트별 투입 개월</h3><p>'+periodLabel()+' 안에 걸친 달 수입니다. 여러 건이 겹치면 더합니다</p></div><div class="legend"><span>'+sw('fixed')+'고정</span><span>'+sw('long')+'장기</span></div></div>'+
+    (total?'<div class="hbars">'+rows.map(function(r){
+      var seg=function(k,v){return v?'<span class="hbar__seg'+(SB[k].dark?' ink-dark':'')+'" style="flex:0 0 calc('+(v/max*100).toFixed(2)+'% - 2px);background-color:'+SB[k].color+'">'+(v/max>=.12?v:'')+'</span>':'';};
+      return '<div class="hbar'+(S.part!=='all'&&S.part!==r.n?' is-dim':'')+'"><span class="hbar__n">'+esc(r.n)+(r.past?'<small>운영 종료</small>':'')+'</span><span class="hbar__track">'+(r.t?seg('fixed',r.fixed)+seg('long',r.long)+((r.fixed&&r.long)?'<span class="hbar__cap">고정 '+r.fixed+' / 장기 '+r.long+'</span>':''):'<span class="hbar__empty">투입 없음</span>')+'</span><span class="hbar__tot num'+(r.t?'':' is-zero')+'">'+r.t+'<small>개월</small></span></div>';
+    }).join('')+'</div><p class="foot">합계 '+total+'개월. 투입 인원 수는 반영하지 않습니다.</p>'
+    :'<p class="empty"><b>'+periodLabel()+' 투입 기록이 없습니다</b>다른 기간을 골라 보세요.</p>')+'</section>';
+}
+function timeline(fx,lg,R){
+  var recs=fx.map(function(r){return {k:'fixed',r:r};}).concat(lg.map(function(r){return {k:'long',r:r};})).sort(function(a,b){return a.r.start<b.r.start?-1:1;});
+  var N=monthsBetween(R.from,R.to), months=[],m=R.from; while(m<=R.to){months.push(m);m=shiftYm(m,1);}
+  var nowIn=ym(TODAY)>=R.from&&ym(TODAY)<=R.to, nowPos=nowIn?((monthsBetween(R.from,ym(TODAY))-1)+(+TODAY.slice(8,10)-1)/31)/N*100:0, CAP=6;
+  var rows=recs.slice(-CAP).map(function(x){var f=x.r,s=SB[x.k];
+    var a=ym(f.start)<R.from?R.from:ym(f.start), b=ym(f.end)>R.to?R.to:ym(f.end), left=(monthsBetween(R.from,a)-1)/N*100, w=monthsBetween(a,b)/N*100, len=monthsBetween(ym(f.start),ym(f.end));
+    return '<div class="tl__row"><span class="tl__name"><b>'+esc(f.part)+'</b><span>'+s.label+'</span><small class="num">'+dot(f.start).slice(2)+' ~ '+dot(f.end).slice(2)+'</small></span><span class="tl__track"><span class="tl__bar'+(s.dark?' ink-dark':'')+'" style="left:'+left.toFixed(2)+'%;width:'+w.toFixed(2)+'%;background-color:'+s.color+'">'+(w>=8?len+'개월':'')+'</span></span></div>';}).join('');
+  var grid='<span class="tl__grid">'+months.map(function(x,i){return i?'<i style="left:'+(i/N*100)+'%"></i>':'';}).join('')+(nowIn?'<b class="tl__now" style="left:'+nowPos.toFixed(2)+'%"></b>':'')+'</span>';
+  return '<section class="panel"><div class="ph"><div><h3>투입 기간</h3><p>고정 지원 '+fx.length+'건, 장기 투입 '+lg.length+'건. 점선은 오늘입니다'+(recs.length>CAP?'. 최근 '+CAP+'건만 표시합니다':'')+'</p></div><div class="legend"><span>'+sw('fixed')+'고정 지원</span><span>'+sw('long')+'장기 투입</span></div></div>'+
+    (recs.length?'<div class="tl__row" style="margin-bottom:2px"><span></span><span class="tl__months">'+months.map(function(x,i){return '<span style="left:'+(i/N*100)+'%">'+(+x.slice(5))+'월</span>';}).join('')+'</span></div><div class="tl__body"><div class="tl__row tl__gridrow"><span></span>'+grid+'</div>'+rows+'</div>'
+     :'<p class="empty"><b>'+periodLabel()+' 투입 기록이 없습니다</b>다른 기간을 골라 보세요.</p>')+'</section>';
+}
+
+/* ── 문서 자산 ── */
+var DOC_ORDER=['게임 분석서','플레이 리포트','테스트 포인트','버그 패턴 리포트','시장 / 규제 자료','이슈 사례','R&D 요약','프로세스 개선안','공통 체크리스트','기타'];
+function viewDocs(){
+  var y=String(S.year), docs=D.docs, sharedY=docs.filter(function(x){return x.shared&&x.shared.slice(0,4)===y;}), wait=docs.filter(function(x){return x.wait;}).length;
+  var types=DOC_ORDER.filter(function(t){return docs.some(function(x){return x.t===t;});}); docs.forEach(function(x){if(types.indexOf(x.t)<0) types.push(x.t);});
+  var cl=clHealth(), wikiLast=D.wiki.map(function(w){return w.edited;}).sort().pop();
+  var kp='<section class="kpis"><div class="kpi kpi--lead"><span class="kpi__l">자료 조사 보유</span><span class="kpi__v num">'+docs.length+'<small>건</small></span><span class="kpi__m">갱신 기록 행 제외</span></div>'+
+    '<div class="kpi"><span class="kpi__l">파트 위키</span><span class="kpi__v num">'+D.wiki.length+'<small>건</small></span><span class="kpi__m">최근 편집 <b>'+dot(wikiLast||'-').slice(2)+'</b></span></div>'+
+    '<div class="kpi"><span class="kpi__l">'+S.year+'년 QA실 공유</span><span class="kpi__v num">'+sharedY.length+'<small>건</small></span><span class="kpi__m">공유월 기준</span></div>'+
+    '<div class="kpi'+(wait?' kpi--warn':'')+'"><span class="kpi__l">공유 대기</span><span class="kpi__v num">'+wait+'<small>건</small></span><span class="kpi__m">작업 완료 / 리뷰 완료</span></div>'+
+    '<div class="kpi"><span class="kpi__l">공통 체크리스트</span><span class="kpi__v" style="font-size:16px;padding:3px 0">'+badge(cl.k,cl.l)+'</span><span class="kpi__m">마지막 갱신 <b>'+dot(D.cl.last||'-').slice(2)+'</b></span></div></section>';
+  var maxN=Math.max.apply(null,types.map(function(t){return docs.filter(function(x){return x.t===t;}).length;}).concat([1]));
+  var tbl='<section class="panel fill"><div class="ph"><div><h3>산출물 유형별</h3><p>요청서 단계 행과 갱신 기록 행은 세지 않습니다</p></div>'+go(V.analysis,'QA 자료실')+'</div>'+
+    '<div class="fillbox"><table class="tbl"><thead><tr><th>유형</th><th class="r">보유</th><th class="r">공유 대기</th><th class="r">'+S.year+' 공유</th><th style="width:30%">보유 비중</th></tr></thead><tbody>'+
+    types.map(function(t){var ds=docs.filter(function(x){return x.t===t;}), n=ds.length, w=ds.filter(function(x){return x.wait;}).length, s=sharedY.filter(function(x){return x.t===t;}).length;
+      return '<tr><th>'+esc(t)+'</th><td class="r">'+n+'</td><td class="r">'+w+'</td><td class="r">'+s+'</td><td><span class="ratebar"><i><b style="width:'+(n/maxN*100)+'%"></b></i><span>'+pct(n,docs.length)+'%</span></span></td></tr>';}).join('')+
+    '<tr class="total"><th>합계</th><td class="r">'+docs.length+'</td><td class="r">'+wait+'</td><td class="r">'+sharedY.length+'</td><td></td></tr></tbody></table></div></section>';
+  var months=[]; for(var i=1;i<=12;i++) months.push(y+'-'+mm(i));
+  var mdat=months.map(function(m){return {m:m,n:sharedY.filter(function(x){return ym(x.shared)===m;}).length};}), mx=niceMax(Math.max.apply(null,mdat.map(function(x){return x.n;}).concat([1]))), H=96, pk=Math.max.apply(null,mdat.map(function(x){return x.n;}));
+  var mon='<section class="panel"><div class="ph"><div><h3>월별 QA실 공유</h3><p>'+S.year+'년, 공유월 기준. 다시 공유한 자료는 마지막 달에만 셉니다</p></div></div>'+
+    '<div class="vchart__plot" style="height:'+(H+18)+'px">'+ticks(mx).map(function(v){var yy=H+18-v/mx*H;return '<i class="vchart__grid" style="top:'+yy+'px"></i><span class="vchart__y" style="top:'+yy+'px">'+v+'</span>';}).join('')+
+    mdat.map(function(x){return '<div class="vcol'+(x.n&&x.n===pk?' is-peak':'')+'"><span class="vcol__v num'+(x.n?'':' is-zero')+'">'+x.n+'</span>'+(x.n?'<span class="vcol__bar" style="height:'+Math.round(x.n/mx*H)+'px"></span>':'')+'</div>';}).join('')+'</div>'+
+    '<div class="vchart__x">'+mdat.map(function(x){return '<span>'+(+x.m.slice(5))+'</span>';}).join('')+'</div></section>';
+  var gs=['파트 운영 문서','가이드 문서','신규 입사자']; D.wiki.forEach(function(w){if(gs.indexOf(w.g)<0) gs.push(w.g);});
+  var wk='<section class="panel grow"><div class="ph"><div><h3>파트 위키</h3><p>점검 주기 없이 최종 편집일만 봅니다</p></div>'+go(V.wiki,'문서 목록')+'</div>'+
+    '<table class="tbl"><thead><tr><th>구분</th><th class="r">문서</th><th class="r">최근 편집</th></tr></thead><tbody>'+
+    gs.map(function(g){var ws=D.wiki.filter(function(w){return w.g===g;}), last=ws.map(function(w){return w.edited;}).sort().pop();return '<tr><th>'+esc(g)+'</th><td class="r">'+ws.length+'</td><td class="r">'+dot(last||'-')+'</td></tr>';}).join('')+'</tbody></table>'+
+    '<div class="srcs"><a class="src" href="'+L.lib+'" target="_blank" rel="noopener"><b>QA 자료실'+EXT+'</b><span>자료 조사 산출물</span></a>'+
+    '<a class="src" href="'+L.wiki+'" target="_blank" rel="noopener"><b>파트 위키'+EXT+'</b><span>운영 / 가이드 / 신규 입사자</span></a>'+
+    '<a class="src" href="'+L.tpl+'" target="_blank" rel="noopener"><b>HTML 템플릿 모음'+EXT+'</b><span>산출물 HTML 초안 도구</span></a></div></section>';
+  return '<div class="view">'+kp+'<div class="g g-11 grow">'+tbl+'<div class="col">'+mon+wk+'</div></div></div>';
+}
+
+/* ── 그리기 ── */
+function render(){
+  var ys=years(); if(ys.indexOf(S.year)<0) S.year=THIS_YEAR;
+  ROOT.innerHTML=top()+bar()+'<main>'+({support:viewSupport,fixed:viewFixed,docs:viewDocs}[S.tab]||viewSupport)()+'</main><div class="tip" id="qd-tip"></div>';
+  bind();
+}
+function bind(){
+  ROOT.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){S.tab=b.dataset.tab;try{localStorage.setItem('qd:tab',S.tab);}catch(e){}render();};});
+  ROOT.querySelectorAll('[data-year]').forEach(function(b){b.onclick=function(){S.year=+b.dataset.year;render();};});
+  ROOT.querySelectorAll('[data-mode]').forEach(function(b){b.onclick=function(){S.mode=b.dataset.mode;render();};});
+  ROOT.querySelectorAll('[data-part]').forEach(function(b){b.onclick=function(){S.part=b.dataset.part;render();};});
+  ROOT.querySelectorAll('[data-metric]').forEach(function(b){b.onclick=function(){S.metric=b.dataset.metric;render();};});
+  var tip=document.getElementById('qd-tip');
+  ROOT.querySelectorAll('[data-tip]').forEach(function(el){
+    el.addEventListener('mousemove',function(e){tip.textContent=el.dataset.tip;tip.classList.add('on');tip.style.left=Math.min(e.clientX+12,window.innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(e.clientY+14)+'px';});
+    el.addEventListener('mouseleave',function(){tip.classList.remove('on');});
+  });
+}
+render();
+setInterval(function(){ var s=ROOT.querySelector('.stamp'); if(s) s.outerHTML=stamp(); }, 60000);
+})();
+</script>
+</body>
+</html>
