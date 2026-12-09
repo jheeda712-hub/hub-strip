@@ -15,13 +15,14 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
   --deco:#C9CCD1;                                           /* 장식 선 전용 (글자에 쓰지 않음) */
   --accent:#3A5F95;--accent-ink:#28456C;--accent-mid:#A9C3DC;--accent-soft:#E7F3F8;--accent-wash:#F3F8FB;
   --ok:#2E7D4F;--ok-soft:#E5F2EA;--warn:#B25B0E;--warn-soft:#FBECDD;--danger:#B4322C;--danger-soft:#FBE4E2;
-  /* 지원 유형 = 노션 select 색 계열: 일반 파랑 / 장기 주황 / 탐색적 보라(지원 요청은 빗금) / 고정 초록 / 미분류 회색 빗금 */
-  --s-gen:#2E78C2;--s-long:#DE7420;--s-self:#9256C9;--s-req:#9256C9;--s-fixed:#2B9A66;--s-none:#B8BDC7;
+  /* 지원 유형 = 노션 select 색 계열: 일반 파랑 / 장기 주황 / 탐색적 보라(자체 탐색 진하게, 지원 요청 연하게 + 빗금) / 고정 초록 / 미분류 회색 빗금
+     대비: 흰 글자/자체 탐색 6.4:1, 진한 글자/지원 요청 7.4:1, 자체 탐색/지원 요청 3.4:1 (같은 색상, 명도만 달라 색각 이상에서도 구분) */
+  --s-gen:#2E78C2;--s-long:#DE7420;--s-self:#7A44B0;--s-req:#CDB2EC;--s-req-ink:#3A1D5E;--s-fixed:#2B9A66;--s-none:#B8BDC7;
   --trend:#C5D3E3;--trend-peak:#3A5F95;--track:#F1F1EF;
   --r:10px;--gap:16px;
   font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
   font-size:14px;line-height:1.55;color:var(--text);-webkit-font-smoothing:antialiased;word-break:keep-all;
-  box-sizing:border-box;width:100%;padding:2px 2px 12px
+  box-sizing:border-box;width:max(60%, min(100%, 1080px));margin:0;padding:2px 2px 12px;container-type:inline-size
 }
 #qd *,#qd *::before,#qd *::after{box-sizing:border-box}
 #qd h3,#qd p{margin:0}
@@ -72,6 +73,18 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
 #qd .chip.wide{grid-column:1/-1}
 #qd .chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-mid);color:var(--accent-ink);font-weight:700}
 #qd .chip.is-past{font-style:italic;color:var(--faint)}
+#qd .chips.is-off .chip{opacity:.45}
+#qd .cust{display:grid;gap:6px;padding:8px;border:1px solid var(--accent-mid);border-radius:8px;background:var(--surface)}
+#qd .cust__l{display:grid;grid-template-columns:30px 1fr 1fr;gap:4px;align-items:center;font-size:12px;color:var(--muted);font-weight:600}
+#qd .cust select{font:inherit;font-size:12.5px;padding:3px 4px;border:1px solid var(--line);border-radius:6px;background:var(--surface);color:var(--text)}
+#qd .rng{font-size:12px;color:var(--faint);padding:0 4px}
+#qd .rng b{color:var(--accent-ink);font-weight:700}
+#qd .reset{font-size:12px;font-weight:600;color:var(--accent);padding:2px 4px;align-self:flex-start}
+#qd .reset:hover{text-decoration:underline;text-underline-offset:2px}
+#qd .vh__d{font-size:13px;color:var(--muted);margin:-8px 2px 14px}
+#qd .basis{display:flex;gap:10px;align-items:flex-start;padding:10px 16px;border-radius:var(--r);background:var(--surface-2);font-size:12.5px;color:var(--muted);line-height:1.6}
+#qd .basis b{color:var(--text);font-weight:700;white-space:nowrap}
+#qd .span{display:inline-block;margin-left:6px;padding:0 6px;border-radius:4px;font-size:11px;font-weight:700;line-height:18px;color:var(--warn);background:var(--warn-soft);white-space:nowrap;vertical-align:1px}
 #qd .snote{font-size:12px;color:var(--faint);line-height:1.5;padding:0 4px}
 #qd .snote b{color:var(--muted);font-weight:650}
 
@@ -108,8 +121,8 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
 #qd .muted{color:var(--muted)}#qd .faint{color:var(--faint)}
 
 /* 핵심 지표 */
-#qd .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-#qd .kpi{padding:16px 20px;border-left:1px solid var(--line);display:grid;gap:3px;align-content:start;min-width:0}
+#qd .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+#qd .kpi{padding:14px 16px;border-left:1px solid var(--line);display:grid;gap:3px;align-content:start;min-width:0}
 #qd .kpi:first-child{border-left:0}
 #qd .kpi--lead{background:var(--accent-soft)}
 #qd .kpi__l{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
@@ -148,6 +161,7 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
 #qd .hbar__track{height:26px;border-radius:5px;background:var(--track);display:flex;gap:2px;overflow:hidden}
 #qd .hbar__seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;color:#fff;min-width:3px;overflow:hidden}
 #qd .hbar__seg.ink-dark{color:#2B1700}
+#qd .hbar__seg.ink-req{color:var(--s-req-ink)}
 #qd .hbar__seg:first-child{border-radius:5px 0 0 5px}
 #qd .hbar__seg:last-child{border-radius:0 5px 5px 0}
 #qd .hbar__seg:only-child{border-radius:5px}
@@ -181,6 +195,8 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
 #qd .tbl tr:last-child td,#qd .tbl tr:last-child th{border-bottom:0}
 #qd .tbl tbody tr:hover td,#qd .tbl tbody tr:hover th{background:var(--hover)}
 #qd .tbl .r{text-align:right}
+#qd .tbl td.num{white-space:nowrap}
+#qd .steps{flex-wrap:nowrap}
 #qd .tbl .cur{background:var(--accent-wash);font-weight:750}
 #qd .tbl thead .cur{color:var(--accent-ink);box-shadow:inset 0 -2px 0 var(--accent)}
 #qd .tbl .total td,#qd .tbl .total th{font-weight:750;border-top:1px solid var(--line-strong)}
@@ -245,10 +261,10 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
 #qd .tip.on{opacity:1}
 
 /* 좁은 화면: 사이드바를 위로 올리고 필터를 가로로 펼침 */
-@media (max-width:1100px){
+@container (max-width:980px){
   #qd .g-11,#qd .g-21{grid-template-columns:1fr}
 }
-@media (max-width:900px){
+@container (max-width:760px){
   #qd .shell{grid-template-columns:1fr}
   #qd .side{position:static;flex-direction:row;flex-wrap:wrap}
   #qd .sgrp{flex:1 1 200px}
@@ -259,6 +275,28 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
   #qd .stamp{align-items:flex-start;flex-direction:row}
   #qd .srcs{grid-template-columns:1fr}
 }
+/* 탭 건수 배지 / 점검 항목 / 템플릿 안내 / 증감 */
+#qd .navi b em{font-style:normal;display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:999px;background:var(--surface-2);font-size:11.5px;font-weight:700;line-height:18px;text-align:center;color:var(--muted);vertical-align:1px}
+#qd .navi[aria-selected="true"] b em{background:var(--accent-soft);color:var(--accent-ink)}
+#qd .dl{font-size:11.5px;font-weight:700;margin-left:4px;white-space:nowrap}
+#qd .dl.up{color:var(--ok)}#qd .dl.down{color:var(--danger)}#qd .dl.eq{color:var(--faint);font-weight:600}
+#qd a.kpi__v:hover{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+#qd .todo{display:grid;gap:2px}
+#qd .todo__row{display:grid;grid-template-columns:86px minmax(0,1fr) auto;gap:10px;align-items:start;padding:9px 0;border-bottom:1px solid var(--line)}
+#qd .todo__row:last-child{border-bottom:0}
+#qd .todo__t{font-size:13.5px;font-weight:650}
+#qd .todo__t .num{margin-left:4px;color:var(--muted)}
+#qd .todo__d{font-size:12px;color:var(--muted);margin-top:1px}
+#qd .todo__d small{color:var(--faint);font-size:11.5px}
+#qd .tplnote{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px;border:1px solid var(--accent-mid);border-radius:var(--r);background:var(--accent-wash)}
+#qd .tplnote p{font-size:13px;color:var(--muted)}
+#qd .tplnote p b{color:var(--text);font-weight:700}
+#qd .kind{font-size:12px;color:var(--muted);white-space:nowrap}
+#qd .stepn{display:block;font-size:11.5px;color:var(--faint);margin-top:2px}
+#qd .tbl tr.sep th,#qd .tbl tr.sep td{border-top:1px solid var(--line-strong)}
+#qd .tbl.tight td,#qd .tbl.tight tbody th{padding:10px 7px}
+#qd .tbl.tight thead th{padding:0 7px 9px}
+#qd .srcs.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (prefers-reduced-motion:reduce){#qd *{transition:none!important}}
 </style>
 </head>
@@ -267,7 +305,7 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
 <script>
 (function(){
 'use strict';
-var D = {"updatedAt": "2026-12-09T18:10:00+09:00", "today": "2026-12-09", "lateMin": 30, "currentParts": ["MAG", "AA", "MX", "DW"], "support": [{"k": "gen", "part": "AA", "start": "2026-11-09", "end": "2026-12-18"}, {"k": "gen", "part": "AA", "start": "2026-10-21", "end": "2026-10-21"}, {"k": "gen", "part": "MX", "start": "2026-12-10", "end": "2026-12-14"}, {"k": "gen", "part": "MAG", "start": "2026-10-15", "end": "2026-11-20"}, {"k": "gen", "part": "MX", "start": "2026-03-11", "end": "2026-03-11"}, {"k": "gen", "part": "XH", "start": "2026-03-17", "end": "2026-03-17"}, {"k": "gen", "part": "AA", "start": "2026-06-22", "end": "2026-06-30"}, {"k": "gen", "part": "DW", "start": "2026-01-19", "end": "2026-02-06"}, {"k": "gen", "part": "MX", "start": "2026-04-08", "end": "2026-04-08"}, {"k": "gen", "part": "AA", "start": "2026-07-10", "end": "2026-07-22"}, {"k": "gen", "part": "XH", "start": "2026-01-14", "end": "2026-01-14"}, {"k": "gen", "part": "XH", "start": "2026-06-16", "end": "2026-06-16"}, {"k": "gen", "part": "XH", "start": "2026-05-19", "end": "2026-05-19"}, {"k": "gen", "part": "MX", "start": "2026-02-06", "end": "2026-02-06"}, {"k": "gen", "part": "AA", "start": "2026-04-16", "end": "2026-04-30"}, {"k": "gen", "part": "XH", "start": "2026-04-21", "end": "2026-04-21"}, {"k": "gen", "part": "AA", "start": "2026-08-10", "end": "2026-08-27"}, {"k": "gen", "part": "MX", "start": "2026-01-12", "end": "2026-01-12"}], "fixed": [{"part": "MAG", "start": "2026-04-01", "end": "2026-06-30", "steps": [true, true, true], "stage": "closed"}], "long": [{"part": "AA", "start": "2026-05-26", "end": "2027-03-31", "stage": "active"}], "overdue": 0, "now": {"support": 3, "part": 1, "improve": 1, "research": 0, "inboxSupport": 0, "inboxResearch": 0}, "docs": [{"t": "기타", "shared": null, "upd": null, "wait": false}, {"t": "기타", "shared": "2026-09-01", "upd": null, "wait": false}, {"t": "R&D 요약", "shared": "2026-04-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-03-01", "upd": "2026-03-20", "wait": false}, {"t": "기타", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "기타", "shared": "2026-03-01", "upd": "2026-02-12", "wait": false}, {"t": "기타", "shared": "2025-01-01", "upd": "2026-01-23", "wait": false}, {"t": "R&D 요약", "shared": "2024-01-01", "upd": "2026-01-23", "wait": false}, {"t": "이슈 사례", "shared": "2026-05-01", "upd": "2026-05-01", "wait": false}, {"t": "기타", "shared": "2026-01-01", "upd": "2026-01-23", "wait": false}, {"t": "R&D 요약", "shared": "2023-04-01", "upd": "2026-03-23", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": "2026-01-23", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-09-01", "upd": "2026-09-15", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": "2026-01-23", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-08-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-08-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2025-01-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": "2026-04-01", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2023-05-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": "2026-01-23", "wait": false}, {"t": "기타", "shared": "2025-01-01", "upd": null, "wait": false}, {"t": "기타", "shared": null, "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2025-04-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2025-06-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2025-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-05-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": null, "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": null, "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": null, "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": null, "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": null, "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": null, "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-08-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-03-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-03-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "공통 체크리스트", "shared": null, "upd": "2026-12-04", "wait": false}], "wiki": [{"g": "신규 입사자", "edited": "2026-12-02", "created": null}, {"g": "신규 입사자", "edited": "2026-12-02", "created": null}, {"g": "가이드 문서", "edited": "2026-11-30", "created": "2026-11-30"}, {"g": "가이드 문서", "edited": "2026-12-03", "created": "2026-11-27"}, {"g": "가이드 문서", "edited": "2026-12-04", "created": "2026-11-18"}, {"g": "가이드 문서", "edited": "2026-12-07", "created": "2026-11-17"}, {"g": "신규 입사자", "edited": "2026-11-09", "created": null}, {"g": "파트 운영 문서", "edited": "2026-11-09", "created": null}, {"g": "파트 운영 문서", "edited": "2026-11-09", "created": null}, {"g": "파트 운영 문서", "edited": "2026-12-02", "created": null}, {"g": "파트 운영 문서", "edited": "2026-11-09", "created": null}, {"g": "파트 운영 문서", "edited": "2026-11-09", "created": null}, {"g": "파트 운영 문서", "edited": "2026-11-09", "created": null}, {"g": "파트 운영 문서", "edited": "2026-11-09", "created": null}, {"g": "가이드 문서", "edited": "2026-11-30", "created": null}, {"g": "가이드 문서", "edited": "2026-12-01", "created": "2026-11-03"}], "cl": {"last": "2026-12-04", "cycle": 3}, "links": {"support": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "research": "https://app.notion.com/p/408dadb56b2f8169b3d7cf8f0f0b50fb", "lib": "https://app.notion.com/p/410dadb56b2f81629deaf75fe6601748", "wiki": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041", "tpl": "https://app.notion.com/p/413dadb56b2f813aaf13c6e54f3d2176"}, "views": {"now_support": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "now_part": "https://app.notion.com/p/408dadb56b2f81afbe90cd9085ed1975", "now_improve": "https://app.notion.com/p/408dadb56b2f81c19dddd36993ac4a77", "now_research": "https://app.notion.com/p/408dadb56b2f8169b3d7cf8f0f0b50fb", "now_inbox": "https://app.notion.com/p/408dadb56b2f8141a0aae381880c8e7d#e08ed0c7f93e4d19be323dfdd3829e4f", "fixed": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "long": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "analysis": "https://app.notion.com/p/410dadb56b2f81629deaf75fe6601748", "wiki": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041"}};
+var D = {"updatedAt": "2026-12-09T18:20:00+09:00", "today": "2026-12-09", "lateMin": 30, "currentParts": ["MAG", "AA", "MX", "DW"], "support": [{"k": "gen", "part": "AA", "start": "2026-11-09", "end": "2026-12-18"}, {"k": "gen", "part": "AA", "start": "2026-10-21", "end": "2026-10-21"}, {"k": "gen", "part": "MX", "start": "2026-12-10", "end": "2026-12-14"}, {"k": "gen", "part": "MAG", "start": "2026-10-15", "end": "2026-11-20"}, {"k": "gen", "part": "MX", "start": "2026-03-11", "end": "2026-03-11"}, {"k": "gen", "part": "XH", "start": "2026-03-17", "end": "2026-03-17"}, {"k": "gen", "part": "AA", "start": "2026-06-22", "end": "2026-06-30"}, {"k": "gen", "part": "DW", "start": "2026-01-19", "end": "2026-02-06"}, {"k": "gen", "part": "MX", "start": "2026-04-08", "end": "2026-04-08"}, {"k": "gen", "part": "AA", "start": "2026-07-10", "end": "2026-07-22"}, {"k": "gen", "part": "XH", "start": "2026-01-14", "end": "2026-01-14"}, {"k": "gen", "part": "XH", "start": "2026-06-16", "end": "2026-06-16"}, {"k": "gen", "part": "XH", "start": "2026-05-19", "end": "2026-05-19"}, {"k": "gen", "part": "MX", "start": "2026-02-06", "end": "2026-02-06"}, {"k": "gen", "part": "AA", "start": "2026-04-16", "end": "2026-04-30"}, {"k": "gen", "part": "XH", "start": "2026-04-21", "end": "2026-04-21"}, {"k": "gen", "part": "AA", "start": "2026-08-10", "end": "2026-08-27"}, {"k": "gen", "part": "MX", "start": "2026-01-12", "end": "2026-01-12"}, {"k": "req", "part": "MAG", "start": "2025-02-12", "end": "2025-02-19"}, {"k": "req", "part": "MX", "start": "2025-04-25", "end": "2025-04-25"}, {"k": "self", "part": "MX", "start": "2025-10-09", "end": "2025-10-10"}, {"k": "req", "part": "MAG", "start": "2025-10-20", "end": "2025-11-03"}, {"k": "req", "part": "XH", "start": "2025-11-17", "end": "2025-11-17"}, {"k": "req", "part": "MX", "start": "2025-11-21", "end": "2025-11-26"}, {"k": "self", "part": "DW", "start": "2025-12-09", "end": "2025-12-09"}], "fixed": [{"part": "MAG", "start": "2026-04-01", "end": "2026-06-30", "steps": [true, true, true], "stage": "closed"}, {"part": "MX", "start": "2025-07-01", "end": "2025-09-30", "steps": [true, true, true], "stage": "closed"}], "long": [{"part": "AA", "start": "2026-05-26", "end": "2027-03-31", "stage": "active"}], "overdue": 0, "now": {"support": 3, "part": 1, "improve": 1, "research": 0, "inboxSupport": 0, "inboxResearch": 0}, "docs": [{"t": "기타", "shared": null, "upd": null, "wait": false}, {"t": "기타", "shared": "2026-09-01", "upd": null, "wait": false}, {"t": "R&D 요약", "shared": "2026-04-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-03-01", "upd": "2026-03-20", "wait": false}, {"t": "기타", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "기타", "shared": "2026-03-01", "upd": "2026-02-12", "wait": false}, {"t": "기타", "shared": "2025-01-01", "upd": "2026-01-23", "wait": false}, {"t": "R&D 요약", "shared": "2024-01-01", "upd": "2026-01-23", "wait": false}, {"t": "이슈 사례", "shared": "2026-05-01", "upd": "2026-05-01", "wait": false}, {"t": "기타", "shared": "2026-01-01", "upd": "2026-01-23", "wait": false}, {"t": "R&D 요약", "shared": "2023-04-01", "upd": "2026-03-23", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": "2026-01-23", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-09-01", "upd": "2026-09-15", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": "2026-01-23", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-08-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-08-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2025-01-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": "2026-04-01", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2023-05-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": "2026-01-23", "wait": false}, {"t": "기타", "shared": "2025-01-01", "upd": null, "wait": false}, {"t": "기타", "shared": null, "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2025-04-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2025-06-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2025-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-05-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": null, "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": null, "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": null, "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": null, "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": null, "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": null, "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-08-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-03-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-03-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "공통 체크리스트", "shared": null, "upd": "2026-12-04", "wait": false}], "wiki": [{"g": "신규 입사자", "created": null, "edited": null, "last": "2026-12-02"}, {"g": "신규 입사자", "created": null, "edited": null, "last": "2026-12-02"}, {"g": "가이드 문서", "created": "2026-11-30", "edited": "2026-11-30", "last": "2026-11-30"}, {"g": "가이드 문서", "created": "2026-11-27", "edited": "2026-12-03", "last": "2026-12-03"}, {"g": "가이드 문서", "created": "2026-11-18", "edited": "2026-12-04", "last": "2026-12-04"}, {"g": "가이드 문서", "created": "2026-11-17", "edited": "2026-12-07", "last": "2026-12-07"}, {"g": "신규 입사자", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": "2026-12-02", "last": "2026-12-02"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "가이드 문서", "created": null, "edited": "2026-11-30", "last": "2026-11-30"}, {"g": "가이드 문서", "created": "2026-11-03", "edited": "2026-12-01", "last": "2026-12-01"}], "cl": {"last": "2026-12-04", "cycle": 3}, "guideCycle": 12, "links": {"support": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "research": "https://app.notion.com/p/408dadb56b2f8169b3d7cf8f0f0b50fb", "lib": "https://app.notion.com/p/410dadb56b2f81629deaf75fe6601748", "wiki": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041", "tpl": "https://app.notion.com/p/413dadb56b2f813aaf13c6e54f3d2176"}, "views": {"now_support": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "now_part": "https://app.notion.com/p/408dadb56b2f81afbe90cd9085ed1975", "now_improve": "https://app.notion.com/p/408dadb56b2f81c19dddd36993ac4a77", "now_research": "https://app.notion.com/p/408dadb56b2f8169b3d7cf8f0f0b50fb", "now_inbox": "https://app.notion.com/p/408dadb56b2f8141a0aae381880c8e7d#e08ed0c7f93e4d19be323dfdd3829e4f", "fixed": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "long": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "analysis": "https://app.notion.com/p/410dadb56b2f81629deaf75fe6601748", "wiki": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041", "type_all": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_gen": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_explore": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_fixed": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_long": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_none": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_overdue": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_none": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_fixed": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_guide": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041", "recent_research": "https://app.notion.com/p/410dadb56b2f81629deaf75fe6601748", "recent_wiki": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041"}};
 var ROOT = document.getElementById('qd');
 if (!D) { ROOT.textContent = '데이터 없음'; return; }
 
@@ -283,6 +321,7 @@ function monthsBetween(a,b){ return (+b.slice(0,4)-+a.slice(0,4))*12+(+b.slice(5
 function dot(s){ return String(s||'').replace(/-/g,'.'); }
 function md(s){ return (+s.slice(5,7))+'.'+(+s.slice(8,10)); }
 function pct(a,b){ return b?Math.round(a/b*100):0; }
+function delta(a,b){ var x=b-a; return '<span class="dl '+(x>0?'up':x<0?'down':'eq')+'">'+(x>0?'+'+x:x<0?'−'+(-x):'±0')+'</span>'; }
 function badge(k,t){ return '<span class="badge badge--'+k+'">'+t+'</span>'; }
 function josa(w,a,b){ var c=String(w).slice(-1).charCodeAt(0); if(c>=0xAC00&&c<=0xD7A3) return (c-0xAC00)%28?a:b; return /[0136789LMNR]$/i.test(w)?a:b; }
 function dt(s){ var p=s.split('-'); return new Date(+p[0],+p[1]-1,+p[2]); }
@@ -295,7 +334,7 @@ var SERIES = [
   {k:'gen',  label:'일반 지원',   color:'var(--s-gen)'},
   {k:'long', label:'장기 투입',   color:'var(--s-long)', dark:true},
   {k:'self', label:'자체 탐색',   color:'var(--s-self)'},
-  {k:'req',  label:'지원 요청',   color:'var(--s-req)', cls:'hatch'},
+  {k:'req',  label:'지원 요청',   color:'var(--s-req)', ink:'ink-req', cls:'hatch-dark'},
   {k:'fixed',label:'고정 지원',   color:'var(--s-fixed)'},
   {k:'none', label:'유형 미분류', color:'var(--s-none)', dark:true, cls:'hatch-dark'}
 ];
@@ -303,15 +342,27 @@ var SB={}; SERIES.forEach(function(s){ SB[s.k]=s; });
 function sw(k){ var s=SB[k]; return '<i class="sw '+(s.cls||'')+'" style="background-color:'+s.color+'"></i>'; }
 
 var PRESETS=[{k:'year',l:'연간',m:[1,12]},{k:'h1',l:'상반기',m:[1,6]},{k:'h2',l:'하반기',m:[7,12]},{k:'q1',l:'1분기',m:[1,3]},{k:'q2',l:'2분기',m:[4,6]},{k:'q3',l:'3분기',m:[7,9]},{k:'q4',l:'4분기',m:[10,12]}];
-var S={tab:'support',year:THIS_YEAR,mode:'year',part:'all',metric:'count'};
+var S={tab:'support',year:THIS_YEAR,mode:'year',part:'all',metric:'count',cFrom:THIS_YEAR+'-01',cTo:THIS_YEAR+'-12'}; /* mode: year | h1 | h2 | q1~q4 | custom(월 직접 설정) */
 try { var t=localStorage.getItem('qd:tab'); if(t) S.tab=t; } catch(e) {}
 
-function range(){ var p=PRESETS.filter(function(x){return x.k===S.mode;})[0]; return {from:S.year+'-'+mm(p.m[0]), to:S.year+'-'+mm(p.m[1])}; }
-function periodLabel(){ return S.mode==='year'?S.year+'년':S.year+'년 '+PRESETS.filter(function(x){return x.k===S.mode;})[0].l; }
+function presetRange(k,y){ var p=PRESETS.filter(function(x){return x.k===k;})[0]||PRESETS[0]; return {from:y+'-'+mm(p.m[0]), to:y+'-'+mm(p.m[1])}; }
+/* 전체 = 이 탭에 기록이 있는 첫 해 1월 ~ 올해(미래 종료 기록이 있으면 그해) 12월 */
+function range(){ if(S.mode==='custom') return S.cFrom<=S.cTo?{from:S.cFrom,to:S.cTo}:{from:S.cTo,to:S.cFrom};
+  if(S.mode==='all'){ var ys=years(); return {from:ys[0]+'-01', to:ys[ys.length-1]+'-12'}; }
+  return presetRange(S.mode,S.year); }
+function freeYear(){ return S.mode==='custom'||S.mode==='all'; }
+function rangeTxt(R){ return dot(R.from)+' ~ '+dot(R.to); }
+function refYear(){ return S.mode==='all'?THIS_YEAR:+range().from.slice(0,4); }
+function periodLabel(){ if(S.mode==='all') return '전체 기간'; if(S.mode==='custom') return rangeTxt(range()); return S.mode==='year'?S.year+'년':S.year+'년 '+PRESETS.filter(function(x){return x.k===S.mode;})[0].l; }
+/* 기간 걸침: 시작이나 종료가 선택 기간 밖에 있는 기록 (기간과 겹치면 1건으로만 셈) */
+function spans(r,R){ return ym(r.start)<R.from || ym(r.end||r.start)>R.to; }
+function spanTag(r,R){ return spans(r,R)?'<span class="span" title="선택한 기간 밖까지 이어진 기록입니다. 기간과 겹쳐 1건으로 셉니다">기간 걸침</span>':''; }
+/* 월 축 이름: 연도가 바뀌는 범위면 첫 달과 1월에 연도를 붙임 */
+function mlab(m,R,i,suffix){ var cross=R.from.slice(0,4)!==R.to.slice(0,4), mo=+m.slice(5); return (cross&&(i===0||mo===1)?m.slice(2,4)+'.':'')+mo+(suffix||''); }
 function partLabel(){ return S.part==='all'?'전체 파트':S.part+' 파트'; }
 function overlaps(r,R){ return ym(r.start)<=R.to && ym(r.end||r.start)>=R.from; }
 function partOk(r){ return S.part==='all'||r.part===S.part; }
-var BASE_YEAR=2026, DOC_BASE_YEAR=2023; /* 지원 / 고정 탭은 노션 운영 시작 연도부터, 문서 자산 탭은 컨플 이관 공유 기록이 있는 2023년부터 */
+var BASE_YEAR=2025, DOC_BASE_YEAR=2023, WIKI_BASE_YEAR=2026; /* 지원 / 고정 탭은 컨플 결과서 기록이 있는 2025년부터(2025년은 컨펌본 스냅샷 고정값), 문서 자산 탭은 공유월 기록이 있는 2023년부터, 파트 위키는 노션 전환 2026년부터 */
 function years(tab){
   var ys={}, docs=(tab||S.tab)==='docs'; ys[THIS_YEAR]=1;
   if(docs){
@@ -335,6 +386,14 @@ function tally(R,pf,useMetric){
   D.long.forEach(function(r){ if(overlaps(r,R)&&f(r)) t.long+=m(r); });
   t.explore=t.self+t.req; t.total=t.gen+t.explore+t.none+t.fixed+t.long; return t;
 }
+function buckets(R){
+  var out=[], m;
+  if(monthsBetween(R.from,R.to)<=18){ m=R.from; while(m<=R.to){ out.push({from:m,to:m,m:m}); m=shiftYm(m,1); } out.yearly=false; return out; }
+  for(var y=+R.from.slice(0,4); y<=+R.to.slice(0,4); y++) out.push({from:y+'-01',to:y+'-12',y:y});
+  out.yearly=true; return out;
+}
+function bLab(b,R,i){ if(b.y) return String(b.y); var mo=+b.m.slice(5); if(monthsBetween(R.from,R.to)>12&&i&&mo!==1&&(i%3)) return ''; return mlab(b.m,R,i,'월'); }
+function inB(d,b){ var m=ym(d); return !!d&&m>=b.from&&m<=b.to; }
 function niceMax(v){ if(v<=5) return Math.max(v,1); var st=v<=10?2:v<=25?5:v<=50?10:v<=100?20:v<=250?50:100; return Math.ceil(v/st)*st; }
 function ticks(max){ var st=max<=6?1:max<=12?2:max<=30?5:max<=60?10:max<=120?20:max<=300?50:100, o=[]; for(var v=0;v<=max;v+=st) o.push(v); return o; }
 
@@ -362,13 +421,36 @@ function top(){
 }
 
 var TABS=[['support','지원 현황','유형 / 파트 / 월별 지원'],['fixed','고정 지원 / 장기 투입','단계 / 투입 기간'],['docs','문서 자산','자료 조사 / 파트 위키']];
+var TAB_DESC={support:'지원이 어떤 방식으로, 어느 파트에 이루어졌는지 봅니다.',
+  fixed:'고정 지원과 프로젝트 장기 투입의 기간, 고정 지원 산출물이 어디까지 쌓였는지 봅니다.',
+  docs:'QA실 누구나 찾아 쓸 수 있도록 남긴 문서가 기간 안에 얼마나 새로 쌓이고 고쳐졌는지 봅니다.'};
+/* 탭 건수 배지: 지금 고른 기간 / 파트 기준 (문서 자산은 파트 필터 없음) */
+function tabCount(k){
+  var keep=S.tab; S.tab=k; var R=range(), n;
+  if(k==='support') n=tally(R).total;
+  else if(k==='fixed') n=D.fixed.concat(D.long).filter(function(r){return overlaps(r,R)&&partOk(r);}).length;
+  else n=D.docs.filter(function(x){return docKind(x,R);}).length+D.wiki.filter(function(w){return wikiKind(w,R);}).length;
+  S.tab=keep; return n;
+}
 function side(){
   var ys=years().slice().reverse(), P=parts(), docs=S.tab==='docs';
   var h='<aside class="side" aria-label="보기와 필터"><div class="sgrp"><span class="slab">보기</span><nav class="nav" role="tablist">'+
-    TABS.map(function(t){return '<button class="navi" role="tab" data-tab="'+t[0]+'" aria-selected="'+(S.tab===t[0])+'"><b>'+t[1]+'</b><span>'+t[2]+'</span></button>';}).join('')+'</nav></div>';
-  h+='<div class="sgrp"><span class="slab">연도</span><div class="chips c3">'+ys.map(function(y){return '<button class="chip" data-year="'+y+'" aria-pressed="'+(S.year===y)+'">'+y+'</button>';}).join('')+'</div></div>';
-  var pr=PRESETS.map(function(p,i){return '<button class="chip'+(i===0?' wide':'')+'" data-mode="'+p.k+'" aria-pressed="'+(S.mode===p.k)+'">'+p.l+'</button>';});
-  h+='<div class="sgrp"><span class="slab">기간</span><div class="chips c2">'+pr.slice(0,3).join('')+'</div><div class="chips c2">'+pr.slice(3).join('')+'</div></div>';
+    TABS.map(function(t){return '<button class="navi" role="tab" data-tab="'+t[0]+'" aria-selected="'+(S.tab===t[0])+'" title="'+periodLabel()+' 기준 건수'+(t[0]==='docs'?' (신규 + 업데이트)':'')+'"><b>'+t[1]+'<em class="num">'+tabCount(t[0])+'</em></b><span>'+t[2]+'</span></button>';}).join('')+'</nav></div>';
+  var cust=S.mode==='custom', free=freeYear(), R=range();
+  h+='<div class="sgrp"><span class="slab">연도</span><div class="chips c3'+(free?' is-off':'')+'">'+ys.map(function(y){return '<button class="chip" data-year="'+y+'" aria-pressed="'+(!free&&S.year===y)+'">'+y+'</button>';}).join('')+'</div>'+
+    (free?'<p class="snote">'+(cust?'월 직접 설정 중에는 연도 대신 시작 / 종료 달을 씁니다':'전체 기간 중에는 연도를 쓰지 않습니다')+'. 연도를 누르면 연간으로 돌아갑니다</p>':'')+'</div>';
+  var pr=PRESETS.map(function(p,i){return '<button class="chip'+(i===0?' wide':'')+'" data-mode="'+p.k+'" aria-pressed="'+(S.mode===p.k)+'" title="'+S.year+'년 '+p.l+' ('+p.m[0]+'~'+p.m[1]+'월)">'+p.l+'</button>';});
+  var asc=ys.slice().reverse();
+  function ySel(k,v){ return '<select data-c="'+k+'" aria-label="'+(k==='fy'?'시작 연도':'종료 연도')+'">'+asc.map(function(y){return '<option value="'+y+'"'+(+v===y?' selected':'')+'>'+y+'</option>';}).join('')+'</select>'; }
+  function mSel(k,v){ var o=''; for(var i=1;i<=12;i++) o+='<option value="'+mm(i)+'"'+(+v===i?' selected':'')+'>'+i+'월</option>'; return '<select data-c="'+k+'" aria-label="'+(k==='fm'?'시작 월':'종료 월')+'">'+o+'</select>'; }
+  pr[0]=pr[0].replace('chip wide','chip');
+  var allChip='<button class="chip" data-mode="all" aria-pressed="'+(S.mode==='all')+'" title="'+ys[ys.length-1]+'년 ~ '+ys[0]+'년 전체">전체</button>';
+  h+='<div class="sgrp"><span class="slab">기간</span><div class="chips c2">'+allChip+pr[0]+'</div><div class="chips c2">'+pr.slice(1,3).join('')+'</div><div class="chips c2">'+pr.slice(3).join('')+'</div>'+
+    '<div class="chips"><button class="chip" data-custom aria-pressed="'+cust+'">월 직접 설정</button></div>'+
+    (cust?'<div class="cust"><div class="cust__l"><span>시작</span>'+ySel('fy',R.from.slice(0,4))+mSel('fm',R.from.slice(5,7))+'</div><div class="cust__l"><span>종료</span>'+ySel('ty',R.to.slice(0,4))+mSel('tm',R.to.slice(5,7))+'</div></div>':'')+
+    (S.mode!=='year'?'<p class="rng">적용 범위 <b>'+rangeTxt(R)+'</b></p>':'')+
+    '<p class="snote">여러 달에 걸친 기록은 선택한 기간과 겹치면 <b>1건</b>으로 셉니다. 달마다 따로 세지 않습니다</p>'+
+    ((S.mode!=='year'||S.year!==THIS_YEAR||S.part!=='all')?'<button class="reset" data-reset>필터 초기화</button>':'')+'</div>';
   if(!docs){
     h+='<div class="sgrp"><span class="slab">파트</span><div class="chips c3">'+['all'].concat(P.cur).map(function(p){return '<button class="chip'+(p==='all'?' wide':'')+'" data-part="'+p+'" aria-pressed="'+(S.part===p)+'">'+(p==='all'?'전체 파트':p)+'</button>';}).join('')+
       P.past.map(function(p){return '<button class="chip is-past" data-part="'+esc(p)+'" aria-pressed="'+(S.part===p)+'" title="운영 종료 파트">'+esc(p)+'</button>';}).join('')+'</div>'+
@@ -378,46 +460,64 @@ function side(){
 }
 function viewHead(){
   var t=TABS.filter(function(x){return x[0]===S.tab;})[0]||TABS[0];
-  return '<div class="vh"><h2>'+t[1]+'</h2><p>'+(S.tab==='docs'?'<b>'+periodLabel()+'</b> / 파트 필터 없음':'<b>'+periodLabel()+'</b> / '+partLabel())+'</p></div>';
+  return '<div class="vh"><h2>'+t[1]+'</h2><p>'+(S.tab==='docs'?'<b>'+periodLabel()+'</b> / 파트 필터 없음':'<b>'+periodLabel()+'</b> / '+partLabel())+'</p></div><p class="vh__d">'+TAB_DESC[S.tab]+'</p>';
 }
 
 /* ── 점검 (경고가 있을 때만 한 줄 알림) ── */
-function nextStep(f){ return !f.steps[0]?'투입 준비':!f.steps[1]?'진행 기록':!f.steps[2]?'최종 산출물':''; }
+function nextStep(f){ return !f.steps[0]?'투입 준비 완료 체크':!f.steps[1]?'진행 기록 작성 체크':!f.steps[2]?'최종 산출물 작성 체크':''; }
 function clHealth(){
   if(!D.cl.last) return {k:'warn',l:'갱신일 없음'};
   var due=dt(D.cl.last); due.setMonth(due.getMonth()+D.cl.cycle);
   var left=Math.round((due-dt(TODAY))/86400000);
   return left<=0?{k:'danger',l:'점검일 지남 ('+dot(iso(due))+')'}:left<=30?{k:'warn',l:'점검 '+left+'일 남음'}:{k:'ok',l:'주기 내'};
 }
-function alertLine(t){
-  var R=range(), miss=D.fixed.filter(function(f){return overlaps(f,R)&&partOk(f)&&f.stage!=='closed'&&nextStep(f);}), cl=clHealth();
-  var items=[
-    {w:D.overdue>0, l:'상태 갱신 누락', n:D.overdue, d:'종료일이 지났는데 진행 / 정리', h:V.now_support},
-    {w:t.none>0, l:'유형 미분류', n:t.none, d:'업무 유형 / 테스트 유형 빈 값', h:L.support},
-    {w:miss.length>0, l:'고정 지원 단계 체크', n:miss.length, d:miss.map(function(f){return f.part+' '+nextStep(f);}).join(', '), h:V.fixed},
-    {w:cl.k!=='ok', l:'공통 체크리스트', n:null, d:cl.l, h:L.research}
+function guideHealth(){
+  var cyc=D.guideCycle||12, due=0, soon=0, next=null;
+  D.wiki.filter(function(w){return w.g==='가이드 문서';}).forEach(function(w){
+    var last=w.last||w.edited; if(!last) return;
+    var d=dt(last); d.setMonth(d.getMonth()+cyc); var left=Math.round((d-dt(TODAY))/86400000);
+    if(left<=0) due++; else if(left<=30) soon++;
+    if(!next||d<next) next=d; });
+  return {due:due,soon:soon,cyc:cyc,next:next?iso(next):null};
+}
+/* 점검 항목: 0건이어도 무엇을 확인했는지 보이도록 항상 같은 줄을 보여 줌 */
+function checkPanel(t){
+  var R=range(), miss=D.fixed.filter(function(f){return overlaps(f,R)&&partOk(f)&&nextStep(f);}), cl=clHealth(), gh=guideHealth();
+  var rows=[
+    {l:'상태 갱신 누락', n:D.overdue, k:D.overdue?'warn':'ok', b:'오늘', h:V.chk_overdue,
+     d:D.overdue?'종료일이 지났는데 상태가 진행 / 정리입니다. 상태를 완료로 바꾸면 빠집니다':'종료일이 지난 진행 / 정리 건이 없습니다'},
+    {l:'유형 미분류', n:t.none, k:t.none?'warn':'ok', b:'선택 기간', h:V.chk_none,
+     d:t.none?'업무 유형 / 테스트 유형을 채우면 자동으로 분류됩니다':'모든 지원에 유형이 입력되어 있습니다'},
+    {l:'고정 지원 단계 체크', n:miss.length, k:miss.length?'warn':'ok', b:'선택 기간', h:V.chk_fixed,
+     d:miss.length?miss.map(function(f){return f.part+' '+nextStep(f);}).join(', '):'고정 지원 체크 3개가 모두 켜져 있습니다'},
+    {l:'점검 시기가 된 가이드', n:gh.due+gh.soon, k:gh.due?'due':gh.soon?'soon':'ok', b:'오늘', h:V.chk_guide,
+     d:(gh.due+gh.soon)?(gh.due?'점검 필요 '+gh.due+'건':'')+(gh.due&&gh.soon?', ':'')+(gh.soon?'30일 안에 점검 '+gh.soon+'건':''):'파트 위키 가이드 문서가 모두 점검 주기 '+gh.cyc+'개월 안에 있습니다'},
+    {l:'공통 체크리스트', n:null, k:cl.k==='ok'?'ok':cl.k==='danger'?'due':'soon', b:'오늘', h:L.research, d:cl.l}
   ];
-  var warn=items.filter(function(x){return x.w;}), ok=items.filter(function(x){return !x.w;});
-  if(!warn.length) return '<div class="alert is-ok"><span class="alert__t">점검 이상 없음</span><span>'+ok.map(function(x){return x.l;}).join(' / ')+'</span></div>';
-  return '<div class="alert is-warn" role="status"><span class="alert__t">확인 필요</span>'+
-    warn.map(function(x){return '<span class="alert__i"><a href="'+x.h+'" target="_blank" rel="noopener">'+x.l+'</a>'+(x.n!=null?' <b class="num">'+x.n+'건</b>':'')+' <span>('+esc(x.d)+')</span></span>';}).join('')+
-    (ok.length?'<span class="alert__ok">정상: '+ok.map(function(x){return x.l;}).join(' / ')+'</span>':'')+'</div>';
+  var lab={ok:['ok','이상 없음'],warn:['warn','확인 필요'],soon:['warn','곧 점검'],due:['danger','점검 필요']};
+  var open=rows.filter(function(r){return r.k!=='ok';}).length;
+  return '<section class="panel"><div class="ph"><div><h3>점검 항목</h3><p>'+(open?'확인이 필요한 항목 <b>'+open+'개</b>':'모든 항목이 정상입니다')+'. 항목을 누르면 해당 노션 보기로 이동합니다</p></div></div><div class="todo">'+
+    rows.map(function(r){ return '<div class="todo__row">'+badge(lab[r.k][0],lab[r.k][1])+'<div><p class="todo__t">'+r.l+(r.n!=null?'<span class="num">'+r.n+'건</span>':'')+'</p><p class="todo__d">'+esc(r.d)+' <small>('+r.b+' 기준)</small></p></div>'+go(r.h,'보기')+'</div>'; }).join('')+'</div></section>';
 }
 
 /* ── 지원 현황 ── */
 function viewSupport(){
-  var R=range(), t=tally(R), hasPrev=S.year-1>=BASE_YEAR, multi=years().length>1;
+  var R=range(), t=tally(R), all=S.mode==='all', hasPrev=!all&&refYear()-1>=BASE_YEAR, multi=years().filter(function(y){return y<=THIS_YEAR;}).length>1;
+  var nSpan=all?0:D.support.concat(D.fixed,D.long).filter(function(r){return overlaps(r,R)&&partOk(r)&&spans(r,R);}).length;
   var p=tally({from:shiftYm(R.from,-12),to:shiftYm(R.to,-12)});
   function share(n){ return t.total?'전체의 '+pct(n,t.total)+'%':'&nbsp;'; }
-  var kp='<section class="kpis"><div class="kpi kpi--lead"><span class="kpi__l">전체 지원</span><span class="kpi__v num">'+t.total+'<small>건</small></span><span class="kpi__m">'+
-      (hasPrev?'작년 같은 기간 <b>'+p.total+'건</b>':periodLabel()+', '+partLabel())+'</span></div>'+
-    '<div class="kpi"><span class="kpi__l">'+sw('gen')+'일반 지원</span><span class="kpi__v num">'+t.gen+'<small>건</small></span><span class="kpi__m">'+share(t.gen)+'</span></div>'+
-    '<div class="kpi"><span class="kpi__l">'+sw('self')+'탐색적 테스트</span><span class="kpi__v num">'+t.explore+'<small>건</small></span><span class="kpi__m">자체 탐색 <b>'+t.self+'</b> / 지원 요청 <b>'+t.req+'</b></span></div>'+
-    '<div class="kpi"><span class="kpi__l">'+sw('fixed')+'고정 지원</span><span class="kpi__v num">'+t.fixed+'<small>건</small></span><span class="kpi__m">'+share(t.fixed)+'</span></div>'+
-    '<div class="kpi"><span class="kpi__l">'+sw('long')+'장기 투입</span><span class="kpi__v num">'+t.long+'<small>건</small></span><span class="kpi__m">'+share(t.long)+'</span></div>'+
-    (t.none?'<div class="kpi kpi--warn"><span class="kpi__l">'+sw('none')+'유형 미분류</span><span class="kpi__v num">'+t.none+'<small>건</small></span><span class="kpi__m">유형 입력 필요</span></div>':'')+'</section>';
-  return '<div class="view">'+kp+alertLine(t)+'<div class="g g-11">'+partPanel(R)+monthPanel(R)+'</div>'+
-    '<div class="g g-11 grow">'+soonPanel()+(multi?comparePanel():notePanel())+'</div></div>';
+  function prev(k){ return hasPrev?'<span class="kpi__m">작년 같은 기간 '+p[k]+'건'+delta(p[k],t[k])+'</span>':''; }
+  function val(k,n){ return '<a class="kpi__v num" href="'+V['type_'+k]+'" target="_blank" rel="noopener" title="노션 목록 보기">'+n+'<small>건</small></a>'; }
+  var kp='<section class="kpis"><div class="kpi kpi--lead"><span class="kpi__l">전체 지원</span>'+val('all',t.total)+'<span class="kpi__m">'+
+      (all?'전체 기간 누적, '+partLabel():hasPrev?'작년 같은 기간 <b>'+p.total+'건</b>'+delta(p.total,t.total):periodLabel()+', '+partLabel())+'</span>'+(nSpan?'<span class="kpi__m">기간 걸침 <b>'+nSpan+'건</b> 포함</span>':'')+'</div>'+
+    '<div class="kpi"><span class="kpi__l">'+sw('gen')+'일반 지원</span>'+val('gen',t.gen)+'<span class="kpi__m">'+share(t.gen)+'</span>'+prev('gen')+'</div>'+
+    '<div class="kpi"><span class="kpi__l">'+sw('self')+'탐색적 테스트</span>'+val('explore',t.explore)+'<span class="kpi__m">자체 탐색 <b>'+t.self+'</b> / 지원 요청 <b>'+t.req+'</b></span>'+prev('explore')+'</div>'+
+    '<div class="kpi"><span class="kpi__l">'+sw('fixed')+'고정 지원</span>'+val('fixed',t.fixed)+'<span class="kpi__m">'+share(t.fixed)+'</span>'+prev('fixed')+'</div>'+
+    '<div class="kpi"><span class="kpi__l">'+sw('long')+'장기 투입</span>'+val('long',t.long)+'<span class="kpi__m">'+share(t.long)+'</span>'+prev('long')+'</div>'+
+    (t.none?'<div class="kpi kpi--warn"><span class="kpi__l">'+sw('none')+'유형 미분류</span>'+val('none',t.none)+'<span class="kpi__m">유형 입력 필요</span></div>':'')+'</section>';
+  var basis='<div class="basis"><b>집계 기준</b><span>여러 달에 걸친 지원은 선택한 기간과 겹치면 1건으로 셉니다. 예를 들어 4~6월 지원은 4~6월로 골라도, 5월만 골라도 1건입니다. 선택한 기간 밖까지 이어진 지원은 「기간 걸침」으로 표시하며, 분기에 걸친 지원은 두 분기에 모두 잡혀 분기별 건수를 더하면 연간 합계보다 많을 수 있습니다. 2025년 기록은 컨플 대시보드 확정본 기준 고정값이고 2026년부터는 노션 테스트 지원 DB에서 읽습니다. 숫자를 누르면 노션 목록이 열리며(2025년 고정값은 노션 목록에 없음), 노션 보기에는 여기서 고른 기간 / 파트 필터가 넘어가지 않습니다.'+(nSpan?' 지금 범위에는 기간 걸침 <b>'+nSpan+'건</b>이 있습니다.':'')+'</span></div>';
+  return '<div class="view">'+kp+basis+'<div class="g g-11">'+partPanel(R)+monthPanel(R)+'</div>'+
+    '<div class="g g-11">'+(multi?comparePanel():notePanel())+checkPanel(t)+'</div>'+soonPanel()+'</div>';
 }
 
 function partPanel(R){
@@ -433,7 +533,7 @@ function partPanel(R){
       var dim=S.part!=='all'&&S.part!==r.n;
       var segs=SERIES.filter(function(s){return r.t[s.k];});
       var b=r.t.total?segs.map(function(s){var v=r.t[s.k], w=v/max*100;
-        return '<span class="hbar__seg '+(s.cls||'')+(s.dark?' ink-dark':'')+'" style="flex:0 0 calc('+w.toFixed(2)+'% - 2px);background-color:'+s.color+'" data-tip="'+r.n+' '+s.label+' '+v+unit+'">'+(w>=(days?12:9)?v:'')+'</span>';}).join(''):'<span class="hbar__empty">기록 없음</span>';
+        return '<span class="hbar__seg '+(s.cls||'')+(s.dark?' ink-dark':'')+(s.ink?' '+s.ink:'')+'" style="flex:0 0 calc('+w.toFixed(2)+'% - 2px);background-color:'+s.color+'" data-tip="'+r.n+' '+s.label+' '+v+unit+'">'+(w>=(days?12:9)?v:'')+'</span>';}).join(''):'<span class="hbar__empty">기록 없음</span>';
       var hidden=segs.some(function(s){return r.t[s.k]/max*100<(days?12:9);});
       var cap=(segs.length>1&&hidden)?'<span class="hbar__cap">'+segs.map(function(s){return s.label+' '+r.t[s.k];}).join(' / ')+'</span>':'';
       return '<div class="hbar'+(dim?' is-dim':'')+(lead.indexOf(r)>=0?' is-lead':'')+'"><span class="hbar__n">'+esc(r.n)+(r.past?'<small>운영 종료</small>':'')+'</span><span class="hbar__track">'+b+cap+'</span>'+
@@ -447,18 +547,18 @@ function partPanel(R){
 }
 
 function monthPanel(R){
-  var months=[],m=R.from; while(m<=R.to){months.push(m);m=shiftYm(m,1);}
+  var bs=buckets(R), unit=bs.yearly?'년':'월';
   var recs=D.support.concat(D.fixed,D.long).filter(partOk);
-  var data=months.map(function(x){return {m:x,n:recs.filter(function(r){return ym(r.start)===x;}).length};});
+  var data=bs.map(function(x,i){return {lab:bLab(x,R,i),tip:x.y?x.y+'년':mlab(x.m,R,0,'월'),n:recs.filter(function(r){return inB(r.start,x);}).length};});
   var sum=data.reduce(function(a,b){return a+b.n;},0), before=recs.filter(function(r){return ym(r.start)<R.from&&overlaps(r,R);}).length;
   var max=niceMax(Math.max.apply(null,data.map(function(x){return x.n;}).concat([1]))), H=118, peak=Math.max.apply(null,data.map(function(x){return x.n;}));
   var pk=data.filter(function(x){return x.n===peak&&peak;});
-  var q=sum?'<b>'+pk.map(function(x){return (+x.m.slice(5))+'월';}).join(', ')+'</b>에 '+(pk.length>1?'각 ':'')+peak+'건으로 가장 많습니다':'선택한 기간에 착수한 지원이 없습니다';
-  return '<section class="panel"><div class="ph"><div><h3>월별 지원 착수</h3><p>시작한 달에 1건씩 셉니다. '+q+'</p></div></div>'+
+  var q=sum?'<b>'+pk.map(function(x){return x.tip;}).join(', ')+'</b>에 '+(pk.length>1?'각 ':'')+peak+'건으로 가장 많습니다':'선택한 기간에 착수한 지원이 없습니다';
+  return '<section class="panel"><div class="ph"><div><h3>'+(bs.yearly?'연도별':'월별')+' 지원 착수</h3><p>시작한 '+(bs.yearly?'해':'달')+'에 1건씩 셉니다. '+q+'</p></div></div>'+
     '<div class="vchart__plot" style="height:'+(H+18)+'px">'+ticks(max).map(function(v){var y=H+18-v/max*H;return '<i class="vchart__grid" style="top:'+y+'px"></i><span class="vchart__y" style="top:'+y+'px">'+v+'</span>';}).join('')+
     data.map(function(x){return '<div class="vcol'+(x.n&&x.n===peak?' is-peak':'')+'"><span class="vcol__v num'+(x.n?'':' is-zero')+'">'+x.n+'</span>'+(x.n?'<span class="vcol__bar" style="height:'+Math.round(x.n/max*H)+'px"></span>':'')+'</div>';}).join('')+'</div>'+
-    '<div class="vchart__x">'+data.map(function(x){return '<span>'+(+x.m.slice(5))+'월</span>';}).join('')+'</div>'+
-    '<p class="foot">'+partLabel()+', 착수 기준 '+sum+'건'+(before?'. 기간 전에 착수해 이어진 '+before+'건은 막대에 없고 전체 지원에는 들어갑니다':'')+'.</p></section>';
+    '<div class="vchart__x">'+data.map(function(x){return '<span>'+x.lab+'</span>';}).join('')+'</div>'+
+    '<p class="foot">'+partLabel()+', 착수 기준 '+sum+'건'+(before?'. 기간 전에 착수해 이어진 '+before+'건은 막대에 없고 전체 지원에는 들어갑니다':'')+(bs.yearly?'. 18개월이 넘는 범위라 연 단위로 묶었습니다':'')+'.</p></section>';
 }
 
 /* 앞으로 2주: 오늘부터 14일 안에 시작하거나 끝나는 건 (기간 필터와 관계없이 오늘 기준, 파트 필터는 적용) */
@@ -480,42 +580,48 @@ function soonPanel(){
 }
 function notePanel(){
   var R=range(), t=tally(R), rows=[['일반 지원',t.gen,'gen'],['탐색적 테스트',t.explore,'self'],['고정 지원',t.fixed,'fixed'],['장기 투입',t.long,'long']];
-  return '<section class="panel"><div class="ph"><div><h3>'+periodLabel()+' 유형 구성</h3><p>연도별 같은 기간 비교는 2026년 다음 해 기록이 생기면 이 자리에 표시됩니다</p></div></div>'+
+  return '<section class="panel"><div class="ph"><div><h3>'+periodLabel()+' 유형 구성</h3><p>연도별 비교는 기록이 두 해 이상 쌓이면 이 자리에 표시됩니다</p></div></div>'+
     '<table class="tbl"><thead><tr><th>유형</th><th class="r">건수</th><th style="width:46%">비율</th></tr></thead><tbody>'+
     rows.map(function(r){return '<tr><th><span class="tg">'+sw(r[2])+r[0]+'</span></th><td class="r">'+r[1]+'</td><td><span class="ratebar"><i><b style="width:'+pct(r[1],t.total)+'%"></b></i><span>'+pct(r[1],t.total)+'%</span></span></td></tr>';}).join('')+
     '<tr class="total"><th>합계</th><td class="r">'+t.total+'</td><td class="faint">'+partLabel()+'</td></tr></tbody></table></section>';
 }
+/* 새로 만든 문서 자산: 자료 조사 공유월 + 노션에서 새로 만든 파트 위키 (파트 구분 없음) */
+function docsNew(R){ return D.docs.filter(function(x){return inR(x.shared,R);}).length + D.wiki.filter(function(w){return inR(w.created,R);}).length; }
 function comparePanel(){
-  var ys=years(), cur=range(), W=ys.map(function(y){var k=(y-S.year)*12;return {y:y,t:tally({from:shiftYm(cur.from,k),to:shiftYm(cur.to,k)})};});
-  var ci=W.map(function(w){return w.y;}).indexOf(S.year), pi=ci-1, rows=[['total','전체 지원'],['gen','일반 지원'],['explore','탐색적 테스트'],['fixed','고정 지원'],['long','장기 투입']];
-  function dl(a,b){var x=b-a;return x?(x>0?'+':'')+x:'0';}
-  return '<section class="panel"><div class="ph"><div><h3>연도별 같은 기간 비교</h3><p>2026년부터 해마다 같은 달 범위를 비교합니다</p></div></div><table class="tbl"><thead><tr><th>항목</th>'+
-    W.map(function(w,i){return '<th class="r'+(i===ci?' cur':'')+'">'+w.y+'</th>';}).join('')+(pi>=0?'<th class="r">증감</th>':'')+'</tr></thead><tbody>'+
-    rows.map(function(r){return '<tr'+(r[0]==='total'?' class="total"':'')+'><th>'+r[1]+'</th>'+W.map(function(w,i){return '<td class="r'+(i===ci?' cur':'')+'">'+w.t[r[0]]+'</td>';}).join('')+(pi>=0?'<td class="r">'+dl(W[pi].t[r[0]],W[ci].t[r[0]])+'</td>':'')+'</tr>';}).join('')+'</tbody></table></section>';
+  var all=S.mode==='all', ys=years().filter(function(y){return y<=THIS_YEAR;}), cur=range(), ry=refYear();
+  var W=ys.map(function(y){ var k=(y-ry)*12, R=all?{from:y+'-01',to:y+'-12'}:{from:shiftYm(cur.from,k),to:shiftYm(cur.to,k)}; var t=tally(R); t.docs=docsNew(R); return {y:y,t:t}; });
+  var ci=W.map(function(w){return w.y;}).indexOf(ry), pi=ci-1, rows=[['total','전체 지원'],['gen','일반 지원'],['explore','탐색적 테스트'],['fixed','고정 지원'],['long','장기 투입'],['docs','새로 만든 문서 자산']];
+  return '<section class="panel"><div class="ph"><div><h3>연도별 '+(all?'비교 (연간)':'같은 기간 비교')+'</h3><p>'+(all?'해마다 1~12월 전체를 비교합니다':ys[0]+'년부터 해마다 같은 달 범위를 비교합니다')+'</p></div></div><table class="tbl"><thead><tr><th>항목</th>'+
+    W.map(function(w,i){return '<th class="r'+(i===ci?' cur':'')+'">'+w.y+'</th>';}).join('')+(pi>=0?'<th class="r">작년 대비</th>':'')+'</tr></thead><tbody>'+
+    rows.map(function(r){return '<tr'+(r[0]==='total'?' class="total"':r[0]==='docs'?' class="sep"':'')+'><th>'+r[1]+'</th>'+W.map(function(w,i){return '<td class="r'+(i===ci?' cur':'')+'">'+w.t[r[0]]+'</td>';}).join('')+(pi>=0?'<td class="r">'+delta(W[pi].t[r[0]],W[ci].t[r[0]])+'</td>':'')+'</tr>';}).join('')+'</tbody></table>'+
+    '<p class="foot">지원 줄은 '+partLabel()+' 기준입니다. 문서 자산 줄은 자료 조사 공유 + 노션에서 새로 만든 위키 문서로, 파트 필터와 관계없이 전체입니다.</p></section>';
 }
 
 /* ── 고정 지원 / 장기 투입 ── */
-var STAGE={prep:['투입 준비',''],active:['지원 진행','active'],closed:['지원 종료','ok']};
+var STAGE={prep:['투입 준비','','역할별 체크리스트, 사전 미팅 (체크 0개)'],active:['지원 진행','active','중간 미팅, 진행 기록 (체크 1~2개)'],closed:['지원 종료','ok','포스트모템 등 최종 산출물 (체크 3개 또는 종료일 지남)']};
 var LSTAGE={prep:['투입 예정',''],active:['투입 중','active'],closed:['투입 종료','ok']};
 function viewFixed(){
   var R=range();
   var fx=D.fixed.filter(function(r){return overlaps(r,R)&&partOk(r);}).sort(function(a,b){return a.start<b.start?1:-1;});
   var lg=D.long.filter(function(r){return overlaps(r,R)&&partOk(r);}).sort(function(a,b){return a.start<b.start?1:-1;});
+  var fs=fx.concat(lg).filter(function(f){return spans(f,R);}).length;
+  var basis='<div class="basis"><b>집계 기준</b><span>고정 지원과 장기 투입은 선택한 기간과 겹치면 1건으로 셉니다. 선택한 기간 밖까지 이어진 건은 「기간 걸침」으로 표시합니다.'+(fs?' 지금 범위에는 기간 걸침 <b>'+fs+'건</b>이 있습니다.':'')+'</span></div>';
   var kp='<section class="kpis"><div class="kpi kpi--lead"><span class="kpi__l">고정 지원</span><span class="kpi__v num">'+fx.length+'<small>건</small></span><span class="kpi__m">'+periodLabel()+', '+partLabel()+'</span></div>'+
-    ['prep','active','closed'].map(function(k){return '<div class="kpi"><span class="kpi__l">'+badge(STAGE[k][1]||'x',STAGE[k][0])+'</span><span class="kpi__v num">'+fx.filter(function(f){return f.stage===k;}).length+'<small>건</small></span></div>';}).join('')+
+    ['prep','active','closed'].map(function(k){return '<div class="kpi"><span class="kpi__l">'+badge(STAGE[k][1]||'x',STAGE[k][0])+'</span><span class="kpi__v num">'+fx.filter(function(f){return f.stage===k;}).length+'<small>건</small></span><span class="kpi__m">'+STAGE[k][2]+'</span></div>';}).join('')+
     '<div class="kpi"><span class="kpi__l">'+sw('long')+'장기 투입</span><span class="kpi__v num">'+lg.length+'<small>건</small></span><span class="kpi__m">지금 투입 중 <b>'+lg.filter(function(f){return f.stage==='active';}).length+'건</b></span></div></section>';
   var st=function(ok,l){return '<span class="step'+(ok?' is-done':'')+'"><i>'+(ok?CHECK:'')+'</i>'+l+'</span>';};
   var CAP=6;
-  var ft='<section class="panel"><div class="ph"><div><h3>고정 지원 단계</h3><p>체크 0개 투입 준비 / 1~2개 지원 진행 / 3개 또는 종료일 지남 지원 종료</p></div>'+go(V.fixed,'담당자 보기')+'</div>'+
-    (fx.length?'<table class="tbl"><thead><tr><th>파트</th><th>일정</th><th>단계 체크</th><th>단계</th></tr></thead><tbody>'+fx.slice(0,CAP).map(function(f){
-      return '<tr><th>'+esc(f.part)+'</th><td class="num">'+md(f.start)+' ~ '+md(f.end)+'</td><td><span class="steps">'+st(f.steps[0],'투입 준비')+st(f.steps[1],'진행 기록')+st(f.steps[2],'최종 산출물')+'</span></td><td>'+badge(STAGE[f.stage][1]||'x',STAGE[f.stage][0])+'</td></tr>';
-    }).join('')+(fx.length>CAP?'<tr class="more"><td colspan="4">외 '+(fx.length-CAP)+'건은 노션 목록에서 확인합니다</td></tr>':'')+'</tbody></table>'
+  var ft='<section class="panel"><div class="ph"><div><h3>고정 지원 단계</h3><p>체크 0개 투입 준비 / 1~2개 지원 진행 / 3개 또는 종료일 지남 지원 종료. 2025년 건은 컨플 산출물 3칸 등록을 체크 3개로 옮긴 값입니다</p></div>'+go(V.fixed,'담당자 보기')+'</div>'+
+    (fx.length?'<table class="tbl"><thead><tr><th>파트</th><th>일정</th><th>단계 체크</th><th>단계</th><th>다음 할 일</th></tr></thead><tbody>'+fx.slice(0,CAP).map(function(f){
+      var n=f.steps.filter(Boolean).length, nx=nextStep(f);
+      return '<tr><th>'+esc(f.part)+'</th><td class="num">'+dot(f.start).slice(2,7)+' ~ '+dot(f.end).slice(2,7)+spanTag(f,R)+'</td><td><span class="steps">'+st(f.steps[0],'투입 준비')+st(f.steps[1],'진행 기록')+st(f.steps[2],'최종 산출물')+'</span><span class="stepn">'+n+'/3 완료</span></td><td>'+badge(STAGE[f.stage][1]||'x',STAGE[f.stage][0])+'</td><td class="muted">'+(nx||'모든 단계 완료')+'</td></tr>';
+    }).join('')+(fx.length>CAP?'<tr class="more"><td colspan="5">외 '+(fx.length-CAP)+'건은 노션 목록에서 확인합니다</td></tr>':'')+'</tbody></table>'
     :'<p class="empty"><b>'+periodLabel()+' 고정 지원 기록이 없습니다</b>다른 기간을 골라 보세요.</p>')+'</section>';
   var lt='<section class="panel"><div class="ph"><div><h3>프로젝트 장기 투입</h3><p>상태는 일정과 오늘 날짜로 정해집니다</p></div>'+go(V.long,'투입 인원 보기')+'</div>'+
     (lg.length?'<table class="tbl"><thead><tr><th>파트</th><th>일정</th><th class="r">기간</th><th>상태</th></tr></thead><tbody>'+lg.slice(0,CAP).map(function(f){
-      return '<tr><th>'+esc(f.part)+'</th><td class="num">'+dot(f.start).slice(2)+' ~ '+dot(f.end).slice(2)+'</td><td class="r num">'+monthsBetween(f.start,f.end)+'개월</td><td>'+badge(LSTAGE[f.stage][1]||'x',LSTAGE[f.stage][0])+'</td></tr>';
+      return '<tr><th>'+esc(f.part)+'</th><td class="num">'+dot(f.start).slice(2)+' ~ '+dot(f.end).slice(2)+spanTag(f,R)+'</td><td class="r num">'+monthsBetween(f.start,f.end)+'개월</td><td>'+badge(LSTAGE[f.stage][1]||'x',LSTAGE[f.stage][0])+'</td></tr>';
     }).join('')+'</tbody></table>':'<p class="empty"><b>'+periodLabel()+' 장기 투입 기록이 없습니다</b>다른 기간을 골라 보세요.</p>')+'</section>';
-  return '<div class="view">'+kp+timeline(fx,lg,R)+'<div class="g g-21 grow"><div class="col">'+ft+lt+'</div>'+monthsPanel(fx,lg,R)+'</div></div>';
+  return '<div class="view">'+kp+basis+timeline(fx,lg,R)+ft+'<div class="g g-11 grow">'+lt+monthsPanel(fx,lg,R)+'</div></div>';
 }
 /* 파트별 투입 개월: 선택 기간 안에 걸친 달 수 (고정 + 장기) */
 function monthsPanel(fx,lg,R){
@@ -538,14 +644,17 @@ function timeline(fx,lg,R){
   var nowIn=ym(TODAY)>=R.from&&ym(TODAY)<=R.to, nowPos=nowIn?((monthsBetween(R.from,ym(TODAY))-1)+(+TODAY.slice(8,10)-1)/31)/N*100:0, CAP=6;
   var rows=recs.slice(-CAP).map(function(x){var f=x.r,s=SB[x.k];
     var a=ym(f.start)<R.from?R.from:ym(f.start), b=ym(f.end)>R.to?R.to:ym(f.end), left=(monthsBetween(R.from,a)-1)/N*100, w=monthsBetween(a,b)/N*100, len=monthsBetween(ym(f.start),ym(f.end));
-    return '<div class="tl__row"><span class="tl__name"><b>'+esc(f.part)+'</b><span>'+s.label+'</span><small class="num">'+dot(f.start).slice(2)+' ~ '+dot(f.end).slice(2)+'</small></span><span class="tl__track"><span class="tl__bar'+(s.dark?' ink-dark':'')+'" style="left:'+left.toFixed(2)+'%;width:'+w.toFixed(2)+'%;background-color:'+s.color+'">'+(w>=8?len+'개월':'')+'</span></span></div>';}).join('');
+    return '<div class="tl__row"><span class="tl__name"><b>'+esc(f.part)+'</b><span>'+s.label+'</span><small class="num">'+dot(f.start).slice(2)+' ~ '+dot(f.end).slice(2)+spanTag(f,R)+'</small></span><span class="tl__track"><span class="tl__bar'+(s.dark?' ink-dark':'')+'" style="left:'+left.toFixed(2)+'%;width:'+w.toFixed(2)+'%;background-color:'+s.color+'">'+(w>=8?len+'개월':'')+'</span></span></div>';}).join('');
   var grid='<span class="tl__grid">'+months.map(function(x,i){return i?'<i style="left:'+(i/N*100)+'%"></i>':'';}).join('')+(nowIn?'<b class="tl__now" style="left:'+nowPos.toFixed(2)+'%"></b>':'')+'</span>';
   return '<section class="panel"><div class="ph"><div><h3>투입 기간</h3><p>고정 지원 '+fx.length+'건, 장기 투입 '+lg.length+'건. 점선은 오늘입니다'+(recs.length>CAP?'. 최근 '+CAP+'건만 표시합니다':'')+'</p></div><div class="legend"><span>'+sw('fixed')+'고정 지원</span><span>'+sw('long')+'장기 투입</span></div></div>'+
-    (recs.length?'<div class="tl__row" style="margin-bottom:2px"><span></span><span class="tl__months">'+months.map(function(x,i){return '<span style="left:'+(i/N*100)+'%">'+(+x.slice(5))+'월</span>';}).join('')+'</span></div><div class="tl__body"><div class="tl__row tl__gridrow"><span></span>'+grid+'</div>'+rows+'</div>'
+    (recs.length?'<div class="tl__row" style="margin-bottom:2px"><span></span><span class="tl__months">'+months.map(function(x,i){ if(N>14&&i%Math.ceil(N/12)) return ''; return '<span style="left:'+(i/N*100)+'%">'+mlab(x,R,i,'월')+'</span>';}).join('')+'</span></div><div class="tl__body"><div class="tl__row tl__gridrow"><span></span>'+grid+'</div>'+rows+'</div>'
      :'<p class="empty"><b>'+periodLabel()+' 투입 기록이 없습니다</b>다른 기간을 골라 보세요.</p>')+'</section>';
 }
 
 /* ── 문서 자산 ── */
+/* 문서 성격 (컨펌본 기준): 완결형 = 한 번 쓰고 보관 / 갱신형 = 최종 수정일 기준 주기 점검 / 보완형 = 주기 없이 필요할 때 보완. 정하지 않은 유형은 – */
+var KIND={'게임 분석서':'완결형','공통 체크리스트':'갱신형','가이드 문서':'갱신형'};
+function kind(t){ return '<span class="kind">'+(KIND[t]||'–')+'</span>'; }
 var DOC_ORDER=['게임 분석서','플레이 리포트','테스트 포인트','버그 패턴 리포트','시장 / 규제 자료','이슈 사례','R&D 요약','프로세스 개선안','공통 체크리스트','기타'];
 /* 기간 안 문서 구분: 신규가 먼저, 같은 기간에 신규와 업데이트가 모두 있으면 신규 1건으로만 셈
    자료 조사 = 신규: 공유월 / 업데이트: 마지막 갱신일 (자료 / 연도별 본 행, 갱신 기록 행은 원본의 마지막 갱신일로 반영됨)
@@ -559,54 +668,61 @@ function viewDocs(){
   function cnt(a,k){ return a.filter(function(v){return v===k;}).length; }
   var dn=cnt(dk,'new'), du=cnt(dk,'upd'), wn=cnt(wk,'new'), wu=cnt(wk,'upd');
   var types=DOC_ORDER.filter(function(t){return docs.some(function(x){return x.t===t;});}); docs.forEach(function(x){if(types.indexOf(x.t)<0) types.push(x.t);});
-  var cl=clHealth(), wikiLast=D.wiki.map(function(w){return w.edited;}).sort().pop();
+  var gh=guideHealth(), cl=clHealth(), wikiLast=D.wiki.map(function(w){return w.last||w.edited;}).filter(Boolean).sort().pop();
   var kp='<section class="kpis"><div class="kpi kpi--lead"><span class="kpi__l">신규 작성</span><span class="kpi__v num">'+(dn+wn)+'<small>건</small></span><span class="kpi__m">자료 조사 <b>'+dn+'</b> / 파트 위키 <b>'+wn+'</b></span></div>'+
     '<div class="kpi"><span class="kpi__l">업데이트</span><span class="kpi__v num">'+(du+wu)+'<small>건</small></span><span class="kpi__m">자료 조사 <b>'+du+'</b> / 파트 위키 <b>'+wu+'</b></span></div>'+
     '<div class="kpi"><span class="kpi__l">자료 조사 보유</span><span class="kpi__v num">'+docs.length+'<small>건</small></span><span class="kpi__m">전체, 갱신 기록 행 제외</span></div>'+
     '<div class="kpi"><span class="kpi__l">파트 위키 보유</span><span class="kpi__v num">'+D.wiki.length+'<small>건</small></span><span class="kpi__m">최근 편집 <b>'+dot(wikiLast||'-').slice(2)+'</b></span></div>'+
     '<div class="kpi'+(wait?' kpi--warn':'')+'"><span class="kpi__l">공유 대기</span><span class="kpi__v num">'+wait+'<small>건</small></span><span class="kpi__m">작업 완료 / 리뷰 완료</span></div>'+
-    '<div class="kpi"><span class="kpi__l">공통 체크리스트</span><span class="kpi__v" style="font-size:16px;padding:5px 0">'+badge(cl.k,cl.l)+'</span><span class="kpi__m">마지막 갱신 <b>'+dot(D.cl.last||'-').slice(2)+'</b></span></div></section>';
+    '<div class="kpi"><span class="kpi__l">갱신형 점검</span><span class="kpi__m" style="display:grid;gap:5px;margin-top:4px"><span>체크리스트 '+badge(cl.k,cl.l)+'</span><span>가이드 '+(gh.due?badge('danger','점검 필요 '+gh.due+'건'):gh.soon?badge('warn','곧 점검 '+gh.soon+'건'):badge('ok','주기 내'))+'</span></span><span class="kpi__m">체크리스트 '+D.cl.cycle+'개월 / 가이드 '+gh.cyc+'개월 주기</span></div></section>';
   var maxN=Math.max.apply(null,types.map(function(t){return docs.filter(function(x){return x.t===t;}).length;}).concat([1]));
   var tbl='<section class="panel fill"><div class="ph"><div><h3>산출물 유형별</h3><p>보유 / 공유 대기는 전체, 신규 / 업데이트는 <b>'+periodLabel()+'</b> 기준입니다</p></div>'+go(V.analysis,'QA 자료실')+'</div>'+
-    '<div class="fillbox"><table class="tbl"><thead><tr><th>유형</th><th class="r">보유</th><th class="r">공유 대기</th><th class="r cur">신규</th><th class="r cur">업데이트</th><th style="width:26%">보유 비중</th></tr></thead><tbody>'+
+    '<div class="fillbox"><table class="tbl"><thead><tr><th>유형</th><th>성격</th><th class="r">보유</th><th class="r">공유 대기</th><th class="r cur">신규</th><th class="r cur">업데이트</th><th style="width:26%">보유 비중</th></tr></thead><tbody>'+
     types.map(function(t){var idx=[];docs.forEach(function(x,i){if(x.t===t) idx.push(i);});
       var n=idx.length, w=idx.filter(function(i){return docs[i].wait;}).length, nn=idx.filter(function(i){return dk[i]==='new';}).length, uu=idx.filter(function(i){return dk[i]==='upd';}).length;
-      return '<tr><th>'+esc(t)+'</th><td class="r">'+n+'</td><td class="r">'+w+'</td><td class="r cur">'+nn+'</td><td class="r cur">'+uu+'</td><td><span class="ratebar"><i><b style="width:'+(n/maxN*100)+'%"></b></i><span>'+pct(n,docs.length)+'%</span></span></td></tr>';}).join('')+
-    '<tr class="total"><th>합계</th><td class="r">'+docs.length+'</td><td class="r">'+wait+'</td><td class="r cur">'+dn+'</td><td class="r cur">'+du+'</td><td></td></tr></tbody></table></div>'+
+      return '<tr><th>'+esc(t)+'</th><td>'+kind(t)+'</td><td class="r">'+n+'</td><td class="r">'+w+'</td><td class="r cur">'+nn+'</td><td class="r cur">'+uu+'</td><td><span class="ratebar"><i><b style="width:'+(n/maxN*100)+'%"></b></i><span>'+pct(n,docs.length)+'%</span></span></td></tr>';}).join('')+
+    '<tr class="total"><th>합계</th><td></td><td class="r">'+docs.length+'</td><td class="r">'+wait+'</td><td class="r cur">'+dn+'</td><td class="r cur">'+du+'</td><td></td></tr></tbody></table></div>'+
     '<p class="foot">신규 = 기간 안에 QA실 공유(공유월) / 업데이트 = 기간 안에 마지막 갱신일. 같은 기간에 둘 다 있으면 신규 1건으로만 셉니다. 마지막 갱신일만 남기 때문에 여러 번 갱신한 자료는 마지막 갱신 달에만 잡힙니다.</p></section>';
   /* 월별: 신규(진한 색) 위에 업데이트(연한 색)를 쌓음 */
-  var months=[],m=R.from; while(m<=R.to){months.push(m);m=shiftYm(m,1);}
-  var mdat=months.map(function(mo){
+  var bs=buckets(R);
+  var mdat=bs.map(function(b,bi){
     var n=0,u=0;
-    docs.forEach(function(x,i){ if(dk[i]==='new'&&ym(x.shared)===mo) n++; if(dk[i]==='upd'&&ym(x.upd)===mo) u++; });
-    D.wiki.forEach(function(w,i){ if(wk[i]==='new'&&ym(w.created)===mo) n++; if(wk[i]==='upd'&&ym(w.edited)===mo) u++; });
-    return {m:mo,n:n,u:u,t:n+u};});
+    docs.forEach(function(x,i){ if(dk[i]==='new'&&inB(x.shared,b)) n++; if(dk[i]==='upd'&&inB(x.upd,b)) u++; });
+    D.wiki.forEach(function(w,i){ if(wk[i]==='new'&&inB(w.created,b)) n++; if(wk[i]==='upd'&&inB(w.edited,b)) u++; });
+    return {lab:bLab(b,R,bi),tip:b.y?b.y+'년':mlab(b.m,R,0,'월'),n:n,u:u,t:n+u};});
   var mx=niceMax(Math.max.apply(null,mdat.map(function(x){return x.t;}).concat([1]))), H=110;
-  var mon='<section class="panel"><div class="ph"><div><h3>월별 신규 / 업데이트</h3><p>자료 조사와 파트 위키를 합친 건수입니다</p></div><div class="legend"><span><i class="sw" style="background:var(--accent)"></i>신규</span><span><i class="sw" style="background:var(--accent-mid)"></i>업데이트</span></div></div>'+
+  var mon='<section class="panel"><div class="ph"><div><h3>'+(bs.yearly?'연도별':'월별')+' 신규 / 업데이트</h3><p>자료 조사와 파트 위키를 합친 건수입니다'+(bs.yearly?'. 18개월이 넘는 범위라 연 단위로 묶었습니다':'')+'</p></div><div class="legend"><span><i class="sw" style="background:var(--accent)"></i>신규</span><span><i class="sw" style="background:var(--accent-mid)"></i>업데이트</span></div></div>'+
     '<div class="vchart__plot" style="height:'+(H+18)+'px">'+ticks(mx).map(function(v){var yy=H+18-v/mx*H;return '<i class="vchart__grid" style="top:'+yy+'px"></i><span class="vchart__y" style="top:'+yy+'px">'+v+'</span>';}).join('')+
-    mdat.map(function(x){return '<div class="vcol"><span class="vcol__v num'+(x.t?'':' is-zero')+'">'+x.t+'</span>'+(x.t?'<span class="vstack" data-tip="'+(+x.m.slice(5))+'월 신규 '+x.n+' / 업데이트 '+x.u+'">'+(x.u?'<i style="height:'+Math.round(x.u/mx*H)+'px;background:var(--accent-mid)"></i>':'')+(x.n?'<i style="height:'+Math.round(x.n/mx*H)+'px;background:var(--accent)"></i>':'')+'</span>':'')+'</div>';}).join('')+'</div>'+
-    '<div class="vchart__x">'+mdat.map(function(x){return '<span>'+(+x.m.slice(5))+'월</span>';}).join('')+'</div></section>';
+    mdat.map(function(x){return '<div class="vcol"><span class="vcol__v num'+(x.t?'':' is-zero')+'">'+x.t+'</span>'+(x.t?'<span class="vstack" data-tip="'+x.tip+' 신규 '+x.n+' / 업데이트 '+x.u+'">'+(x.u?'<i style="height:'+Math.round(x.u/mx*H)+'px;background:var(--accent-mid)"></i>':'')+(x.n?'<i style="height:'+Math.round(x.n/mx*H)+'px;background:var(--accent)"></i>':'')+'</span>':'')+'</div>';}).join('')+'</div>'+
+    '<div class="vchart__x">'+mdat.map(function(x){return '<span>'+x.lab+'</span>';}).join('')+'</div></section>';
   var gs=['파트 운영 문서','가이드 문서','신규 입사자']; D.wiki.forEach(function(w){if(gs.indexOf(w.g)<0) gs.push(w.g);});
-  var wkt='<section class="panel grow"><div class="ph"><div><h3>파트 위키</h3><p>신규 = 생성 일시 (컨플 이관 문서 제외) / 업데이트 = 최종 편집 일시</p></div>'+go(V.wiki,'문서 목록')+'</div>'+
-    (S.year<BASE_YEAR?'<p class="empty" style="padding-top:0;margin-bottom:10px"><b>'+S.year+'년에는 파트 위키 기록이 없습니다</b>파트 위키는 2026년 노션 전환 때 만들어졌습니다. 보유 건수만 전체 기준으로 보입니다.</p>':'')+'<table class="tbl"><thead><tr><th>구분</th><th class="r">보유</th><th class="r cur">신규</th><th class="r cur">업데이트</th><th class="r">최근 편집</th></tr></thead><tbody>'+
+  var wkt='<section class="panel grow"><div class="ph"><div><h3>파트 위키</h3><p>신규 = 생성 일시 (컨플 이관 문서 제외) / 업데이트 = 최종 편집 일시 (컨플 이관 문서는 이관 7일 뒤부터)</p></div>'+go(V.wiki,'문서 목록')+'</div>'+
+    (+R.to.slice(0,4)<WIKI_BASE_YEAR?'<p class="empty" style="padding-top:0;margin-bottom:10px"><b>'+periodLabel()+'에는 파트 위키 기록이 없습니다</b>파트 위키는 2026년 노션 전환 때 만들어졌습니다. 보유 건수만 전체 기준으로 보입니다.</p>':'')+'<table class="tbl tight"><thead><tr><th>구분</th><th>성격</th><th class="r">보유</th><th class="r cur">신규</th><th class="r cur">업데이트</th><th class="r">최근 편집</th></tr></thead><tbody>'+
     gs.map(function(g){var idx=[];D.wiki.forEach(function(w,i){if(w.g===g) idx.push(i);});
-      var last=idx.map(function(i){return D.wiki[i].edited;}).sort().pop();
-      return '<tr><th>'+esc(g)+'</th><td class="r">'+idx.length+'</td><td class="r cur">'+idx.filter(function(i){return wk[i]==='new';}).length+'</td><td class="r cur">'+idx.filter(function(i){return wk[i]==='upd';}).length+'</td><td class="r">'+dot(last||'-')+'</td></tr>';}).join('')+'</tbody></table>'+
-    '<div class="srcs"><a class="src" href="'+L.lib+'" target="_blank" rel="noopener"><b>QA 자료실'+EXT+'</b><span>자료 조사 산출물</span></a>'+
-    '<a class="src" href="'+L.wiki+'" target="_blank" rel="noopener"><b>파트 위키'+EXT+'</b><span>운영 / 가이드 / 신규 입사자</span></a>'+
-    '<a class="src" href="'+L.tpl+'" target="_blank" rel="noopener"><b>HTML 템플릿 모음'+EXT+'</b><span>산출물 HTML 초안 도구</span></a></div></section>';
-  return '<div class="view">'+kp+'<div class="g g-11 grow">'+tbl+'<div class="col">'+mon+wkt+'</div></div></div>';
+      var last=idx.map(function(i){return D.wiki[i].last||D.wiki[i].edited;}).filter(Boolean).sort().pop();
+      return '<tr><th>'+esc(g)+'</th><td>'+kind(g)+'</td><td class="r">'+idx.length+'</td><td class="r cur">'+idx.filter(function(i){return wk[i]==='new';}).length+'</td><td class="r cur">'+idx.filter(function(i){return wk[i]==='upd';}).length+'</td><td class="r">'+(last?dot(last).slice(2):'–')+'</td></tr>';}).join('')+'</tbody></table>'+
+    '<div class="srcs c2"><a class="src" href="'+L.lib+'" target="_blank" rel="noopener"><b>QA 자료실'+EXT+'</b><span>자료 조사 산출물</span></a>'+
+    '<a class="src" href="'+L.wiki+'" target="_blank" rel="noopener"><b>파트 위키'+EXT+'</b><span>운영 / 가이드 / 신규 입사자</span></a></div></section>';
+  var basis='<div class="basis"><b>집계 기준</b><span>신규 = 기간 안에 QA실 공유(자료 조사 공유월) 또는 새로 만든 위키 문서 / 업데이트 = 기간 안에 마지막 갱신일(자료 조사) 또는 최종 편집 일시(위키). 같은 기간에 둘 다 있는 문서는 신규 1건으로만 셉니다. 보유 건수와 공유 대기는 기간과 관계없이 전체입니다.</span></div>';
+  var tpl='<div class="tplnote"><p><b>템플릿</b> <span class="kind">보완형</span> / 산출물 표준 양식과 HTML 초안 도구는 「HTML 템플릿 모음」 페이지에서 관리합니다. 점검 주기 없이 필요할 때 보완하며, 이 화면에서는 집계하지 않습니다.</p>'+go(L.tpl,'HTML 템플릿 모음')+'</div>';
+  return '<div class="view">'+kp+basis+tpl+tbl+'<div class="g g-11 grow">'+mon+wkt+'</div></div>';
 }
 
 /* ── 그리기 ── */
 function render(){
-  var ys=years(); if(ys.indexOf(S.year)<0) S.year=THIS_YEAR;
+  var ys=years(); if(ys.indexOf(S.year)<0) S.year=THIS_YEAR; if(ys.indexOf(S.year)<0) S.year=ys[ys.length-1];
+  if(S.mode==='custom'&&(ys.indexOf(+S.cFrom.slice(0,4))<0||ys.indexOf(+S.cTo.slice(0,4))<0)) S.mode='year';
   ROOT.innerHTML=top()+'<div class="shell">'+side()+'<main>'+viewHead()+({support:viewSupport,fixed:viewFixed,docs:viewDocs}[S.tab]||viewSupport)()+'</main></div><div class="tip" id="qd-tip"></div>';
   bind();
 }
 function bind(){
   ROOT.querySelectorAll('[data-tab]').forEach(function(b){b.onclick=function(){S.tab=b.dataset.tab;try{localStorage.setItem('qd:tab',S.tab);}catch(e){}render();};});
-  ROOT.querySelectorAll('[data-year]').forEach(function(b){b.onclick=function(){S.year=+b.dataset.year;render();};});
+  ROOT.querySelectorAll('[data-year]').forEach(function(b){b.onclick=function(){S.year=+b.dataset.year;if(freeYear()) S.mode='year';render();};});
+  ROOT.querySelectorAll('[data-custom]').forEach(function(b){b.onclick=function(){ if(S.mode!=='custom'){ var R=range(); if(S.mode==='all'){ R=presetRange('year',THIS_YEAR); } S.cFrom=R.from; S.cTo=R.to; S.mode='custom'; } else S.mode='year'; render();};});
+  ROOT.querySelectorAll('[data-c]').forEach(function(el){el.onchange=function(){
+    var v=function(k){var x=ROOT.querySelector('[data-c="'+k+'"]');return x?x.value:'';};
+    S.cFrom=v('fy')+'-'+v('fm'); S.cTo=v('ty')+'-'+v('tm'); if(S.cFrom>S.cTo){var t=S.cFrom;S.cFrom=S.cTo;S.cTo=t;} render();};});
+  ROOT.querySelectorAll('[data-reset]').forEach(function(b){b.onclick=function(){S.mode='year';S.year=THIS_YEAR;S.part='all';render();};});
   ROOT.querySelectorAll('[data-mode]').forEach(function(b){b.onclick=function(){S.mode=b.dataset.mode;render();};});
   ROOT.querySelectorAll('[data-part]').forEach(function(b){b.onclick=function(){S.part=b.dataset.part;render();};});
   ROOT.querySelectorAll('[data-metric]').forEach(function(b){b.onclick=function(){S.metric=b.dataset.metric;render();};});
