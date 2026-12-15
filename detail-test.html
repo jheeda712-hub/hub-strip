@@ -13,12 +13,13 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
   --line:#E9E9E7;--line-strong:#D9D8D4;
   --text:#2F3437;--muted:#55595E;--faint:#6B6F76;            /* 데이터 글자는 모두 대비 4.5:1 이상 */
   --deco:#C9CCD1;                                           /* 장식 선 전용 (글자에 쓰지 않음) */
-  --accent:#3A5F95;--accent-ink:#28456C;--accent-mid:#A9C3DC;--accent-soft:#E7F3F8;--accent-wash:#F3F8FB;
+  --accent:#2F5D9C;--accent-ink:#244A7E;--accent-mid:#B3C5DE;--accent-soft:#EAF0F8;--accent-wash:#F4F7FB;
   --ok:#2E7D4F;--ok-soft:#E5F2EA;--warn:#B25B0E;--warn-soft:#FBECDD;--danger:#B4322C;--danger-soft:#FBE4E2;
-  /* 지원 유형 = 노션 select 색 계열: 일반 파랑 / 장기 주황 / 탐색적 보라(자체 탐색 진하게, 지원 요청 연하게 + 빗금) / 고정 초록 / 미분류 회색 빗금
-     대비: 흰 글자/자체 탐색 6.4:1, 진한 글자/지원 요청 7.4:1, 자체 탐색/지원 요청 3.4:1 (같은 색상, 명도만 달라 색각 이상에서도 구분) */
-  --s-gen:#2E78C2;--s-long:#DE7420;--s-self:#7A44B0;--s-req:#CDB2EC;--s-req-ink:#3A1D5E;--s-fixed:#2B9A66;--s-none:#B8BDC7;
-  --trend:#C5D3E3;--trend-peak:#3A5F95;--track:#F1F1EF;
+  /* 지원 유형: 강조 남색과 같은 채도 / 명도 띠 안에서 고른 차분한 4색 (밝기 0.43~0.78, 채도 0.1 이상, 색각 이상 ΔE 9 이상 검증)
+     일반 = 남색(강조색과 같은 계열) / 장기 = 황토 / 탐색적 = 라벤더(자체 탐색 진하게, 지원 요청 연하게 + 빗금) / 고정 = 청록 / 미분류 = 회색 빗금
+     막대 안 숫자는 색마다 대비 4.5:1 이상이 되는 글자색을 씀 */
+  --s-gen:#2F5D9C;--s-long:#C08A3E;--s-self:#9C7FCB;--s-req:#D6CBEE;--s-req-ink:#3A1D5E;--s-fixed:#2A9A8A;--s-none:#C3C8D0;
+  --trend:#C9D5E5;--trend-peak:#2F5D9C;--track:#F1F1EF;
   --r:10px;--gap:20px;--sec:36px;  /* 간격 체계 4 단위: 4 / 8 / 12 / 16 / 20(묶음 안) / 36(묶음 사이) */
   font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
   font-size:14px;line-height:1.55;color:var(--text);-webkit-font-smoothing:antialiased;word-break:keep-all;
@@ -149,6 +150,20 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
 #qd .alert__i a{color:var(--accent-ink);text-decoration:underline;text-underline-offset:2px}
 #qd .alert__ok{color:var(--faint);margin-left:auto}
 
+/* 점검 한 줄 (모든 탭 공통, 메인 탭 바로 아래) */
+#qd .chk{display:flex;align-items:center;flex-wrap:wrap;gap:6px 6px;padding:9px 14px;border-radius:var(--r);font-size:13px;border:1px solid var(--line);color:var(--faint)}
+#qd .chk.is-warn{background:#FDF6EE;border-color:#F1DEC8;color:#5C3A12}
+#qd .chk__t{display:inline-flex;align-items:center;gap:6px;font-weight:750;color:var(--ok);margin-right:6px;white-space:nowrap}
+#qd .chk.is-warn .chk__t{color:var(--warn)}
+#qd .chk__t i{width:7px;height:7px;border-radius:50%;background:currentColor}
+#qd .chk__i{display:inline-flex;align-items:baseline;gap:5px;padding:3px 10px;border-radius:999px;background:var(--surface);border:1px solid #EED6BC;color:#5C3A12;font-weight:600;white-space:nowrap;transition:border-color .15s}
+#qd .chk__i b{font-weight:800;color:var(--warn)}
+#qd .chk__i.is-due b{color:var(--danger)}
+#qd .chk__i:hover{border-color:var(--warn)}
+#qd .chk__i svg{width:10px;height:10px;align-self:center;color:var(--warn)}
+#qd .chk__ok{margin-left:auto;font-size:12px;color:var(--faint);white-space:nowrap}
+#qd .chk.is-warn .chk__ok{color:#8A6A48}
+
 /* 범례, 스와치 */
 #qd .legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted)}
 #qd .legend span{display:inline-flex;align-items:center;gap:6px}
@@ -250,7 +265,7 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
 #qd .se{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:5px;line-height:21px}
 #qd .se--s{color:var(--accent-ink);background:transparent;box-shadow:inset 0 0 0 1px var(--accent-mid)}
 #qd .se--e{color:var(--muted);background:var(--surface-2)}
-#qd .se--d{color:#fff;background:var(--text)}
+#qd .se--d{color:var(--accent-ink);background:var(--accent-soft)}
 /* 앞으로 2주 날짜 칸 */
 #qd .gt{display:grid;font-size:13px}
 #qd .gt__row{display:grid;grid-template-columns:220px repeat(var(--n),minmax(0,1fr));border-bottom:1px solid var(--line);min-height:84px}
@@ -420,9 +435,11 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
 #qd .mtabs .stamp{padding:0;font-size:11.5px}
 #qd .flt__t{display:none;padding:3px 8px;font-size:12.5px}
 #qd .subp .ph{margin-bottom:12px}
-#qd .subp > .subp__i > .panel > .ph h3{display:none}
-#qd .subp .ph p{margin-top:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-#qd .subp .ph{align-items:center}
+#qd .subp .ph h3{font-size:15.5px;font-weight:750;line-height:1.45;color:var(--text)}
+#qd .subp .ph h3 b{color:var(--accent-ink);font-weight:800}
+#qd .subp .ph p{margin-top:3px;font-size:12.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:none}
+#qd .subp .ph p b{color:var(--muted)}
+#qd .subp .ph > div:first-child{min-width:0}
 /* 3. 선택 표시 하나로: 메인 탭 = 밑줄, 나머지(하위 탭 / 필터 칩 / 토글) = 연파랑 바탕 + 파란 테두리 + 진한 글자 */
 #qd .seg2{padding:0;border:0;background:transparent;gap:6px}
 #qd .seg2__b,#qd .seg button{padding:6px 13px;border-radius:7px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:600;color:var(--muted)}
@@ -430,11 +447,9 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
 #qd .seg2__b:hover,#qd .seg button:hover,#qd .chip:hover{border-color:var(--line-strong);color:var(--text);background:var(--surface)}
 #qd .seg2__b[aria-selected="true"],#qd .seg button[aria-pressed="true"],#qd .chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-mid);color:var(--accent-ink);font-weight:700;box-shadow:none}
 #qd .seg2__b[aria-selected="true"] .seg2__n{color:var(--accent-ink)}
-/* 5. 하위 탭 패널: 같은 칸에 겹쳐 두고 선택한 것만 보임 → 묶음 안 높이 고정 */
-#qd .subp{display:grid}
-#qd .subp__i{grid-area:1/1;min-width:0;display:flex;flex-direction:column}
-#qd .subp__i > .panel,#qd .subp__i > .g{flex:1}
-#qd .subp__i[aria-hidden="true"]{visibility:hidden}
+/* 5. 하위 탭 패널: 고른 것 하나만 그림. 높이는 내용만큼 (빈 칸 없음) */
+#qd .subp{display:block}
+#qd .subp__i{min-width:0}
 #qd .subp__i > .panel{padding:18px 22px}
 /* KPI 보조 문구: 두 줄까지 */
 #qd .kpi__m{white-space:normal;overflow:visible}
@@ -474,6 +489,19 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
   #qd .nowbar__t{grid-column:1/-1}
   #qd .srcs,#qd .srcs.c2{grid-template-columns:1fr}
 }
+/* 막대 글자색 (색마다 대비 4.5:1 이상) */
+#qd .ink-dark{color:#2B1D05}
+#qd .ink-self{color:#21123F}
+#qd .ink-fixed{color:#041F1B}
+#qd .ink-req{color:var(--s-req-ink)}
+/* 진행 현황 띠 (메인 허브 숫자 띠와 같은 기준 / 같은 모양) */
+#qd .nowbar{margin-bottom:14px;grid-template-columns:auto repeat(5,minmax(0,1fr))}
+#qd .nowbar__t{align-items:center;text-align:center;padding:10px 18px;background:var(--accent-soft);color:var(--accent-ink)}
+#qd .nowbar__t small{font-size:11px;font-weight:600;color:var(--faint)}
+#qd .nowc{align-items:center;text-align:center;padding:10px 8px}
+#qd .nowc b{font-size:22px;color:var(--text)}
+#qd .nowc.is-zero b{color:var(--faint)}
+#qd .nowc .pair{gap:12px}
 @media (prefers-reduced-motion:reduce){#qd *{transition:none!important}}
 </style>
 </head>
@@ -482,7 +510,7 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
 <script>
 (function(){
 'use strict';
-var D = {"updatedAt": "2026-12-15T11:50:00+09:00", "today": "2026-12-15", "lateMin": 30, "currentParts": ["MAG", "AA", "MX", "DW"], "support": [{"k": "gen", "part": "AA", "start": "2026-11-09", "end": "2026-12-18"}, {"k": "gen", "part": "AA", "start": "2026-10-21", "end": "2026-10-21"}, {"k": "gen", "part": "MX", "start": "2026-12-10", "end": "2026-12-14"}, {"k": "gen", "part": "MAG", "start": "2026-10-15", "end": "2026-11-20"}, {"k": "gen", "part": "MX", "start": "2026-03-11", "end": "2026-03-11"}, {"k": "gen", "part": "XH", "start": "2026-03-17", "end": "2026-03-17"}, {"k": "gen", "part": "AA", "start": "2026-06-22", "end": "2026-06-30"}, {"k": "gen", "part": "DW", "start": "2026-01-19", "end": "2026-02-06"}, {"k": "gen", "part": "MX", "start": "2026-04-08", "end": "2026-04-08"}, {"k": "gen", "part": "AA", "start": "2026-07-10", "end": "2026-07-22"}, {"k": "gen", "part": "XH", "start": "2026-01-14", "end": "2026-01-14"}, {"k": "gen", "part": "XH", "start": "2026-06-16", "end": "2026-06-16"}, {"k": "gen", "part": "XH", "start": "2026-05-19", "end": "2026-05-19"}, {"k": "gen", "part": "MX", "start": "2026-02-06", "end": "2026-02-06"}, {"k": "gen", "part": "AA", "start": "2026-04-16", "end": "2026-04-30"}, {"k": "gen", "part": "XH", "start": "2026-04-21", "end": "2026-04-21"}, {"k": "gen", "part": "AA", "start": "2026-08-10", "end": "2026-08-27"}, {"k": "gen", "part": "MX", "start": "2026-01-12", "end": "2026-01-12"}, {"k": "req", "part": "MAG", "start": "2025-02-12", "end": "2025-02-19"}, {"k": "req", "part": "MX", "start": "2025-04-25", "end": "2025-04-25"}, {"k": "self", "part": "MX", "start": "2025-10-09", "end": "2025-10-10"}, {"k": "req", "part": "MAG", "start": "2025-10-20", "end": "2025-11-03"}, {"k": "req", "part": "XH", "start": "2025-11-17", "end": "2025-11-17"}, {"k": "req", "part": "MX", "start": "2025-11-21", "end": "2025-11-26"}, {"k": "self", "part": "DW", "start": "2025-12-09", "end": "2025-12-09"}], "fixed": [{"part": "MAG", "start": "2026-04-01", "end": "2026-06-30", "steps": [true, true, true], "stage": "closed"}, {"part": "MX", "start": "2025-07-01", "end": "2025-09-30", "steps": [true, true, true], "stage": "closed"}], "long": [{"part": "AA", "start": "2026-05-26", "end": "2027-03-31", "stage": "active"}], "overdue": 0, "now": {"support": 2, "part": 1, "improve": 1, "research": 0, "inboxSupport": 0, "inboxResearch": 0}, "docs": [{"t": "기타", "shared": null, "upd": null, "wait": false}, {"t": "기타", "shared": "2026-09-01", "upd": null, "wait": false}, {"t": "R&D 요약", "shared": "2026-04-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-03-01", "upd": "2026-03-20", "wait": false}, {"t": "기타", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "기타", "shared": "2026-03-01", "upd": "2026-02-12", "wait": false}, {"t": "기타", "shared": "2025-01-01", "upd": "2026-01-23", "wait": false}, {"t": "R&D 요약", "shared": "2024-01-01", "upd": "2026-01-23", "wait": false}, {"t": "이슈 사례", "shared": "2026-05-01", "upd": "2026-05-01", "wait": false}, {"t": "기타", "shared": "2026-01-01", "upd": "2026-01-23", "wait": false}, {"t": "R&D 요약", "shared": "2023-04-01", "upd": "2026-03-23", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": "2026-01-23", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-09-01", "upd": "2026-09-15", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": "2026-01-23", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-08-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-08-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2025-01-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": "2026-04-01", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2023-05-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": "2026-01-23", "wait": false}, {"t": "기타", "shared": "2025-01-01", "upd": null, "wait": false}, {"t": "기타", "shared": null, "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2025-04-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2025-06-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2025-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-05-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": null, "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": null, "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": null, "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": null, "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": null, "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": null, "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-08-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-03-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-03-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "공통 체크리스트", "shared": null, "upd": "2026-12-04", "wait": false}], "wiki": [{"g": "신규 입사자", "created": null, "edited": null, "last": "2026-12-02"}, {"g": "신규 입사자", "created": null, "edited": null, "last": "2026-12-02"}, {"g": "가이드 문서", "created": "2026-11-30", "edited": "2026-11-30", "last": "2026-11-30"}, {"g": "가이드 문서", "created": "2026-11-27", "edited": "2026-12-03", "last": "2026-12-03"}, {"g": "가이드 문서", "created": "2026-11-18", "edited": "2026-12-04", "last": "2026-12-04"}, {"g": "가이드 문서", "created": "2026-11-17", "edited": "2026-12-07", "last": "2026-12-07"}, {"g": "신규 입사자", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": "2026-12-02", "last": "2026-12-02"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "가이드 문서", "created": null, "edited": "2026-12-10", "last": "2026-12-10"}, {"g": "가이드 문서", "created": "2026-11-03", "edited": "2026-12-01", "last": "2026-12-01"}], "cl": {"last": "2026-12-04", "cycle": 3}, "guideCycle": 12, "links": {"support": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "research": "https://app.notion.com/p/408dadb56b2f8169b3d7cf8f0f0b50fb", "lib": "https://app.notion.com/p/410dadb56b2f81629deaf75fe6601748", "wiki": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041", "tpl": "https://app.notion.com/p/413dadb56b2f813aaf13c6e54f3d2176"}, "views": {"now_support": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "now_part": "https://app.notion.com/p/408dadb56b2f81afbe90cd9085ed1975", "now_improve": "https://app.notion.com/p/408dadb56b2f81c19dddd36993ac4a77", "now_research": "https://app.notion.com/p/408dadb56b2f8169b3d7cf8f0f0b50fb", "now_inbox": "https://app.notion.com/p/408dadb56b2f8141a0aae381880c8e7d#e08ed0c7f93e4d19be323dfdd3829e4f", "fixed": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "long": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "analysis": "https://app.notion.com/p/410dadb56b2f81629deaf75fe6601748", "wiki": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041", "type_all": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_gen": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_explore": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_fixed": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_long": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_none": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_overdue": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_none": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_fixed": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_guide": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041", "recent_research": "https://app.notion.com/p/410dadb56b2f81629deaf75fe6601748", "recent_wiki": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041"}};
+var D = {"updatedAt": "2026-12-15T12:00:00+09:00", "today": "2026-12-15", "lateMin": 30, "currentParts": ["MAG", "AA", "MX", "DW"], "support": [{"k": "gen", "part": "AA", "start": "2026-11-09", "end": "2026-12-18"}, {"k": "gen", "part": "AA", "start": "2026-10-21", "end": "2026-10-21"}, {"k": "gen", "part": "MX", "start": "2026-12-10", "end": "2026-12-14"}, {"k": "gen", "part": "MAG", "start": "2026-10-15", "end": "2026-11-20"}, {"k": "gen", "part": "MX", "start": "2026-03-11", "end": "2026-03-11"}, {"k": "gen", "part": "XH", "start": "2026-03-17", "end": "2026-03-17"}, {"k": "gen", "part": "AA", "start": "2026-06-22", "end": "2026-06-30"}, {"k": "gen", "part": "DW", "start": "2026-01-19", "end": "2026-02-06"}, {"k": "gen", "part": "MX", "start": "2026-04-08", "end": "2026-04-08"}, {"k": "gen", "part": "AA", "start": "2026-07-10", "end": "2026-07-22"}, {"k": "gen", "part": "XH", "start": "2026-01-14", "end": "2026-01-14"}, {"k": "gen", "part": "XH", "start": "2026-06-16", "end": "2026-06-16"}, {"k": "gen", "part": "XH", "start": "2026-05-19", "end": "2026-05-19"}, {"k": "gen", "part": "MX", "start": "2026-02-06", "end": "2026-02-06"}, {"k": "gen", "part": "AA", "start": "2026-04-16", "end": "2026-04-30"}, {"k": "gen", "part": "XH", "start": "2026-04-21", "end": "2026-04-21"}, {"k": "gen", "part": "AA", "start": "2026-08-10", "end": "2026-08-27"}, {"k": "gen", "part": "MX", "start": "2026-01-12", "end": "2026-01-12"}, {"k": "req", "part": "MAG", "start": "2025-02-12", "end": "2025-02-19"}, {"k": "req", "part": "MX", "start": "2025-04-25", "end": "2025-04-25"}, {"k": "self", "part": "MX", "start": "2025-10-09", "end": "2025-10-10"}, {"k": "req", "part": "MAG", "start": "2025-10-20", "end": "2025-11-03"}, {"k": "req", "part": "XH", "start": "2025-11-17", "end": "2025-11-17"}, {"k": "req", "part": "MX", "start": "2025-11-21", "end": "2025-11-26"}, {"k": "self", "part": "DW", "start": "2025-12-09", "end": "2025-12-09"}], "fixed": [{"part": "MAG", "start": "2026-04-01", "end": "2026-06-30", "steps": [true, true, true], "stage": "closed"}, {"part": "MX", "start": "2025-07-01", "end": "2025-09-30", "steps": [true, true, true], "stage": "closed"}], "long": [{"part": "AA", "start": "2026-05-26", "end": "2027-03-31", "stage": "active"}], "overdue": 0, "now": {"support": 2, "part": 1, "improve": 1, "research": 0, "inboxSupport": 0, "inboxResearch": 0}, "docs": [{"t": "기타", "shared": null, "upd": null, "wait": false}, {"t": "기타", "shared": "2026-09-01", "upd": null, "wait": false}, {"t": "R&D 요약", "shared": "2026-04-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-03-01", "upd": "2026-03-20", "wait": false}, {"t": "기타", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "기타", "shared": "2026-03-01", "upd": "2026-02-12", "wait": false}, {"t": "기타", "shared": "2025-01-01", "upd": "2026-01-23", "wait": false}, {"t": "R&D 요약", "shared": "2024-01-01", "upd": "2026-01-23", "wait": false}, {"t": "이슈 사례", "shared": "2026-05-01", "upd": "2026-05-01", "wait": false}, {"t": "기타", "shared": "2026-01-01", "upd": "2026-01-23", "wait": false}, {"t": "R&D 요약", "shared": "2023-04-01", "upd": "2026-03-23", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": "2026-01-23", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-09-01", "upd": "2026-09-15", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": "2026-01-23", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-08-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-08-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2025-01-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": "2026-04-01", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2023-05-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": "2026-01-23", "wait": false}, {"t": "기타", "shared": "2025-01-01", "upd": null, "wait": false}, {"t": "기타", "shared": null, "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2025-04-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2025-06-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2025-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-05-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": null, "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": null, "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": null, "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": null, "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": null, "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": null, "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-08-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-03-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-03-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "공통 체크리스트", "shared": null, "upd": "2026-12-04", "wait": false}], "wiki": [{"g": "신규 입사자", "created": null, "edited": null, "last": "2026-12-02"}, {"g": "신규 입사자", "created": null, "edited": null, "last": "2026-12-02"}, {"g": "가이드 문서", "created": "2026-11-30", "edited": "2026-11-30", "last": "2026-11-30"}, {"g": "가이드 문서", "created": "2026-11-27", "edited": "2026-12-03", "last": "2026-12-03"}, {"g": "가이드 문서", "created": "2026-11-18", "edited": "2026-12-04", "last": "2026-12-04"}, {"g": "가이드 문서", "created": "2026-11-17", "edited": "2026-12-07", "last": "2026-12-07"}, {"g": "신규 입사자", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": "2026-12-02", "last": "2026-12-02"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "가이드 문서", "created": null, "edited": "2026-12-10", "last": "2026-12-10"}, {"g": "가이드 문서", "created": "2026-11-03", "edited": "2026-12-01", "last": "2026-12-01"}], "cl": {"last": "2026-12-04", "cycle": 3}, "guideCycle": 12, "links": {"support": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "research": "https://app.notion.com/p/408dadb56b2f8169b3d7cf8f0f0b50fb", "lib": "https://app.notion.com/p/410dadb56b2f81629deaf75fe6601748", "wiki": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041", "tpl": "https://app.notion.com/p/413dadb56b2f813aaf13c6e54f3d2176"}, "views": {"now_support": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "now_part": "https://app.notion.com/p/408dadb56b2f81afbe90cd9085ed1975", "now_improve": "https://app.notion.com/p/408dadb56b2f81c19dddd36993ac4a77", "now_research": "https://app.notion.com/p/408dadb56b2f8169b3d7cf8f0f0b50fb", "now_inbox": "https://app.notion.com/p/408dadb56b2f8141a0aae381880c8e7d#e08ed0c7f93e4d19be323dfdd3829e4f", "fixed": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "long": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "analysis": "https://app.notion.com/p/410dadb56b2f81629deaf75fe6601748", "wiki": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041", "type_all": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_gen": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_explore": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_fixed": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_long": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_none": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_overdue": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_none": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_fixed": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_guide": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041", "recent_research": "https://app.notion.com/p/410dadb56b2f81629deaf75fe6601748", "recent_wiki": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041"}};
 var ROOT = document.getElementById('qd');
 if (!D) { ROOT.textContent = '데이터 없음'; return; }
 
@@ -511,9 +539,9 @@ function weekdays(a,b){ var n=0, d=dt(a), e=dt(b); while(d<=e){ var w=d.getDay()
 var SERIES = [
   {k:'gen',  label:'일반 지원',   color:'var(--s-gen)'},
   {k:'long', label:'장기 투입',   color:'var(--s-long)', dark:true},
-  {k:'self', label:'자체 탐색',   color:'var(--s-self)'},
+  {k:'self', label:'자체 탐색',   color:'var(--s-self)', ink:'ink-self'},
   {k:'req',  label:'지원 요청',   color:'var(--s-req)', ink:'ink-req', cls:'hatch-dark'},
-  {k:'fixed',label:'고정 지원',   color:'var(--s-fixed)'},
+  {k:'fixed',label:'고정 지원',   color:'var(--s-fixed)', ink:'ink-fixed'},
   {k:'none', label:'유형 미분류', color:'var(--s-none)', dark:true, cls:'hatch-dark'}
 ];
 var SB={}; SERIES.forEach(function(s){ SB[s.k]=s; });
@@ -590,6 +618,13 @@ function stamp(){
 }
 
 function top(){
+  var N=D.now, ib=N.inboxSupport+N.inboxResearch;
+  function cell(key,label,n){ return '<a class="nowc'+(n?'':' is-zero')+'" href="'+V[key]+'" target="_blank" rel="noopener" title="노션 목록 보기"><span>'+label+'</span><b class="num">'+n+'</b></a>'; }
+  return '<section class="nowbar" aria-label="진행 현황"><div class="nowbar__t">진행 현황<small>지금 기준</small></div>'+
+    cell('now_support','지원 업무',N.support)+cell('now_part','파트 업무',N.part)+cell('now_improve','개선 업무',N.improve)+cell('now_research','자료 조사 공유 전',N.research)+
+    '<a class="nowc'+(ib?'':' is-zero')+'" href="'+V.now_inbox+'" target="_blank" rel="noopener" title="노션 목록 보기"><span>접수 대기</span><span class="pair"><span><em>지원</em><b class="num">'+N.inboxSupport+'</b></span><span><em>자료</em><b class="num">'+N.inboxResearch+'</b></span></span></a></section>';
+}
+function topLine(){
   var N=D.now;
   function c(key,label,n){ return '<a class="now__i'+(n?'':' is-zero')+'" href="'+V[key]+'" target="_blank" rel="noopener"><span>'+label+'</span><b class="num">'+n+'</b></a>'; }
   var dotS='<i class="now__d" aria-hidden="true"></i>';
@@ -654,8 +689,7 @@ function subView(v){
         (x.warn?'<span class="seg2__w num" title="확인이 필요한 항목">'+x.warn+'</span>':x.n!=null?'<span class="seg2__n num">'+x.n+'</span>':'')+'</button>'; }).join('')+'</div>'+
     '<button class="infob" data-info aria-expanded="'+S.info+'" aria-controls="qd-basis">'+INFO+'집계 기준</button></div>';
   var basis=S.info?'<div id="qd-basis">'+basisBox(v.basis)+'</div>':'';
-  return v.kp+bar+basis+'<div class="subp">'+v.subs.map(function(x){ var on=x===cur;
-    return '<div class="subp__i" role="tabpanel" id="qd-sub-'+x.k+'" aria-labelledby="qd-s-'+x.k+'"'+(on?'':' aria-hidden="true" inert')+'>'+x.f()+'</div>'; }).join('')+'</div>';
+  return checkBar()+v.kp+bar+basis+'<div class="subp"><div class="subp__i" role="tabpanel" id="qd-sub-'+cur.k+'" aria-labelledby="qd-s-'+cur.k+'">'+cur.f()+'</div></div>';
 }
 
 /* ── 점검 (경고가 있을 때만 한 줄 알림) ── */
@@ -675,26 +709,21 @@ function guideHealth(){
     if(!next||d<next) next=d; });
   return {due:due,soon:soon,cyc:cyc,next:next?iso(next):null};
 }
-/* 점검 항목: 0건이어도 무엇을 확인했는지 보이도록 항상 같은 줄을 보여 줌 */
-function checkOpen(t){ var R=range(), cl=clHealth(), gh=guideHealth();
-  return (D.overdue?1:0)+(t.none?1:0)+(D.fixed.some(function(f){return overlaps(f,R)&&partOk(f)&&nextStep(f);})?1:0)+((gh.due+gh.soon)?1:0)+(cl.k!=='ok'?1:0); }
-function checkPanel(t){
-  var R=range(), miss=D.fixed.filter(function(f){return overlaps(f,R)&&partOk(f)&&nextStep(f);}), cl=clHealth(), gh=guideHealth();
+/* 점검 한 줄: 모든 탭 맨 위. 확인할 것이 있으면 주황 바탕 + 항목 칩, 없으면 회색 한 줄 */
+function checkBar(){
+  var R=range(), t=tally(R), miss=D.fixed.filter(function(f){return overlaps(f,R)&&partOk(f)&&nextStep(f);}), cl=clHealth(), gh=guideHealth();
   var rows=[
-    {l:'상태 갱신 누락', n:D.overdue, k:D.overdue?'warn':'ok', b:'오늘', h:V.chk_overdue,
-     d:D.overdue?'종료일이 지났는데 상태가 진행 / 정리입니다. 상태를 완료로 바꾸면 빠집니다':'종료일이 지난 진행 / 정리 건이 없습니다'},
-    {l:'유형 미분류', n:t.none, k:t.none?'warn':'ok', b:'선택 기간', h:V.chk_none,
-     d:t.none?'업무 유형 / 테스트 유형을 채우면 자동으로 분류됩니다':'모든 지원에 유형이 입력되어 있습니다'},
-    {l:'고정 지원 단계 체크', n:miss.length, k:miss.length?'warn':'ok', b:'선택 기간', h:V.chk_fixed,
-     d:miss.length?miss.map(function(f){return f.part+' '+nextStep(f);}).join(', '):'고정 지원 체크 3개가 모두 켜져 있습니다'},
-    {l:'점검 시기가 된 가이드', n:gh.due+gh.soon, k:gh.due?'due':gh.soon?'soon':'ok', b:'오늘', h:V.chk_guide,
-     d:(gh.due+gh.soon)?(gh.due?'점검 필요 '+gh.due+'건':'')+(gh.due&&gh.soon?', ':'')+(gh.soon?'30일 안에 점검 '+gh.soon+'건':''):'파트 위키 가이드 문서가 모두 점검 주기 '+gh.cyc+'개월 안에 있습니다'},
-    {l:'공통 체크리스트', n:null, k:cl.k==='ok'?'ok':cl.k==='danger'?'due':'soon', b:'오늘', h:L.research, d:cl.l}
+    {l:'상태 갱신 누락', n:D.overdue, bad:!!D.overdue, h:V.chk_overdue, d:'종료일이 지났는데 상태가 진행 / 정리입니다. 상태를 완료로 바꾸면 빠집니다 (오늘 기준)'},
+    {l:'유형 미분류', n:t.none, bad:!!t.none, h:V.chk_none, d:'업무 유형 / 테스트 유형을 채우면 자동으로 분류됩니다 ('+periodLabel()+', '+partLabel()+' 기준)'},
+    {l:'고정 지원 단계 체크', n:miss.length, bad:!!miss.length, h:V.chk_fixed, d:miss.map(function(f){return f.part+' '+nextStep(f);}).join(', ')+' ('+periodLabel()+' 기준)'},
+    {l:gh.due?'가이드 점검 필요':'가이드 곧 점검', n:gh.due||gh.soon, bad:!!(gh.due+gh.soon), due:!!gh.due, h:V.chk_guide, d:'파트 위키 가이드 문서 점검 주기 '+gh.cyc+'개월 (오늘 기준)'},
+    {l:'공통 체크리스트', n:null, v:cl.l, bad:cl.k!=='ok', due:cl.k==='danger', h:L.research, d:'점검 주기 '+D.cl.cycle+'개월 (오늘 기준)'}
   ];
-  var lab={ok:['ok','이상 없음'],warn:['warn','확인 필요'],soon:['warn','곧 점검'],due:['danger','점검 필요']};
-  var open=rows.filter(function(r){return r.k!=='ok';}).length;
-  return '<section class="panel"><div class="ph"><div><h3>점검 항목</h3><p>'+(open?'확인이 필요한 항목 <b>'+open+'개</b>':'모든 항목이 정상입니다')+'. 항목을 누르면 해당 노션 보기로 이동합니다</p></div></div><div class="todo">'+
-    rows.map(function(r){ return '<div class="todo__row">'+badge(lab[r.k][0],lab[r.k][1])+'<div><p class="todo__t">'+r.l+(r.n!=null?'<span class="num">'+r.n+'건</span>':'')+'</p><p class="todo__d">'+esc(r.d)+' <small>('+r.b+' 기준)</small></p></div>'+go(r.h,'보기')+'</div>'; }).join('')+'</div></section>';
+  var open=rows.filter(function(r){return r.bad;}), okN=rows.length-open.length;
+  if(!open.length) return '<section class="chk" aria-label="점검"><span class="chk__t"><i></i>점검 이상 없음</span><span>상태 갱신 / 유형 분류 / 고정 지원 단계 / 가이드 / 공통 체크리스트 '+rows.length+'개 항목을 확인했습니다</span></section>';
+  return '<section class="chk is-warn" aria-label="점검"><span class="chk__t"><i></i>확인 필요 '+open.length+'</span>'+
+    open.map(function(r){ return '<a class="chk__i'+(r.due?' is-due':'')+'" href="'+r.h+'" target="_blank" rel="noopener" data-tip="'+esc(r.d)+'">'+r.l+(r.n!=null?' <b class="num">'+r.n+'</b>':' <b>'+esc(r.v)+'</b>')+EXT+'</a>'; }).join('')+
+    (okN?'<span class="chk__ok">나머지 '+okN+'개 항목 이상 없음</span>':'')+'</section>';
 }
 
 /* ── 지원 현황 ── */
@@ -712,7 +741,7 @@ function viewSupport(){
     '<div class="kpi"><span class="kpi__l">'+sw('self')+'탐색적 테스트</span>'+val('explore',t.explore)+meta('자체 <b>'+t.self+'</b> / 요청 <b>'+t.req+'</b>',prev('explore'))+'</div>'+
     '<div class="kpi"><span class="kpi__l">'+sw('fixed')+'고정 지원</span>'+val('fixed',t.fixed)+meta(share(t.fixed),prev('fixed'))+'</div>'+
     '<div class="kpi"><span class="kpi__l">'+sw('long')+'장기 투입</span>'+val('long',t.long)+meta(share(t.long),prev('long'))+'</div>'+
-    (t.none?'<div class="kpi kpi--warn"><span class="kpi__l">'+sw('none')+'유형 미분류</span>'+val('none',t.none)+'<span class="kpi__m">유형 입력 필요</span></div>':'')+'</section>';
+    (t.none?'<div class="kpi"><span class="kpi__l">'+sw('none')+'유형 미분류</span>'+val('none',t.none)+meta(share(t.none),'')+'</div>':'')+'</section>';
   var basis=([
     ['세는 법','여러 달에 걸친 지원은 고른 기간과 겹치면 <b>1건</b>입니다. 달마다 따로 세지 않습니다'],
     ['기간 걸침',(nSpan?'지금 <b>'+nSpan+'건</b>이 고른 기간 밖까지 이어집니다. ':'')+'분기별 건수를 더하면 연간보다 클 수 있습니다'],
@@ -722,8 +751,7 @@ function viewSupport(){
     {k:'part', l:'파트별', f:function(){return partPanel(R);}},
     {k:'month', l:'월별 추이', f:function(){return monthPanel(R);}},
     {k:'compare', l:multi?'연도 비교':'유형 구성', f:function(){return multi?comparePanel():notePanel();}},
-    {k:'soon', l:'앞으로 2주', n:soonItems().length, f:soonPanel},
-    {k:'check', l:'점검 항목', warn:checkOpen(t), f:function(){return checkPanel(t);}}]};
+    {k:'soon', l:'앞으로 2주', n:soonItems().length, f:soonPanel}]};
 }
 
 function partPanel(R){
@@ -733,21 +761,20 @@ function partPanel(R){
   var cur=rows.filter(function(r){return !r.past;}).sort(function(a,b){return b.t.total-a.t.total;});
   var lead=cur[0]&&cur[0].t.total?cur.filter(function(r){return r.t.total===cur[0].t.total;}):[];
   var used=SERIES.filter(function(s){return rows.some(function(r){return r.t[s.k];});});
-  var q=lead.length?'운영 중인 파트 중 <b>'+lead.map(function(r){return r.n;}).join(', ')+'</b>'+josa(lead[lead.length-1].n,'이','가')+' '+lead[0].t.total+unit+'로 가장 많습니다':periodLabel()+'에는 지원 기록이 없습니다';
+  var q=lead.length?'<b>'+lead.map(function(r){return r.n;}).join(', ')+'</b> 파트가 '+lead[0].t.total+unit+'로 가장 많습니다':periodLabel()+'에는 지원 기록이 없습니다';
   var toggle='<div class="seg"><button data-metric="count" aria-pressed="'+!days+'">건수</button><button data-metric="days" aria-pressed="'+days+'">투입 일수</button></div>';
   var body=rows.some(function(r){return r.t.total;})?'<div class="hbars">'+rows.map(function(r){
       var dim=S.part!=='all'&&S.part!==r.n;
       var segs=SERIES.filter(function(s){return r.t[s.k];});
       var b=r.t.total?segs.map(function(s){var v=r.t[s.k], w=v/max*100;
         return '<span class="hbar__seg '+(s.cls||'')+(s.dark?' ink-dark':'')+(s.ink?' '+s.ink:'')+'" style="flex:0 0 calc('+w.toFixed(2)+'% - 2px);background-color:'+s.color+'" data-tip="'+r.n+' '+s.label+' '+v+unit+'">'+(w>=(days?12:9)?v:'')+'</span>';}).join(''):'<span class="hbar__empty">기록 없음</span>';
-      var hidden=segs.some(function(s){return r.t[s.k]/max*100<(days?12:9);});
-      var cap=(segs.length>1&&hidden)?'<span class="hbar__cap">'+segs.map(function(s){return s.label+' '+r.t[s.k];}).join(' / ')+'</span>':'';
-      return '<div class="hbar'+(dim?' is-dim':'')+(lead.indexOf(r)>=0?' is-lead':'')+'"><span class="hbar__n">'+esc(r.n)+(r.past?'<small>운영 종료</small>':'')+'</span><span class="hbar__track">'+b+cap+'</span>'+
+      var tipAll=esc(r.n)+' / '+segs.map(function(s){return s.label+' '+r.t[s.k];}).join(' / ');
+      return '<div class="hbar'+(dim?' is-dim':'')+(lead.indexOf(r)>=0?' is-lead':'')+'"><span class="hbar__n">'+esc(r.n)+(r.past?'<small>운영 종료</small>':'')+'</span><span class="hbar__track" data-tip="'+tipAll+'">'+b+'</span>'+
         '<span class="hbar__tot num'+(r.t.total?'':' is-zero')+'">'+r.t.total+'<small>'+unit+'</small></span></div>';
     }).join('')+'</div>'
     :'<p class="empty"><b>'+periodLabel()+'에는 지원 기록이 없습니다</b>다른 기간을 골라 보세요.</p>';
-  if(days) q='선택 기간 안에 걸친 평일 수입니다 (공휴일 / 투입 인원 수 미반영). '+q;
-  return '<section class="panel"><div class="ph"><div><h3>파트별 지원</h3><p>'+q+'</p></div><div class="ph__r">'+toggle+go(L.support,'지원 업무')+'</div></div>'+
+  var sub=days?'선택 기간 안에 걸친 평일 수 (공휴일 / 투입 인원 수 미반영)':'기간과 겹치면 1건. 막대에 마우스를 올리면 유형별 건수가 보입니다';
+  return '<section class="panel"><div class="ph"><div><h3>'+q+'</h3><p>파트별 지원 / '+sub+'</p></div><div class="ph__r">'+toggle+go(L.support,'지원 업무')+'</div></div>'+
     '<div class="legend" style="margin-bottom:10px">'+used.map(function(s){return '<span>'+sw(s.k)+s.label+'</span>';}).join('')+'</div>'+body+
 '</section>';
 }
@@ -759,8 +786,8 @@ function monthPanel(R){
   var sum=data.reduce(function(a,b){return a+b.n;},0), before=recs.filter(function(r){return ym(r.start)<R.from&&overlaps(r,R);}).length;
   var max=niceMax(Math.max.apply(null,data.map(function(x){return x.n;}).concat([1]))), H=118, peak=Math.max.apply(null,data.map(function(x){return x.n;}));
   var pk=data.filter(function(x){return x.n===peak&&peak;});
-  var q=sum?'<b>'+pk.map(function(x){return x.tip;}).join(', ')+'</b>에 '+(pk.length>1?'각 ':'')+peak+'건으로 가장 많습니다':'선택한 기간에 착수한 지원이 없습니다';
-  return '<section class="panel"><div class="ph"><div><h3>'+(bs.yearly?'연도별':'월별')+' 지원 착수</h3><p>시작한 '+(bs.yearly?'해':'달')+'에 1건씩 셉니다. '+q+'</p></div></div>'+
+  var q=sum?'<b>'+pk.map(function(x){return x.tip;}).join(', ')+'</b>에 '+(pk.length>1?'각 ':'')+peak+'건으로 가장 많이 시작했습니다':'선택한 기간에 시작한 지원이 없습니다';
+  return '<section class="panel"><div class="ph"><div><h3>'+q+'</h3><p>'+(bs.yearly?'연도별':'월별')+' 지원 착수 / 시작한 '+(bs.yearly?'해':'달')+'에 1건씩 셉니다</p></div></div>'+
     '<div class="vchart__plot" style="height:'+(H+18)+'px">'+ticks(max).map(function(v){var y=H+18-v/max*H;return '<i class="vchart__grid" style="top:'+y+'px"></i><span class="vchart__y" style="top:'+y+'px">'+v+'</span>';}).join('')+
     data.map(function(x){return '<div class="vcol'+(x.n&&x.n===peak?' is-peak':'')+'"><span class="vcol__v num'+(x.n?'':' is-zero')+'">'+x.n+'</span>'+(x.n?'<span class="vcol__bar" style="height:'+Math.round(x.n/max*H)+'px"></span>':'')+'</div>';}).join('')+'</div>'+
     '<div class="vchart__x">'+data.map(function(x){return '<span>'+x.lab+'</span>';}).join('')+'</div>'+
@@ -792,13 +819,16 @@ function soonPanel(){
     return '<div class="gt__row">'+cells()+'<span class="gt__lab"><b>'+esc(x.r.part)+'</b><span class="tg">'+sw(x.k)+s.label+'</span><span class="gt__when">'+when+'</span></span>'+
       '<span class="gt__bar'+(x.sIn?'':' open-s')+(x.eIn?'':' open-e')+(s.cls?' '+s.cls:'')+'" style="grid-column:'+(si+2)+' / '+(ei+3)+';background-color:'+s.color+'" data-tip="'+esc(x.r.part)+' '+s.label+' '+dot(x.r.start).slice(2)+' ~ '+dot(x.e).slice(2)+'"></span></div>';
   }).join('');
-  return '<section class="panel"><div class="ph"><div><h3>앞으로 2주</h3><p>오늘('+md(TODAY)+')부터 '+md(L2)+'까지 시작하거나 끝나는 지원 / 기간 필터 무관, 파트 필터 적용</p></div>'+go(V.now_support,'노션에서 보기')+'</div>'+
+  var nS=items.filter(function(x){return x.sIn;}).length, nE=items.filter(function(x){return x.eIn;}).length;
+  var h3=items.length?'2주 안에 시작 <b>'+nS+'건</b> / 종료 <b>'+nE+'건</b>':'2주 안에 시작하거나 끝나는 지원이 없습니다';
+  return '<section class="panel"><div class="ph"><div><h3>'+h3+'</h3><p>앞으로 2주 / 오늘('+md(TODAY)+') ~ '+md(L2)+', 기간 필터 무관 / 파트 필터 적용</p></div>'+go(V.now_support,'노션에서 보기')+'</div>'+
     (items.length?'<div class="gt" style="--n:'+N+'">'+head+rows+'</div>'+(items.length>CAP?'<p class="foot">외 '+(items.length-CAP)+'건은 노션 목록에서 확인합니다.</p>':'')
      :'<p class="empty"><b>2주 안에 시작하거나 끝나는 지원이 없습니다</b>진행 예정 건은 지원 일정이 들어가야 여기에 보입니다.</p>')+'</section>';
 }
 function notePanel(){
   var R=range(), t=tally(R), rows=[['일반 지원',t.gen,'gen'],['탐색적 테스트',t.explore,'self'],['고정 지원',t.fixed,'fixed'],['장기 투입',t.long,'long']];
-  return '<section class="panel"><div class="ph"><div><h3>'+periodLabel()+' 유형 구성</h3><p>연도별 비교는 기록이 두 해 이상 쌓이면 이 자리에 표시됩니다</p></div></div>'+
+  var top1=rows.slice().sort(function(a,b){return b[1]-a[1];})[0];
+  return '<section class="panel"><div class="ph"><div><h3>'+(t.total?'<b>'+top1[0]+'</b>'+josa(top1[0],'이','가')+' '+pct(top1[1],t.total)+'%로 가장 많습니다':'지원 기록이 없습니다')+'</h3><p>'+periodLabel()+' 유형 구성 / 연도 비교는 기록이 두 해 이상 쌓이면 표시됩니다</p></div></div>'+
     '<table class="tbl"><thead><tr><th>유형</th><th class="r">건수</th><th style="width:46%">비율</th></tr></thead><tbody>'+
     rows.map(function(r){return '<tr><th><span class="tg">'+sw(r[2])+r[0]+'</span></th><td class="r">'+r[1]+'</td><td><span class="ratebar"><i><b style="width:'+pct(r[1],t.total)+'%"></b></i><span>'+pct(r[1],t.total)+'%</span></span></td></tr>';}).join('')+
     '<tr class="total"><th>합계</th><td class="r">'+t.total+'</td><td class="faint">'+partLabel()+'</td></tr></tbody></table></section>';
@@ -809,7 +839,9 @@ function comparePanel(){
   var all=S.mode==='all', ys=years().filter(function(y){return y<=THIS_YEAR;}), cur=range(), ry=refYear();
   var W=ys.map(function(y){ var k=(y-ry)*12, R=all?{from:y+'-01',to:y+'-12'}:{from:shiftYm(cur.from,k),to:shiftYm(cur.to,k)}; var t=tally(R); t.docs=docsNew(R); return {y:y,t:t}; });
   var ci=W.map(function(w){return w.y;}).indexOf(ry), pi=ci-1, rows=[['total','전체 지원'],['gen','일반 지원'],['explore','탐색적 테스트'],['fixed','고정 지원'],['long','장기 투입'],['docs','새로 만든 문서 자산']];
-  return '<section class="panel"><div class="ph"><div><h3>연도별 '+(all?'비교 (연간)':'같은 기간 비교')+'</h3><p>'+(all?'해마다 1~12월 전체를 비교합니다':ys[0]+'년부터 해마다 같은 달 범위를 비교합니다')+'</p></div></div><table class="tbl"><thead><tr><th>항목</th>'+
+  var dT=pi>=0?W[ci].t.total-W[pi].t.total:0;
+  var h3=pi>=0?(dT>0?'작년보다 지원이 <b>'+dT+'건</b> 늘었습니다':dT<0?'작년보다 지원이 <b>'+(-dT)+'건</b> 줄었습니다':'작년과 지원 건수가 같습니다'):ry+'년 지원 '+(ci>=0?W[ci].t.total:0)+'건';
+  return '<section class="panel"><div class="ph"><div><h3>'+h3+'</h3><p>연도별 '+(all?'비교 (연간) / 해마다 1~12월 전체':'같은 기간 비교 / '+ys[0]+'년부터 해마다 같은 달 범위')+'</p></div></div><table class="tbl"><thead><tr><th>항목</th>'+
     W.map(function(w,i){return '<th class="r'+(i===ci?' cur':'')+'">'+w.y+'</th>';}).join('')+(pi>=0?'<th class="r">작년 대비</th>':'')+'</tr></thead><tbody>'+
     rows.map(function(r){return '<tr'+(r[0]==='total'?' class="total"':r[0]==='docs'?' class="sep"':'')+'><th>'+r[1]+'</th>'+W.map(function(w,i){return '<td class="r'+(i===ci?' cur':'')+'">'+w.t[r[0]]+'</td>';}).join('')+(pi>=0?'<td class="r">'+delta(W[pi].t[r[0]],W[ci].t[r[0]])+'</td>':'')+'</tr>';}).join('')+'</tbody></table>'+
     '<p class="foot">지원 줄은 '+partLabel()+' 기준입니다. 문서 자산 줄은 자료 조사 공유 + 노션에서 새로 만든 위키 문서로, 파트 필터와 관계없이 전체입니다.</p></section>';
@@ -830,22 +862,9 @@ function viewFixed(){
   var kp='<section class="kpis"><div class="kpi kpi--lead"><span class="kpi__l">고정 지원</span><span class="kpi__v num">'+fx.length+'<small>건</small></span><span class="kpi__m">'+periodLabel()+', '+partLabel()+'</span></div>'+
     ['prep','active','closed'].map(function(k){return '<div class="kpi"><span class="kpi__l">'+badge(STAGE[k][1]||'x',STAGE[k][0])+'</span><span class="kpi__v num">'+fx.filter(function(f){return f.stage===k;}).length+'<small>건</small></span><span class="kpi__m" title="'+STAGE[k][2]+'">'+STAGE[k][3]+'</span></div>';}).join('')+
     '<div class="kpi"><span class="kpi__l">'+sw('long')+'장기 투입</span><span class="kpi__v num">'+lg.length+'<small>건</small></span><span class="kpi__m">지금 투입 중 <b>'+lg.filter(function(f){return f.stage==='active';}).length+'건</b></span></div></section>';
-  var st=function(ok,l){return '<span class="step'+(ok?' is-done':'')+'"><i>'+(ok?CHECK:'')+'</i>'+l+'</span>';};
-  var CAP=6;
-  var ft='<section class="panel"><div class="ph"><div><h3>고정 지원 단계</h3><p>2025년 건은 컨플 산출물 3칸 등록을 체크 3개로 옮긴 값입니다</p></div>'+go(V.fixed,'담당자 보기')+'</div>'+
-    (fx.length?'<table class="tbl"><thead><tr><th>파트</th><th>일정</th><th>단계 체크</th><th>단계</th><th>다음 할 일</th></tr></thead><tbody>'+fx.slice(0,CAP).map(function(f){
-      var n=f.steps.filter(Boolean).length, nx=nextStep(f);
-      return '<tr><th>'+esc(f.part)+'</th><td class="num">'+dot(f.start).slice(2,7)+' ~ '+dot(f.end).slice(2,7)+spanTag(f,R)+'</td><td><span class="steps">'+st(f.steps[0],'투입 준비')+st(f.steps[1],'진행 기록')+st(f.steps[2],'최종 산출물')+'</span><span class="stepn">'+n+'/3 완료</span></td><td>'+badge(STAGE[f.stage][1]||'x',STAGE[f.stage][0])+'</td><td class="muted">'+(nx||'모든 단계 완료')+'</td></tr>';
-    }).join('')+(fx.length>CAP?'<tr class="more"><td colspan="5">외 '+(fx.length-CAP)+'건은 노션 목록에서 확인합니다</td></tr>':'')+'</tbody></table>'
-    :'<p class="empty"><b>'+periodLabel()+' 고정 지원 기록이 없습니다</b>다른 기간을 골라 보세요.</p>')+'</section>';
-  var lt='<section class="panel"><div class="ph"><div><h3>프로젝트 장기 투입</h3><p>상태는 일정과 오늘 날짜로 정해집니다</p></div>'+go(V.long,'투입 인원 보기')+'</div>'+
-    (lg.length?'<table class="tbl"><thead><tr><th>파트</th><th>일정</th><th class="r">기간</th><th>상태</th></tr></thead><tbody>'+lg.slice(0,CAP).map(function(f){
-      return '<tr><th>'+esc(f.part)+'</th><td class="num">'+dot(f.start).slice(2)+' ~ '+dot(f.end).slice(2)+spanTag(f,R)+'</td><td class="r num">'+monthsBetween(f.start,f.end)+'개월</td><td>'+badge(LSTAGE[f.stage][1]||'x',LSTAGE[f.stage][0])+'</td></tr>';
-    }).join('')+'</tbody></table>':'<p class="empty"><b>'+periodLabel()+' 장기 투입 기록이 없습니다</b>다른 기간을 골라 보세요.</p>')+'</section>';
   return {kp:kp, basis:basis, subs:[
     {k:'timeline', l:'투입 기간', f:function(){return timeline(fx,lg,R);}},
-    {k:'stage', l:'고정 지원 단계', warn:fx.filter(function(f){return nextStep(f);}).length, f:function(){return ft;}},
-    {k:'long', l:'장기 투입 / 파트별 개월', f:function(){return '<div class="g g-11 keep">'+lt+monthsPanel(fx,lg,R)+'</div>';}}]};
+    {k:'months', l:'파트별 투입 개월', f:function(){return monthsPanel(fx,lg,R);}}]};
 }
 /* 파트별 투입 개월: 선택 기간 안에 걸친 달 수 (고정 + 장기) */
 function monthsPanel(fx,lg,R){
@@ -855,10 +874,12 @@ function monthsPanel(fx,lg,R){
     return {n:n,fixed:a,long:b,t:a+b,past:P.past.indexOf(n)>=0};
   }).filter(function(r){return !r.past||r.t;});
   var max=niceMax(Math.max.apply(null,rows.map(function(r){return r.t;}).concat([1]))), total=rows.reduce(function(s,r){return s+r.t;},0);
-  return '<section class="panel"><div class="ph"><div><h3>파트별 투입 개월</h3><p>'+periodLabel()+' 안에 걸친 달 수입니다. 여러 건이 겹치면 더합니다</p></div><div class="legend"><span>'+sw('fixed')+'고정</span><span>'+sw('long')+'장기</span></div></div>'+
+  var mx=rows.reduce(function(a,r){return r.t>a?r.t:a;},0), lead=rows.filter(function(r){return mx&&r.t===mx;});
+  var h3=total?'<b>'+lead.map(function(r){return r.n;}).join(', ')+'</b> 파트가 '+mx+'개월로 가장 깁니다':'투입 기록이 없습니다';
+  return '<section class="panel"><div class="ph"><div><h3>'+h3+'</h3><p>파트별 투입 개월 / '+periodLabel()+' 안에 걸친 달 수, 여러 건이 겹치면 더합니다</p></div><div class="legend"><span>'+sw('fixed')+'고정</span><span>'+sw('long')+'장기</span></div></div>'+
     (total?'<div class="hbars">'+rows.map(function(r){
-      var seg=function(k,v){return v?'<span class="hbar__seg'+(SB[k].dark?' ink-dark':'')+'" style="flex:0 0 calc('+(v/max*100).toFixed(2)+'% - 2px);background-color:'+SB[k].color+'">'+(v/max>=.12?v:'')+'</span>':'';};
-      return '<div class="hbar'+(S.part!=='all'&&S.part!==r.n?' is-dim':'')+'"><span class="hbar__n">'+esc(r.n)+(r.past?'<small>운영 종료</small>':'')+'</span><span class="hbar__track">'+(r.t?seg('fixed',r.fixed)+seg('long',r.long)+((r.fixed&&r.long)?'<span class="hbar__cap">고정 '+r.fixed+' / 장기 '+r.long+'</span>':''):'<span class="hbar__empty">투입 없음</span>')+'</span><span class="hbar__tot num'+(r.t?'':' is-zero')+'">'+r.t+'<small>개월</small></span></div>';
+      var seg=function(k,v){return v?'<span class="hbar__seg'+(SB[k].dark?' ink-dark':'')+(SB[k].ink?' '+SB[k].ink:'')+'" style="flex:0 0 calc('+(v/max*100).toFixed(2)+'% - 2px);background-color:'+SB[k].color+'">'+(v/max>=.12?v:'')+'</span>':'';};
+      return '<div class="hbar'+(S.part!=='all'&&S.part!==r.n?' is-dim':'')+'"><span class="hbar__n">'+esc(r.n)+(r.past?'<small>운영 종료</small>':'')+'</span><span class="hbar__track" data-tip="'+esc(r.n)+' / 고정 '+r.fixed+'개월 / 장기 '+r.long+'개월">'+(r.t?seg('fixed',r.fixed)+seg('long',r.long):'<span class="hbar__empty">투입 없음</span>')+'</span><span class="hbar__tot num'+(r.t?'':' is-zero')+'">'+r.t+'<small>개월</small></span></div>';
     }).join('')+'</div><p class="foot">합계 '+total+'개월. 투입 인원 수는 반영하지 않습니다.</p>'
     :'<p class="empty"><b>'+periodLabel()+' 투입 기록이 없습니다</b>다른 기간을 골라 보세요.</p>')+'</section>';
 }
@@ -868,9 +889,11 @@ function timeline(fx,lg,R){
   var nowIn=ym(TODAY)>=R.from&&ym(TODAY)<=R.to, nowPos=nowIn?((monthsBetween(R.from,ym(TODAY))-1)+(+TODAY.slice(8,10)-1)/31)/N*100:0, CAP=6;
   var rows=recs.slice(-CAP).map(function(x){var f=x.r,s=SB[x.k];
     var a=ym(f.start)<R.from?R.from:ym(f.start), b=ym(f.end)>R.to?R.to:ym(f.end), left=(monthsBetween(R.from,a)-1)/N*100, w=monthsBetween(a,b)/N*100, len=monthsBetween(ym(f.start),ym(f.end));
-    return '<div class="tl__row"><span class="tl__name"><b>'+esc(f.part)+'</b><span>'+s.label+'</span><small class="num">'+dot(f.start).slice(2)+' ~ '+dot(f.end).slice(2)+spanTag(f,R)+'</small></span><span class="tl__track"><span class="tl__bar'+(s.dark?' ink-dark':'')+'" style="left:'+left.toFixed(2)+'%;width:'+w.toFixed(2)+'%;background-color:'+s.color+'">'+(w>=8?len+'개월':'')+'</span></span></div>';}).join('');
+    return '<div class="tl__row"><span class="tl__name"><b>'+esc(f.part)+'</b><span>'+s.label+'</span><small class="num">'+dot(f.start).slice(2)+' ~ '+dot(f.end).slice(2)+spanTag(f,R)+'</small></span><span class="tl__track"><span class="tl__bar'+(s.dark?' ink-dark':'')+(s.ink?' '+s.ink:'')+'" style="left:'+left.toFixed(2)+'%;width:'+w.toFixed(2)+'%;background-color:'+s.color+'">'+(w>=8?len+'개월':'')+'</span></span></div>';}).join('');
   var grid='<span class="tl__grid">'+months.map(function(x,i){return i?'<i style="left:'+(i/N*100)+'%"></i>':'';}).join('')+(nowIn?'<b class="tl__now" style="left:'+nowPos.toFixed(2)+'%"></b>':'')+'</span>';
-  return '<section class="panel"><div class="ph"><div><h3>투입 기간</h3><p>고정 지원 '+fx.length+'건, 장기 투입 '+lg.length+'건. 점선은 오늘입니다'+(recs.length>CAP?'. 최근 '+CAP+'건만 표시합니다':'')+'</p></div><div class="legend"><span>'+sw('fixed')+'고정 지원</span><span>'+sw('long')+'장기 투입</span></div></div>'+
+  var act=recs.filter(function(x){return x.r.start<=TODAY&&(x.r.end||x.r.start)>=TODAY;}).length;
+  var h3=recs.length?'지금 투입 중 <b>'+act+'건</b> / 고정 지원 '+fx.length+'건, 장기 투입 '+lg.length+'건':'투입 기록이 없습니다';
+  return '<section class="panel"><div class="ph"><div><h3>'+h3+'</h3><p>투입 기간 / 점선은 오늘'+(recs.length>CAP?', 최근 '+CAP+'건만 표시':'')+'. 건별 담당자와 단계는 아래 「내역 / 문서」 탭에서 확인합니다</p></div><div class="legend"><span>'+sw('fixed')+'고정 지원</span><span>'+sw('long')+'장기 투입</span></div></div>'+
     (recs.length?'<div class="tl__row" style="margin-bottom:2px"><span></span><span class="tl__months">'+months.map(function(x,i){ if(N>14&&i%Math.ceil(N/12)) return ''; return '<span style="left:'+(i/N*100)+'%">'+mlab(x,R,i,'월')+'</span>';}).join('')+'</span></div><div class="tl__body"><div class="tl__row tl__gridrow"><span></span>'+grid+'</div>'+rows+'</div>'
      :'<p class="empty"><b>'+periodLabel()+' 투입 기록이 없습니다</b>다른 기간을 골라 보세요.</p>')+'</section>';
 }
@@ -898,13 +921,10 @@ function viewDocs(){
   var dk=docs.map(function(x){return docKind(x,R);}), wk=D.wiki.map(function(w){return wikiKind(w,R);});
   function cnt(a,k){ return a.filter(function(v){return v===k;}).length; }
   var dn=cnt(dk,'new'), du=cnt(dk,'upd'), wn=cnt(wk,'new'), wu=cnt(wk,'upd');
-  var gh=guideHealth(), cl=clHealth();
-  var clB=cl.k==='ok'?badge('ok','체크리스트 주기 내'):cl.k==='danger'?badge('danger','체크리스트 점검 필요'):badge('warn','체크리스트 곧 점검');
-  var ghB=gh.due?badge('danger','가이드 점검 필요 '+gh.due+'건'):gh.soon?badge('warn','가이드 곧 점검 '+gh.soon+'건'):badge('ok','가이드 주기 내');
   var kp='<section class="kpis"><div class="kpi kpi--lead"><span class="kpi__l">신규 작성</span><span class="kpi__v num">'+(dn+wn)+'<small>건</small></span><span class="kpi__m">자료 조사 <b>'+dn+'</b> / 파트 위키 <b>'+wn+'</b></span></div>'+
     '<div class="kpi"><span class="kpi__l">업데이트</span><span class="kpi__v num">'+(du+wu)+'<small>건</small></span><span class="kpi__m">조사 <b>'+du+'</b> / 위키 <b>'+wu+'</b></span></div>'+
     '<div class="kpi"><span class="kpi__l">보유 문서</span><span class="kpi__v num">'+(docs.length+D.wiki.length)+'<small>건</small></span><span class="kpi__m">조사 <b>'+docs.length+'</b> / 위키 <b>'+D.wiki.length+'</b></span></div>'+
-    '<div class="kpi"><span class="kpi__l">갱신형 점검</span><span class="kpi__chk">'+clB+ghB+'</span><span class="kpi__m" title="공통 체크리스트 '+D.cl.cycle+'개월 / 가이드 '+gh.cyc+'개월 주기">주기 '+D.cl.cycle+'개월 / '+gh.cyc+'개월</span></div></section>';
+    '</section>';
   /* 성격별 행: 자료 조사 산출물 유형 + 파트 위키 구분 */
   var rows=[];
   var types=DOC_ORDER.filter(function(t){return docs.some(function(x){return x.t===t;});}); docs.forEach(function(x){if(types.indexOf(x.t)<0) types.push(x.t);});
@@ -919,11 +939,12 @@ function viewDocs(){
   function card(G){
     var rs=rows.filter(function(r){return r.kind===G.k;}); if(!rs.length&&G.k!=='보완형') return '';
     var lines=rs.map(function(r){ return '<tr data-tip="'+esc(r.name)+' / 최근 갱신 '+(r.last?dot(r.last).slice(2):'없음')+'"><th>'+esc(r.name)+(r.src==='파트 위키'?'<span class="srcw">위키</span>':'')+'</th><td class="r">'+r.n+'</td><td class="r cur">'+(r.nn||'<span class="z">0</span>')+'</td><td class="r cur">'+(r.uu||'<span class="z">0</span>')+'</td></tr>'; }).join('');
-    if(G.k==='보완형') lines+='<tr class="tplrow"><th>템플릿 <span class="z">집계 안 함</span></th><td colspan="3" class="r">'+go(L.tpl,'모음 열기')+'</td></tr>';
     return '<div class="kcard"><div class="kcard__h"><span class="kchip kchip--'+G.cls+'">'+G.k+'</span><span class="kcard__r">'+G.rule+'</span></div><table class="tbl kt">'+COLS+'<tbody>'+lines+'</tbody></table></div>';
   }
   function colHead(){ return '<table class="tbl kt kt--h" aria-hidden="true">'+COLS+'<thead><tr><th>유형</th><th class="r">보유</th><th class="r cur">신규</th><th class="r cur">업데이트</th></tr></thead></table>'; }
-  var tbl='<section class="panel"><div class="ph"><div><h3>성격별 문서</h3><p>보유 <b>'+(docs.length+D.wiki.length)+'</b> / 신규 <b>'+(dn+wn)+'</b> / 업데이트 <b>'+(du+wu)+'</b> (신규 / 업데이트는 '+periodLabel()+' 기준)</p></div>'+go(V.analysis,'QA 자료실')+'</div>'+
+  var act=rows.filter(function(r){return r.nn+r.uu;}).sort(function(a,b){return (b.nn+b.uu)-(a.nn+a.uu);})[0];
+  var h3=(dn+wn+du+wu)?'<b>'+act.name+'</b>'+josa(act.name,'이','가')+' 신규 '+act.nn+' / 업데이트 '+act.uu+'건으로 가장 활발합니다':periodLabel()+'에는 새로 쓰거나 고친 문서가 없습니다';
+  var tbl='<section class="panel"><div class="ph"><div><h3>'+h3+'</h3><p>성격별 문서 / 신규 / 업데이트는 '+periodLabel()+' 기준, 보유는 지금 전체</p></div>'+go(V.analysis,'QA 자료실')+'</div>'+
     '<div class="kgrid"><div class="kcol">'+colHead()+card(KIND_GROUPS[0])+card(KIND_GROUPS[3])+'</div><div class="kcol">'+colHead()+card(KIND_GROUPS[1])+card(KIND_GROUPS[2])+'</div></div>'+
     '</section>';
   var bs=buckets(R);
@@ -933,13 +954,12 @@ function viewDocs(){
     D.wiki.forEach(function(w,i){ if(wk[i]==='new'&&inB(w.created,b)) n++; if(wk[i]==='upd'&&inB(w.edited,b)) u++; });
     return {lab:bLab(b,R,bi),tip:b.y?b.y+'년':mlab(b.m,R,0,'월'),n:n,u:u,t:n+u};});
   var mx=niceMax(Math.max.apply(null,mdat.map(function(x){return x.t;}).concat([1]))), H=120;
-  var mon='<section class="panel"><div class="ph"><div><h3>'+(bs.yearly?'연도별':'월별')+' 신규 / 업데이트</h3><p>자료 조사와 파트 위키를 합친 건수입니다'+(bs.yearly?'. 18개월이 넘는 범위라 연 단위로 묶었습니다':'')+'</p></div><div class="legend"><span><i class="sw" style="background:var(--accent)"></i>신규</span><span><i class="sw" style="background:var(--accent-mid)"></i>업데이트</span></div></div>'+
+  var pk=mdat.reduce(function(a,x){return x.t>a.t?x:a;},{t:0});
+  var mh3=pk.t?'<b>'+pk.tip+'</b>에 '+pk.t+'건으로 가장 많이 쓰고 고쳤습니다':'선택한 기간에 새로 쓰거나 고친 문서가 없습니다';
+  var mon='<section class="panel"><div class="ph"><div><h3>'+mh3+'</h3><p>'+(bs.yearly?'연도별':'월별')+' 신규 / 업데이트 / 자료 조사 + 파트 위키'+(bs.yearly?', 18개월이 넘어 연 단위':'')+'</p></div><div class="legend"><span><i class="sw" style="background:var(--accent)"></i>신규</span><span><i class="sw" style="background:var(--accent-mid)"></i>업데이트</span></div></div>'+
     '<div class="vchart__plot" style="height:'+(H+18)+'px">'+ticks(mx).map(function(v){var yy=H+18-v/mx*H;return '<i class="vchart__grid" style="top:'+yy+'px"></i><span class="vchart__y" style="top:'+yy+'px">'+v+'</span>';}).join('')+
     mdat.map(function(x){return '<div class="vcol"><span class="vcol__v num'+(x.t?'':' is-zero')+'">'+x.t+'</span>'+(x.t?'<span class="vstack" data-tip="'+x.tip+' 신규 '+x.n+' / 업데이트 '+x.u+'">'+(x.u?'<i style="height:'+Math.round(x.u/mx*H)+'px;background:var(--accent-mid)"></i>':'')+(x.n?'<i style="height:'+Math.round(x.n/mx*H)+'px;background:var(--accent)"></i>':'')+'</span>':'')+'</div>';}).join('')+'</div>'+
-    '<div class="vchart__x">'+mdat.map(function(x){return '<span>'+x.lab+'</span>';}).join('')+'</div>'+
-    '<div class="srcs"><a class="src" href="'+L.lib+'" target="_blank" rel="noopener"><b>QA 자료실'+EXT+'</b><span>자료 조사 산출물</span></a>'+
-    '<a class="src" href="'+L.wiki+'" target="_blank" rel="noopener"><b>파트 위키'+EXT+'</b><span>운영 / 가이드 / 신규 입사자</span></a>'+
-    '<a class="src" href="'+L.tpl+'" target="_blank" rel="noopener"><b>HTML 템플릿 모음'+EXT+'</b><span>산출물 HTML 초안 도구</span></a></div></section>';
+    '<div class="vchart__x">'+mdat.map(function(x){return '<span>'+x.lab+'</span>';}).join('')+'</div></section>';
   var basis=([
     ['신규','자료 조사는 QA실 공유월, 위키는 노션에서 새로 만든 날이 기간 안'],
     ['업데이트','자료 조사는 마지막 갱신일, 위키는 최종 편집 일시가 기간 안'],
