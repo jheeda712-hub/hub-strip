@@ -118,7 +118,7 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
 #qd .seg{display:inline-flex;padding:2px;border-radius:8px;border:1px solid var(--line);gap:1px;background:var(--surface)}
 #qd .seg button{padding:3px 10px;border-radius:6px;font-size:12.5px;color:var(--muted);white-space:nowrap}
 #qd .seg button:hover{background:var(--hover);color:var(--text)}
-#qd .seg button[aria-pressed="true"]{background:var(--accent-soft);color:var(--accent-ink);font-weight:700}
+
 #qd .panel.fill{display:flex;flex-direction:column}
 #qd .panel.fill .fillbox{flex:1;display:flex}
 #qd .panel.fill .fillbox > table{height:100%}
@@ -217,7 +217,7 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
 #qd .badge--ok{color:var(--ok);background:var(--ok-soft)}#qd .badge--ok::before{background:var(--ok)}
 #qd .badge--warn{color:var(--warn);background:var(--warn-soft)}#qd .badge--warn::before{background:var(--warn)}
 #qd .badge--danger{color:var(--danger);background:var(--danger-soft)}#qd .badge--danger::before{background:var(--danger)}
-#qd .badge--active{color:var(--accent-ink);background:var(--accent-soft)}#qd .badge--active::before{background:var(--accent)}
+#qd .badge--active{color:var(--accent-ink);background:transparent;box-shadow:inset 0 0 0 1px var(--accent-mid)}#qd .badge--active::before{background:var(--accent)}
 #qd .tg{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);white-space:nowrap}
 
 /* 고정 지원 단계 */
@@ -248,7 +248,7 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
 #qd .soon td:first-child{white-space:nowrap;font-weight:650}
 #qd .soon .dd{font-size:11.5px;color:var(--faint);font-weight:500;margin-left:4px}
 #qd .se{display:inline-block;font-size:12px;font-weight:700;padding:0 7px;border-radius:5px;line-height:21px}
-#qd .se--s{color:var(--accent-ink);background:var(--accent-soft)}
+#qd .se--s{color:var(--accent-ink);background:transparent;box-shadow:inset 0 0 0 1px var(--accent-mid)}
 #qd .se--e{color:var(--muted);background:var(--surface-2)}
 #qd .se--d{color:#fff;background:var(--text)}
 /* 앞으로 2주 날짜 칸 */
@@ -310,7 +310,7 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
 #qd .kpi__chk{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 2px}
 #qd .kchip{display:inline-block;padding:0 9px;border-radius:6px;font-size:12px;font-weight:750;line-height:22px;margin-right:10px;white-space:nowrap}
 #qd .kchip--done{color:#3D4450;background:#E9ECF0}
-#qd .kchip--cycle{color:var(--accent-ink);background:var(--accent-soft)}
+#qd .kchip--cycle{color:var(--accent-ink);background:transparent;box-shadow:inset 0 0 0 1px var(--accent-mid)}
 #qd .kchip--sup{color:#6B4A00;background:#F8EED2}
 #qd .kchip--none{color:var(--muted);background:var(--surface-2)}
 #qd .kindtbl{table-layout:fixed}
@@ -401,16 +401,63 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
 #qd .gt__row{min-height:60px}
 #qd .gt__lab{padding:8px 14px 8px 0}
 #qd .gt__when{margin-top:3px;gap:2px}
+
+/* ═══ v7 위계 / 일관성 ═══ */
+/* 1. 지금 진행 중: 가벼운 한 줄 상태 표시 (배경 없음, 칸 사이 점) */
+#qd .now{display:flex;align-items:center;flex-wrap:wrap;gap:4px 0;padding:2px 0 10px;font-size:13px;color:var(--muted)}
+#qd .now__t{font-size:12px;font-weight:700;color:var(--faint);margin-right:10px}
+#qd .now__i{display:inline-flex;align-items:baseline;gap:6px;padding:2px 6px;border-radius:6px;white-space:nowrap}
+#qd .now__i:hover{background:var(--hover);color:var(--text)}
+#qd .now__i b{font-size:17px;font-weight:750;color:var(--text);line-height:1.2}
+#qd .now__i.is-zero b{color:var(--faint);font-weight:600}
+#qd .now__p{display:inline-flex;align-items:baseline;gap:4px}
+#qd .now__d{width:3px;height:3px;border-radius:50%;background:var(--deco);margin:0 8px}
+/* 2. 메인 탭 줄 오른쪽: 필터 요약 + 데이터 기준 */
+#qd .mtabs{margin-bottom:14px}
+#qd .mtabs__r{display:grid;justify-items:end;gap:2px;padding-bottom:8px}
+#qd .fsum{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);white-space:nowrap}
+#qd .fsum b{color:var(--text);font-weight:700}
+#qd .mtabs .stamp{padding:0;font-size:11.5px}
+#qd .flt__t{display:none;padding:3px 8px;font-size:12.5px}
+#qd .subp .ph{margin-bottom:12px}
+#qd .subp > .subp__i > .panel > .ph h3{display:none}
+#qd .subp .ph p{margin-top:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+#qd .subp .ph{align-items:center}
+/* 3. 선택 표시 하나로: 메인 탭 = 밑줄, 나머지(하위 탭 / 필터 칩 / 토글) = 연파랑 바탕 + 파란 테두리 + 진한 글자 */
+#qd .seg2{padding:0;border:0;background:transparent;gap:6px}
+#qd .seg2__b,#qd .seg button{padding:6px 13px;border-radius:7px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:600;color:var(--muted)}
+#qd .seg{padding:0;border:0;gap:4px}
+#qd .seg2__b:hover,#qd .seg button:hover,#qd .chip:hover{border-color:var(--line-strong);color:var(--text);background:var(--surface)}
+#qd .seg2__b[aria-selected="true"],#qd .seg button[aria-pressed="true"],#qd .chip[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent-mid);color:var(--accent-ink);font-weight:700;box-shadow:none}
+#qd .seg2__b[aria-selected="true"] .seg2__n{color:var(--accent-ink)}
+/* 5. 하위 탭 패널: 같은 칸에 겹쳐 두고 선택한 것만 보임 → 묶음 안 높이 고정 */
+#qd .subp{display:grid}
+#qd .subp__i{grid-area:1/1;min-width:0;display:flex;flex-direction:column}
+#qd .subp__i > .panel,#qd .subp__i > .g{flex:1}
+#qd .subp__i[aria-hidden="true"]{visibility:hidden}
+#qd .subp__i > .panel{padding:18px 22px}
+/* KPI 보조 문구: 두 줄까지 */
+#qd .kpi__m{white-space:normal;overflow:visible}
+#qd .nw{white-space:nowrap}
+/* 4. 앞으로 2주: 이름 칸 160px, 날짜는 한 줄 */
+#qd .gt__row{grid-template-columns:160px repeat(var(--n),minmax(0,1fr));min-height:52px}
+#qd .gt__lab{gap:2px 8px;padding:7px 10px 7px 0}
+#qd .gt__lab b{font-size:13.5px}
+#qd .gt__lab .tg{font-size:12px}
+#qd .gt__when{display:flex;flex-wrap:nowrap;gap:6px;margin-top:2px}
+#qd .gtk{display:inline-flex;align-items:center;gap:3px;font-size:12px}
+#qd .gtk .se{font-size:11px;line-height:18px;padding:0 5px}
+#qd .gtk.is-out b{color:var(--faint);font-weight:500}
+#qd .sgrp--end{justify-content:flex-end}
 /* 폭 1000px 미만(노션 60% embed의 기본 상태): 사이드바를 위쪽 도구 막대로 바꾸고 모든 패널을 한 줄에 하나씩 */
 @container (max-width:1000px){
   #qd .shell{grid-template-columns:1fr;gap:16px}
   #qd .g-11,#qd .g-21{grid-template-columns:1fr}
-  #qd .g.keep{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #qd .g.keep{grid-template-columns:1fr}
   #qd .flt{position:static}
-  #qd .flt__s{border-bottom:0;padding:10px 16px}
   #qd .flt__t{display:inline-flex}
-  #qd .flt[data-open="false"] .side{display:none}
-  #qd .flt[data-open="true"] .flt__s{border-bottom:1px solid var(--line)}
+  #qd .flt[data-open="false"]{display:none}
+  #qd .mtab{padding:10px 12px 12px;font-size:15.5px}
   #qd .side{display:grid;gap:0;padding:2px 16px}
   #qd .sgrp{flex-direction:row;align-items:center;flex-wrap:wrap;gap:8px 12px;padding:10px 0}
   #qd .sgrp + .sgrp{padding-top:10px;border-top:1px solid var(--line)}
@@ -435,7 +482,7 @@ html,body{margin:0;min-height:100%;background:#FFFFFF}
 <script>
 (function(){
 'use strict';
-var D = {"updatedAt": "2026-12-15T10:20:00+09:00", "today": "2026-12-15", "lateMin": 30, "currentParts": ["MAG", "AA", "MX", "DW"], "support": [{"k": "gen", "part": "AA", "start": "2026-11-09", "end": "2026-12-18"}, {"k": "gen", "part": "AA", "start": "2026-10-21", "end": "2026-10-21"}, {"k": "gen", "part": "MX", "start": "2026-12-10", "end": "2026-12-14"}, {"k": "gen", "part": "MAG", "start": "2026-10-15", "end": "2026-11-20"}, {"k": "gen", "part": "MX", "start": "2026-03-11", "end": "2026-03-11"}, {"k": "gen", "part": "XH", "start": "2026-03-17", "end": "2026-03-17"}, {"k": "gen", "part": "AA", "start": "2026-06-22", "end": "2026-06-30"}, {"k": "gen", "part": "DW", "start": "2026-01-19", "end": "2026-02-06"}, {"k": "gen", "part": "MX", "start": "2026-04-08", "end": "2026-04-08"}, {"k": "gen", "part": "AA", "start": "2026-07-10", "end": "2026-07-22"}, {"k": "gen", "part": "XH", "start": "2026-01-14", "end": "2026-01-14"}, {"k": "gen", "part": "XH", "start": "2026-06-16", "end": "2026-06-16"}, {"k": "gen", "part": "XH", "start": "2026-05-19", "end": "2026-05-19"}, {"k": "gen", "part": "MX", "start": "2026-02-06", "end": "2026-02-06"}, {"k": "gen", "part": "AA", "start": "2026-04-16", "end": "2026-04-30"}, {"k": "gen", "part": "XH", "start": "2026-04-21", "end": "2026-04-21"}, {"k": "gen", "part": "AA", "start": "2026-08-10", "end": "2026-08-27"}, {"k": "gen", "part": "MX", "start": "2026-01-12", "end": "2026-01-12"}, {"k": "req", "part": "MAG", "start": "2025-02-12", "end": "2025-02-19"}, {"k": "req", "part": "MX", "start": "2025-04-25", "end": "2025-04-25"}, {"k": "self", "part": "MX", "start": "2025-10-09", "end": "2025-10-10"}, {"k": "req", "part": "MAG", "start": "2025-10-20", "end": "2025-11-03"}, {"k": "req", "part": "XH", "start": "2025-11-17", "end": "2025-11-17"}, {"k": "req", "part": "MX", "start": "2025-11-21", "end": "2025-11-26"}, {"k": "self", "part": "DW", "start": "2025-12-09", "end": "2025-12-09"}], "fixed": [{"part": "MAG", "start": "2026-04-01", "end": "2026-06-30", "steps": [true, true, true], "stage": "closed"}, {"part": "MX", "start": "2025-07-01", "end": "2025-09-30", "steps": [true, true, true], "stage": "closed"}], "long": [{"part": "AA", "start": "2026-05-26", "end": "2027-03-31", "stage": "active"}], "overdue": 1, "now": {"support": 3, "part": 1, "improve": 1, "research": 0, "inboxSupport": 0, "inboxResearch": 0}, "docs": [{"t": "기타", "shared": null, "upd": null, "wait": false}, {"t": "기타", "shared": "2026-09-01", "upd": null, "wait": false}, {"t": "R&D 요약", "shared": "2026-04-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-03-01", "upd": "2026-03-20", "wait": false}, {"t": "기타", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "기타", "shared": "2026-03-01", "upd": "2026-02-12", "wait": false}, {"t": "기타", "shared": "2025-01-01", "upd": "2026-01-23", "wait": false}, {"t": "R&D 요약", "shared": "2024-01-01", "upd": "2026-01-23", "wait": false}, {"t": "이슈 사례", "shared": "2026-05-01", "upd": "2026-05-01", "wait": false}, {"t": "기타", "shared": "2026-01-01", "upd": "2026-01-23", "wait": false}, {"t": "R&D 요약", "shared": "2023-04-01", "upd": "2026-03-23", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": "2026-01-23", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-09-01", "upd": "2026-09-15", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": "2026-01-23", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-08-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-08-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2025-01-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": "2026-04-01", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2023-05-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": "2026-01-23", "wait": false}, {"t": "기타", "shared": "2025-01-01", "upd": null, "wait": false}, {"t": "기타", "shared": null, "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2025-04-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2025-06-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2025-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-05-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": null, "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": null, "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": null, "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": null, "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": null, "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": null, "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-08-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-03-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-03-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "공통 체크리스트", "shared": null, "upd": "2026-12-04", "wait": false}], "wiki": [{"g": "신규 입사자", "created": null, "edited": null, "last": "2026-12-02"}, {"g": "신규 입사자", "created": null, "edited": null, "last": "2026-12-02"}, {"g": "가이드 문서", "created": "2026-11-30", "edited": "2026-11-30", "last": "2026-11-30"}, {"g": "가이드 문서", "created": "2026-11-27", "edited": "2026-12-03", "last": "2026-12-03"}, {"g": "가이드 문서", "created": "2026-11-18", "edited": "2026-12-04", "last": "2026-12-04"}, {"g": "가이드 문서", "created": "2026-11-17", "edited": "2026-12-07", "last": "2026-12-07"}, {"g": "신규 입사자", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": "2026-12-02", "last": "2026-12-02"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "가이드 문서", "created": null, "edited": "2026-12-10", "last": "2026-12-10"}, {"g": "가이드 문서", "created": "2026-11-03", "edited": "2026-12-01", "last": "2026-12-01"}], "cl": {"last": "2026-12-04", "cycle": 3}, "guideCycle": 12, "links": {"support": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "research": "https://app.notion.com/p/408dadb56b2f8169b3d7cf8f0f0b50fb", "lib": "https://app.notion.com/p/410dadb56b2f81629deaf75fe6601748", "wiki": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041", "tpl": "https://app.notion.com/p/413dadb56b2f813aaf13c6e54f3d2176"}, "views": {"now_support": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "now_part": "https://app.notion.com/p/408dadb56b2f81afbe90cd9085ed1975", "now_improve": "https://app.notion.com/p/408dadb56b2f81c19dddd36993ac4a77", "now_research": "https://app.notion.com/p/408dadb56b2f8169b3d7cf8f0f0b50fb", "now_inbox": "https://app.notion.com/p/408dadb56b2f8141a0aae381880c8e7d#e08ed0c7f93e4d19be323dfdd3829e4f", "fixed": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "long": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "analysis": "https://app.notion.com/p/410dadb56b2f81629deaf75fe6601748", "wiki": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041", "type_all": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_gen": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_explore": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_fixed": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_long": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_none": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_overdue": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_none": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_fixed": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_guide": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041", "recent_research": "https://app.notion.com/p/410dadb56b2f81629deaf75fe6601748", "recent_wiki": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041"}};
+var D = {"updatedAt": "2026-12-15T10:40:00+09:00", "today": "2026-12-15", "lateMin": 30, "currentParts": ["MAG", "AA", "MX", "DW"], "support": [{"k": "gen", "part": "AA", "start": "2026-11-09", "end": "2026-12-18"}, {"k": "gen", "part": "AA", "start": "2026-10-21", "end": "2026-10-21"}, {"k": "gen", "part": "MX", "start": "2026-12-10", "end": "2026-12-14"}, {"k": "gen", "part": "MAG", "start": "2026-10-15", "end": "2026-11-20"}, {"k": "gen", "part": "MX", "start": "2026-03-11", "end": "2026-03-11"}, {"k": "gen", "part": "XH", "start": "2026-03-17", "end": "2026-03-17"}, {"k": "gen", "part": "AA", "start": "2026-06-22", "end": "2026-06-30"}, {"k": "gen", "part": "DW", "start": "2026-01-19", "end": "2026-02-06"}, {"k": "gen", "part": "MX", "start": "2026-04-08", "end": "2026-04-08"}, {"k": "gen", "part": "AA", "start": "2026-07-10", "end": "2026-07-22"}, {"k": "gen", "part": "XH", "start": "2026-01-14", "end": "2026-01-14"}, {"k": "gen", "part": "XH", "start": "2026-06-16", "end": "2026-06-16"}, {"k": "gen", "part": "XH", "start": "2026-05-19", "end": "2026-05-19"}, {"k": "gen", "part": "MX", "start": "2026-02-06", "end": "2026-02-06"}, {"k": "gen", "part": "AA", "start": "2026-04-16", "end": "2026-04-30"}, {"k": "gen", "part": "XH", "start": "2026-04-21", "end": "2026-04-21"}, {"k": "gen", "part": "AA", "start": "2026-08-10", "end": "2026-08-27"}, {"k": "gen", "part": "MX", "start": "2026-01-12", "end": "2026-01-12"}, {"k": "req", "part": "MAG", "start": "2025-02-12", "end": "2025-02-19"}, {"k": "req", "part": "MX", "start": "2025-04-25", "end": "2025-04-25"}, {"k": "self", "part": "MX", "start": "2025-10-09", "end": "2025-10-10"}, {"k": "req", "part": "MAG", "start": "2025-10-20", "end": "2025-11-03"}, {"k": "req", "part": "XH", "start": "2025-11-17", "end": "2025-11-17"}, {"k": "req", "part": "MX", "start": "2025-11-21", "end": "2025-11-26"}, {"k": "self", "part": "DW", "start": "2025-12-09", "end": "2025-12-09"}], "fixed": [{"part": "MAG", "start": "2026-04-01", "end": "2026-06-30", "steps": [true, true, true], "stage": "closed"}, {"part": "MX", "start": "2025-07-01", "end": "2025-09-30", "steps": [true, true, true], "stage": "closed"}], "long": [{"part": "AA", "start": "2026-05-26", "end": "2027-03-31", "stage": "active"}], "overdue": 1, "now": {"support": 3, "part": 1, "improve": 1, "research": 0, "inboxSupport": 0, "inboxResearch": 0}, "docs": [{"t": "기타", "shared": null, "upd": null, "wait": false}, {"t": "기타", "shared": "2026-09-01", "upd": null, "wait": false}, {"t": "R&D 요약", "shared": "2026-04-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-03-01", "upd": "2026-03-20", "wait": false}, {"t": "기타", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "기타", "shared": "2026-03-01", "upd": "2026-02-12", "wait": false}, {"t": "기타", "shared": "2025-01-01", "upd": "2026-01-23", "wait": false}, {"t": "R&D 요약", "shared": "2024-01-01", "upd": "2026-01-23", "wait": false}, {"t": "이슈 사례", "shared": "2026-05-01", "upd": "2026-05-01", "wait": false}, {"t": "기타", "shared": "2026-01-01", "upd": "2026-01-23", "wait": false}, {"t": "R&D 요약", "shared": "2023-04-01", "upd": "2026-03-23", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": "2026-01-23", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-09-01", "upd": "2026-09-15", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": "2026-01-23", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-08-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-08-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2025-01-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": "2026-04-01", "wait": false}, {"t": "시장 / 규제 자료", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": "2023-05-01", "upd": null, "wait": false}, {"t": "시장 / 규제 자료", "shared": null, "upd": "2026-01-23", "wait": false}, {"t": "기타", "shared": "2025-01-01", "upd": null, "wait": false}, {"t": "기타", "shared": null, "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2025-04-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2025-06-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2025-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-05-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2024-08-01", "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": null, "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": null, "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": null, "upd": null, "wait": false}, {"t": "테스트 포인트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": null, "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": null, "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": null, "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "버그 패턴 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-08-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-03-01", "upd": null, "wait": false}, {"t": "게임 분석서", "shared": "2026-03-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "플레이 리포트", "shared": "2026-01-01", "upd": null, "wait": false}, {"t": "공통 체크리스트", "shared": null, "upd": "2026-12-04", "wait": false}], "wiki": [{"g": "신규 입사자", "created": null, "edited": null, "last": "2026-12-02"}, {"g": "신규 입사자", "created": null, "edited": null, "last": "2026-12-02"}, {"g": "가이드 문서", "created": "2026-11-30", "edited": "2026-11-30", "last": "2026-11-30"}, {"g": "가이드 문서", "created": "2026-11-27", "edited": "2026-12-03", "last": "2026-12-03"}, {"g": "가이드 문서", "created": "2026-11-18", "edited": "2026-12-04", "last": "2026-12-04"}, {"g": "가이드 문서", "created": "2026-11-17", "edited": "2026-12-07", "last": "2026-12-07"}, {"g": "신규 입사자", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": "2026-12-02", "last": "2026-12-02"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "파트 운영 문서", "created": null, "edited": null, "last": "2026-11-09"}, {"g": "가이드 문서", "created": null, "edited": "2026-12-10", "last": "2026-12-10"}, {"g": "가이드 문서", "created": "2026-11-03", "edited": "2026-12-01", "last": "2026-12-01"}], "cl": {"last": "2026-12-04", "cycle": 3}, "guideCycle": 12, "links": {"support": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "research": "https://app.notion.com/p/408dadb56b2f8169b3d7cf8f0f0b50fb", "lib": "https://app.notion.com/p/410dadb56b2f81629deaf75fe6601748", "wiki": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041", "tpl": "https://app.notion.com/p/413dadb56b2f813aaf13c6e54f3d2176"}, "views": {"now_support": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "now_part": "https://app.notion.com/p/408dadb56b2f81afbe90cd9085ed1975", "now_improve": "https://app.notion.com/p/408dadb56b2f81c19dddd36993ac4a77", "now_research": "https://app.notion.com/p/408dadb56b2f8169b3d7cf8f0f0b50fb", "now_inbox": "https://app.notion.com/p/408dadb56b2f8141a0aae381880c8e7d#e08ed0c7f93e4d19be323dfdd3829e4f", "fixed": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "long": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "analysis": "https://app.notion.com/p/410dadb56b2f81629deaf75fe6601748", "wiki": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041", "type_all": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_gen": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_explore": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_fixed": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_long": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "type_none": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_overdue": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_none": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_fixed": "https://app.notion.com/p/408dadb56b2f81838765cd25ae1920b2", "chk_guide": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041", "recent_research": "https://app.notion.com/p/410dadb56b2f81629deaf75fe6601748", "recent_wiki": "https://app.notion.com/p/408dadb56b2f815093f9f2264e81b041"}};
 var ROOT = document.getElementById('qd');
 if (!D) { ROOT.textContent = '데이터 없음'; return; }
 
@@ -544,13 +591,11 @@ function stamp(){
 
 function top(){
   var N=D.now;
-  function c(key,label,n,unit){ return '<a class="nowc'+(n?'':' is-zero')+'" href="'+V[key]+'" target="_blank" rel="noopener"><span>'+label+'</span><b class="num">'+n+'<small>'+unit+'</small></b></a>'; }
-  var ib=N.inboxSupport+N.inboxResearch;
-  return '<div class="top"><section class="nowbar" aria-label="지금 진행 중"><div class="nowbar__t">지금<br>진행 중</div>'+
-    c('now_support','지원 업무',N.support,'건')+c('now_part','파트 업무',N.part,'건')+c('now_improve','개선 업무',N.improve,'건')+
-    c('now_research','자료 조사 (공유 전)',N.research,'건')+
-    '<a class="nowc'+(ib?'':' is-zero')+'" href="'+V.now_inbox+'" target="_blank" rel="noopener"><span>접수 대기</span><b class="num pair"><span><em>지원</em>'+N.inboxSupport+'</span><span><em>자료</em>'+N.inboxResearch+'</span></b></a>'+
-    '</section></div>';
+  function c(key,label,n){ return '<a class="now__i'+(n?'':' is-zero')+'" href="'+V[key]+'" target="_blank" rel="noopener"><span>'+label+'</span><b class="num">'+n+'</b></a>'; }
+  var dotS='<i class="now__d" aria-hidden="true"></i>';
+  return '<section class="now" aria-label="지금 진행 중"><span class="now__t">지금 진행 중</span>'+
+    [c('now_support','지원 업무',N.support), c('now_part','파트 업무',N.part), c('now_improve','개선 업무',N.improve), c('now_research','자료 조사 공유 전',N.research),
+     '<a class="now__i'+(N.inboxSupport+N.inboxResearch?'':' is-zero')+'" href="'+V.now_inbox+'" target="_blank" rel="noopener"><span>접수 대기</span><span class="now__p">지원 <b class="num">'+N.inboxSupport+'</b></span><span class="now__p">자료 <b class="num">'+N.inboxResearch+'</b></span></a>'].join(dotS)+'</section>';
 }
 
 var TABS=[['support','지원 현황','유형 / 파트 / 월별 지원'],['fixed','고정 지원 / 장기 투입','단계 / 투입 기간'],['docs','문서 자산','자료 조사 / 파트 위키']];
@@ -569,19 +614,18 @@ function tabCount(k){
 function mainTabs(){
   return '<div class="mtabs"><div class="mtabs__l" role="tablist" aria-label="화면">'+TABS.map(function(t){ var on=S.tab===t[0];
       return '<button class="mtab" role="tab" id="qd-t-'+t[0]+'" data-tab="'+t[0]+'" aria-selected="'+on+'" aria-controls="qd-main" tabindex="'+(on?0:-1)+'" title="'+TAB_DESC[t[0]]+'">'+t[1]+'<span class="mtab__n num">'+tabCount(t[0])+'</span></button>'; }).join('')+
-    '</div>'+stamp()+'</div>';
+    '</div><div class="mtabs__r"><div class="fsum"><span class="fsum__v">'+filterSummary()+'</span>'+
+    '<button class="flt__t" data-fopen aria-expanded="'+S.fopen+'" aria-controls="qd-flt">필터'+CHEV+'</button></div>'+stamp()+'</div></div>';
 }
 function filterSummary(){
-  return '<b>'+periodLabel()+'</b>'+(S.mode==='custom'||S.mode==='year'?'':' <span class="faint">('+rangeTxt(range())+')</span>')+' / '+(S.tab==='docs'?'파트 필터 없음':partLabel());
+  return '<b>'+periodLabel()+'</b> / '+(S.tab==='docs'?'파트 필터 없음':partLabel());
 }
 var CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 /* 필터만 남긴 막대: 좁은 폭(노션 60% embed)에서는 한 줄 요약 + 펼치기, 넓은 폭에서는 왼쪽 칸에 항상 펼침 */
 function filters(){
   var ys=years().slice().reverse(), P=parts(), docs=S.tab==='docs', cust=S.mode==='custom', free=freeYear(), R=range();
   var dirty=S.mode!=='year'||S.year!==THIS_YEAR||S.part!=='all';
-  var h='<aside class="flt" data-open="'+S.fopen+'" aria-label="필터"><div class="flt__s"><span class="flt__k">필터</span><span class="flt__v">'+filterSummary()+'</span>'+
-    (dirty?'<button class="reset" data-reset>초기화</button>':'')+
-    '<button class="flt__t" data-fopen aria-expanded="'+S.fopen+'" aria-controls="qd-flt">'+(S.fopen?'접기':'필터 바꾸기')+CHEV+'</button></div><div class="side" id="qd-flt">';
+  var h='<aside class="flt" data-open="'+S.fopen+'" aria-label="필터"><div class="side" id="qd-flt">';
   h+='<div class="sgrp"><span class="slab">연도</span><div class="chips c3'+(free?' is-off':'')+'">'+ys.map(function(y){return '<button class="chip" data-year="'+y+'" aria-pressed="'+(!free&&S.year===y)+'">'+y+'</button>';}).join('')+'</div>'+
     (free?'<p class="snote">'+(cust?'월 직접 설정 중에는 시작 / 종료 달을 씁니다':'전체 기간 중에는 연도를 쓰지 않습니다')+'. 연도를 누르면 연간으로 돌아갑니다</p>':'')+'</div>';
   var pr=PRESETS.map(function(p){return '<button class="chip" data-mode="'+p.k+'" aria-pressed="'+(S.mode===p.k)+'" title="'+S.year+'년 '+p.l+' ('+p.m[0]+'~'+p.m[1]+'월)">'+p.l+'</button>';});
@@ -597,6 +641,8 @@ function filters(){
       P.past.map(function(p){return '<button class="chip is-past" data-part="'+esc(p)+'" aria-pressed="'+(S.part===p)+'" title="운영 종료 파트">'+esc(p)+'</button>';}).join('')+'</div>'+
       (P.past.length?'<p class="snote">기울어진 글자는 운영 종료 파트입니다</p>':'')+'</div>';
   } else h+='<div class="sgrp"><span class="slab">파트</span><p class="snote doc-note">문서 자산은 <b>기간 필터만</b> 적용합니다 (가이드처럼 파트 구분이 없는 문서가 있음)</p></div>';
+  if(S.mode!=='year') h+='<p class="rng">적용 범위 <b>'+rangeTxt(R)+'</b></p>';
+  if(dirty) h+='<div class="sgrp sgrp--end"><button class="reset" data-reset>필터 초기화</button></div>';
   return h+'</div></aside>';
 }
 var INFO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.6" r=".6" fill="currentColor"/></svg>';
@@ -604,11 +650,12 @@ var INFO='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-widt
 function subView(v){
   var cur=v.subs.filter(function(x){return x.k===S.sub[S.tab];})[0]||v.subs[0]; S.sub[S.tab]=cur.k;
   var bar='<div class="subbar"><div class="seg2" role="tablist" aria-label="세부 보기">'+v.subs.map(function(x){ var on=x===cur;
-      return '<button class="seg2__b" role="tab" id="qd-s-'+x.k+'" data-sub="'+x.k+'" aria-selected="'+on+'" aria-controls="qd-sub" tabindex="'+(on?0:-1)+'">'+x.l+
+      return '<button class="seg2__b" role="tab" id="qd-s-'+x.k+'" data-sub="'+x.k+'" aria-selected="'+on+'" aria-controls="qd-sub-'+x.k+'" tabindex="'+(on?0:-1)+'">'+x.l+
         (x.warn?'<span class="seg2__w num" title="확인이 필요한 항목">'+x.warn+'</span>':x.n!=null?'<span class="seg2__n num">'+x.n+'</span>':'')+'</button>'; }).join('')+'</div>'+
     '<button class="infob" data-info aria-expanded="'+S.info+'" aria-controls="qd-basis">'+INFO+'집계 기준</button></div>';
   var basis=S.info?'<div id="qd-basis">'+basisBox(v.basis)+'</div>':'';
-  return v.kp+bar+basis+'<div class="subp" role="tabpanel" id="qd-sub" aria-labelledby="qd-s-'+cur.k+'">'+cur.f()+'</div>';
+  return v.kp+bar+basis+'<div class="subp">'+v.subs.map(function(x){ var on=x===cur;
+    return '<div class="subp__i" role="tabpanel" id="qd-sub-'+x.k+'" aria-labelledby="qd-s-'+x.k+'"'+(on?'':' aria-hidden="true" inert')+'>'+x.f()+'</div>'; }).join('')+'</div>';
 }
 
 /* ── 점검 (경고가 있을 때만 한 줄 알림) ── */
@@ -656,11 +703,11 @@ function viewSupport(){
   var nSpan=all?0:D.support.concat(D.fixed,D.long).filter(function(r){return overlaps(r,R)&&partOk(r)&&spans(r,R);}).length;
   var p=tally({from:shiftYm(R.from,-12),to:shiftYm(R.to,-12)});
   function share(n){ return t.total?'전체의 '+pct(n,t.total)+'%':''; }
-  function prev(k){ return hasPrev?'작년 '+p[k]+'건'+delta(p[k],t[k]):''; }
+  function prev(k){ return hasPrev?'<span class="nw">작년 '+p[k]+'건'+delta(p[k],t[k])+'</span>':''; }
   function meta(a,b){ return [a,b].filter(Boolean).map(function(x){return '<span class="kpi__m">'+x+'</span>';}).join(''); }
   function val(k,n){ return '<a class="kpi__v num" href="'+V['type_'+k]+'" target="_blank" rel="noopener" title="노션 목록 보기">'+n+'<small>건</small></a>'; }
   var kp='<section class="kpis"><div class="kpi kpi--lead"><span class="kpi__l">전체 지원</span>'+val('all',t.total)+'<span class="kpi__m">'+
-      (all?'전체 기간 누적':hasPrev?'작년 같은 기간 '+p.total+'건</span><span class="kpi__m">작년 대비'+delta(p.total,t.total):periodLabel())+'</span>'+(nSpan?'<span class="kpi__m">기간 걸침 '+nSpan+'건 포함</span>':'')+'</div>'+
+      (all?'전체 기간 누적':hasPrev?'작년 같은 기간 '+p.total+'건</span><span class="kpi__m nw">작년 대비'+delta(p.total,t.total):periodLabel())+'</span>'+(nSpan?'<span class="kpi__m">기간 걸침 '+nSpan+'건 포함</span>':'')+'</div>'+
     '<div class="kpi"><span class="kpi__l">'+sw('gen')+'일반 지원</span>'+val('gen',t.gen)+meta(share(t.gen),prev('gen'))+'</div>'+
     '<div class="kpi"><span class="kpi__l">'+sw('self')+'탐색적 테스트</span>'+val('explore',t.explore)+meta('자체 <b>'+t.self+'</b> / 요청 <b>'+t.req+'</b>',prev('explore'))+'</div>'+
     '<div class="kpi"><span class="kpi__l">'+sw('fixed')+'고정 지원</span>'+val('fixed',t.fixed)+meta(share(t.fixed),prev('fixed'))+'</div>'+
@@ -739,14 +786,13 @@ function soonPanel(){
       return '<span class="gt__h'+(w===0||w===6?' we':'')+(i===0?' now':'')+'" style="grid-column:'+(i+2)+'">'+(i===0||d.getDate()===1?'<small>'+(d.getMonth()+1)+'월</small>':'<small>&nbsp;</small>')+'<b>'+d.getDate()+'</b><small>'+(i===0?'오늘':W[w])+'</small></span>'; }).join('')+'</div>';
   var rows=shown.map(function(x){
     var si=x.sIn?days.indexOf(x.r.start):0, ei=x.eIn?days.indexOf(x.e):N-1, s=SB[x.k];
-    function ln(cls,lab,txt){ return '<span class="gt__ln"><span class="se '+cls+'">'+lab+'</span><span>'+txt+'</span></span>'; }
-    var when=x.r.start===x.e?ln('se--s','하루',wd(x.r.start))
-      :(x.sIn?ln('se--s','시작',wd(x.r.start)):ln('se--e','시작',dot(x.r.start).slice(2)+' (이전)'))+
-       (x.eIn?ln('se--d','종료',wd(x.e)):ln('se--e','종료',dot(x.e).slice(2)+' (2주 뒤)'));
+    function dd(v){ return (+v.slice(0,4)!==THIS_YEAR?v.slice(2,4)+'.':'')+md(v); }
+    function tk(cls,lab,v,inW){ return '<span class="gtk'+(inW?'':' is-out')+'" title="'+lab+' '+dot(v)+(inW?'':' (2주 밖)')+'"><span class="se '+(inW?cls:'se--e')+'">'+lab+'</span><b class="num">'+dd(v)+'</b></span>'; }
+    var when=x.r.start===x.e?tk('se--s','하루',x.r.start,true):tk('se--s','시작',x.r.start,x.sIn)+tk('se--d','종료',x.e,x.eIn);
     return '<div class="gt__row">'+cells()+'<span class="gt__lab"><b>'+esc(x.r.part)+'</b><span class="tg">'+sw(x.k)+s.label+'</span><span class="gt__when">'+when+'</span></span>'+
       '<span class="gt__bar'+(x.sIn?'':' open-s')+(x.eIn?'':' open-e')+(s.cls?' '+s.cls:'')+'" style="grid-column:'+(si+2)+' / '+(ei+3)+';background-color:'+s.color+'" data-tip="'+esc(x.r.part)+' '+s.label+' '+dot(x.r.start).slice(2)+' ~ '+dot(x.e).slice(2)+'"></span></div>';
   }).join('');
-  return '<section class="panel"><div class="ph"><div><h3>앞으로 2주</h3><p>오늘('+md(TODAY)+')부터 '+md(L2)+'까지 시작하거나 끝나는 지원입니다. 기간 필터와 관계없이 오늘 기준이고, 파트 필터는 적용됩니다</p></div>'+go(V.now_support,'노션에서 보기')+'</div>'+
+  return '<section class="panel"><div class="ph"><div><h3>앞으로 2주</h3><p>오늘('+md(TODAY)+')부터 '+md(L2)+'까지 시작하거나 끝나는 지원 / 기간 필터 무관, 파트 필터 적용</p></div>'+go(V.now_support,'노션에서 보기')+'</div>'+
     (items.length?'<div class="gt" style="--n:'+N+'">'+head+rows+'</div>'+(items.length>CAP?'<p class="foot">외 '+(items.length-CAP)+'건은 노션 목록에서 확인합니다.</p>':'')
      :'<p class="empty"><b>2주 안에 시작하거나 끝나는 지원이 없습니다</b>진행 예정 건은 지원 일정이 들어가야 여기에 보입니다.</p>')+'</section>';
 }
@@ -786,7 +832,7 @@ function viewFixed(){
     '<div class="kpi"><span class="kpi__l">'+sw('long')+'장기 투입</span><span class="kpi__v num">'+lg.length+'<small>건</small></span><span class="kpi__m">지금 투입 중 <b>'+lg.filter(function(f){return f.stage==='active';}).length+'건</b></span></div></section>';
   var st=function(ok,l){return '<span class="step'+(ok?' is-done':'')+'"><i>'+(ok?CHECK:'')+'</i>'+l+'</span>';};
   var CAP=6;
-  var ft='<section class="panel"><div class="ph"><div><h3>고정 지원 단계</h3><p>체크 0개 투입 준비 / 1~2개 지원 진행 / 3개 또는 종료일 지남 지원 종료. 2025년 건은 컨플 산출물 3칸 등록을 체크 3개로 옮긴 값입니다</p></div>'+go(V.fixed,'담당자 보기')+'</div>'+
+  var ft='<section class="panel"><div class="ph"><div><h3>고정 지원 단계</h3><p>2025년 건은 컨플 산출물 3칸 등록을 체크 3개로 옮긴 값입니다</p></div>'+go(V.fixed,'담당자 보기')+'</div>'+
     (fx.length?'<table class="tbl"><thead><tr><th>파트</th><th>일정</th><th>단계 체크</th><th>단계</th><th>다음 할 일</th></tr></thead><tbody>'+fx.slice(0,CAP).map(function(f){
       var n=f.steps.filter(Boolean).length, nx=nextStep(f);
       return '<tr><th>'+esc(f.part)+'</th><td class="num">'+dot(f.start).slice(2,7)+' ~ '+dot(f.end).slice(2,7)+spanTag(f,R)+'</td><td><span class="steps">'+st(f.steps[0],'투입 준비')+st(f.steps[1],'진행 기록')+st(f.steps[2],'최종 산출물')+'</span><span class="stepn">'+n+'/3 완료</span></td><td>'+badge(STAGE[f.stage][1]||'x',STAGE[f.stage][0])+'</td><td class="muted">'+(nx||'모든 단계 완료')+'</td></tr>';
@@ -877,7 +923,7 @@ function viewDocs(){
     return '<div class="kcard"><div class="kcard__h"><span class="kchip kchip--'+G.cls+'">'+G.k+'</span><span class="kcard__r">'+G.rule+'</span></div><table class="tbl kt">'+COLS+'<tbody>'+lines+'</tbody></table></div>';
   }
   function colHead(){ return '<table class="tbl kt kt--h" aria-hidden="true">'+COLS+'<thead><tr><th>유형</th><th class="r">보유</th><th class="r cur">신규</th><th class="r cur">업데이트</th></tr></thead></table>'; }
-  var tbl='<section class="panel"><div class="ph"><div><h3>성격별 문서</h3><p>합계 보유 <b>'+(docs.length+D.wiki.length)+'</b> / 신규 <b>'+(dn+wn)+'</b> / 업데이트 <b>'+(du+wu)+'</b>. 보유는 전체, 신규 / 업데이트는 '+periodLabel()+' 기준</p></div>'+go(V.analysis,'QA 자료실')+'</div>'+
+  var tbl='<section class="panel"><div class="ph"><div><h3>성격별 문서</h3><p>보유 <b>'+(docs.length+D.wiki.length)+'</b> / 신규 <b>'+(dn+wn)+'</b> / 업데이트 <b>'+(du+wu)+'</b> (신규 / 업데이트는 '+periodLabel()+' 기준)</p></div>'+go(V.analysis,'QA 자료실')+'</div>'+
     '<div class="kgrid"><div class="kcol">'+colHead()+card(KIND_GROUPS[0])+card(KIND_GROUPS[3])+'</div><div class="kcol">'+colHead()+card(KIND_GROUPS[1])+card(KIND_GROUPS[2])+'</div></div>'+
     '</section>';
   var bs=buckets(R);
