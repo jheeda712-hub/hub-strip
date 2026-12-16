@@ -573,7 +573,7 @@ try { var t=localStorage.getItem('qd:tab'); if(t) S.tab=t; var sb=JSON.parse(loc
 function save(){ try{ localStorage.setItem('qd:tab',S.tab); localStorage.setItem('qd:sub',JSON.stringify(S.sub)); localStorage.setItem('qd:fopen',S.fopen?'1':'0'); }catch(e){} }
 
 function presetRange(k,y){ var p=PRESETS.filter(function(x){return x.k===k;})[0]||PRESETS[0]; return {from:y+'-'+mm(p.m[0]), to:y+'-'+mm(p.m[1])}; }
-/* 전체 = 이 탭에 기록이 있는 첫 해 1월 ~ 올해(미래 종료 기록이 있으면 그해) 12월 */
+/* 전체 = 이 탭에 기록이 있는 첫 해 1월 ~ 올해 12월 (내년 이후까지 이어진 기록은 기간 걸침으로 올해 안에서 셈) */
 function range(){ if(S.mode==='custom') return S.cFrom<=S.cTo?{from:S.cFrom,to:S.cTo}:{from:S.cTo,to:S.cFrom};
   if(S.mode==='all'){ var ys=years(); return {from:ys[0]+'-01', to:ys[ys.length-1]+'-12'}; }
   return presetRange(S.mode,S.year); }
@@ -597,7 +597,8 @@ function years(tab){
     D.wiki.forEach(function(w){ [w.created,w.edited].forEach(function(d){ if(d) ys[+d.slice(0,4)]=1; }); });
   } else D.support.concat(D.fixed,D.long).forEach(function(r){ for(var y=+r.start.slice(0,4); y<=+(r.end||r.start).slice(0,4); y++) ys[y]=1; });
   var base=docs?DOC_BASE_YEAR:BASE_YEAR;
-  return Object.keys(ys).map(Number).filter(function(y){return y>=base;}).sort();
+  /* 연도 칩은 올해까지만 (12/16 B안). 내년 종료 기록 1건 때문에 생기는 미래 연도 칩은 숨기고, 새해가 되면 그해 칩이 자동으로 생김 */
+  return Object.keys(ys).map(Number).filter(function(y){return y>=base&&y<=THIS_YEAR;}).sort();
 }
 function parts(){ var extra=[]; D.support.concat(D.fixed,D.long).forEach(function(r){ if(D.currentParts.indexOf(r.part)<0&&extra.indexOf(r.part)<0) extra.push(r.part); }); return {cur:D.currentParts,past:extra}; }
 /* 건수: 기간과 겹치면 1건 / 투입 일수: 기간 안에 걸친 평일 수 */
